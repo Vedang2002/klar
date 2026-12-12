@@ -23,24 +23,91 @@ Built for the Reonic track of the CSEE × OpenAI Hackathon, Munich, December 202
   voice ("no, it's the heat pump tariff"), undo.
 - **Hand over:** export in the brief's JSON shape, and a drafted message asking the homeowner for what is still open.
 
-## Run it
+## What the brief asks for, and where it is
+
+| Goal in the brief | In Klar |
+|---|---|
+| Fill the example checklist from photos and a transcript: choices, free text, photos in the right slots | Step 02 "Fill". The pipeline is `app/pipeline.py`; the result is shown in step 03 "Review" |
+| Show the evidence for every answer | Tap any answer in Review: the photo, or the quote with speaker and time, and what it replaced |
+| Flag gaps and conflicts (missing photos, missing information, photo against conversation, things easy to overlook) | The decision queue in Review, the photo list in step 01 "Capture", and the flags in step 04 "Hand over" |
+| Let the user refine: correct a field or add a photo, and the checklist updates | Change any answer by tap, by typing or by voice; add or remove photos, notes, messages; only what changed is read again. An answer given by a person is never overwritten |
+| Stretch: photo quality check | Each photo is checked for blur, darkness, glare and fingers (measured in code and judged by the model); the checklist's own quality item is filled from that |
+| Stretch: voice notes on site | The microphone in the app: record, read what was understood, send or discard, undo |
+| Stretch: more sources | Paste a homeowner's email or message; it is read like the conversation and cited as evidence |
+| Stretch: ask for what is missing | Hand over drafts a message to the homeowner listing the open photos and questions; it opens in a mail app or web mail, and the reply can be pasted back |
+| Stretch: any checklist | Nothing about one checklist is in the code. `checklists/wallbox.example.json` is a second checklist with show/hide conditions; pick it or upload your own when starting a visit |
+
+## Setup
+
+You need Python 3.11 or newer (the Docker image uses 3.11; we also ran it on 3.12) and an OpenAI API key. There is
+no build step and no database server.
+
+Windows:
 
 ```
-python -m venv .venv && .venv\Scripts\activate      # macOS/Linux: source .venv/bin/activate
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
-copy .env.example .env                                # put OPENAI_API_KEY in it (Langfuse keys optional)
+copy .env.example .env
 python -m uvicorn app.main:app
 ```
 
-Open http://localhost:8000 (the story of a visit) or http://localhost:8000/app (the app). Phone layout:
-http://localhost:8000/static/phone.html. Offline tests (no key needed): `python scripts/smoke.py` and
-`python scripts/test_pipeline.py`.
+macOS / Linux:
 
-Reonic's example data is not in this repo (organiser data). Put their transcripts in `data/transcripts/` and their
-photos wherever you like; upload them in the app.
+```
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+python -m uvicorn app.main:app
+```
 
-**Spend:** model calls stop once the last 60 minutes cost `HOURLY_USD_CAP` (default $10, across the server and the
-test scripts) or the day costs `DAILY_USD_CAP`. Costs are computed from OpenAI's list prices in `app/config.py`.
+Put `OPENAI_API_KEY` into `.env` before starting. Then open http://localhost:8000 (the story of a visit) or
+http://localhost:8000/app (the app). `http://localhost:8000/static/phone.html` shows the app in a phone frame for a
+projector.
+
+| Variable in `.env` | Needed | What it does |
+|---|---|---|
+| `OPENAI_API_KEY` | yes | all model calls and speech-to-text |
+| `MODEL`, `MODEL_FAST` | no | default `gpt-6.1-terra` and `gpt-6-luna`; one step can be overridden with `MODEL_VISION`, `MODEL_READ`, `MODEL_AUDIT`, `MODEL_JUDGE`, `MODEL_VOICE` |
+| `STT_MODEL` | no | speech-to-text, default `gpt-4o-mini-transcribe` |
+| `HOURLY_USD_CAP`, `DAILY_USD_CAP` | no | model calls stop once the last 60 minutes cost $10 or the day costs $100 (defaults), across the server and the test scripts. Costs are computed from OpenAI's list prices in `app/config.py` |
+| `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL` | no | switches tracing on (see "How it works") |
+| `DB_PATH`, `VISITS_DIR` | no | where visits are stored: default `app.db` (SQLite) and `var/visits/` (photos) in the repo folder |
+| `BRIEF_DATA_DIR` | no | where the test scripts look for the organisers' files, default `brief/` |
+
+**Try a complete visit without any organiser data.** Four of our test visits are complete in this repo (photos,
+conversation, expected answers):
+
+```
+python scripts/evaluate.py aydin
+```
+
+This runs the Aydin visit through the real pipeline (about 30 seconds and $0.13), scores it against
+`tests/visits/aydin/expected.json`, and leaves it in the app as "Test · Aydin · …" and on the page "How we know it
+works". The same works for `petersen`, `novak` and `schmitz`. Or do it by hand: start a visit in the app, add the
+photos from `tests/visits/aydin/photos/` and `tests/visits/aydin/transcript.json`, and press "Fill the checklist".
+
+**Organiser data.** Reonic's example photos and transcripts are not in this repo. To run the test visits that use
+them (`becker`, `hoffmann`, `garage`, `conflict`, `followup`, `wallbox`), unpack the organisers' archive under
+`brief/`; the files are found by name. `scripts/lab_run.py` reads its own sets from `data/` (see "How we know it
+works").
+
+**On a phone over Wi-Fi.** Start with `--host 0.0.0.0` and open `http://<this computer's address>:8000/app`. Taking
+photos and typing work over plain http. Browsers only allow the microphone on https, so for voice create a
+certificate and start a second address:
+
+```
+openssl req -x509 -newkey rsa:2048 -nodes -days 30 -keyout key.pem -out cert.pem -subj "/CN=<address>" -addext "subjectAltName=IP:<address>"
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8443 --ssl-keyfile key.pem --ssl-certfile cert.pem
+```
+
+The phone warns once about the self-made certificate.
+
+**Docker.** `docker build -t klar .` and `docker run -p 8000:8000 --env-file .env klar`. Visits live inside the
+container unless `DB_PATH` and `VISITS_DIR` point at a mounted folder.
+
+**Tests without a key.** `python scripts/smoke.py` and `python scripts/test_pipeline.py` run the whole pipeline
+against a scripted model.
 
 ## How it works
 
@@ -60,6 +127,20 @@ Photos and conversation run in parallel. A new photo or note re-runs only what i
 
 Every step is logged to the visit's trace (shown in the app) and to **Langfuse**: one trace per visit run, a span per
 step, each model call nested under its step with tokens, cost and latency (`app/llm.py`).
+
+**Rules the code keeps, whatever a model says**
+- An option must exist in the checklist; a quote must be found in the line it cites; an answer without evidence
+  is not filled.
+- Statuses are the brief's: filled, missing, conflict, needs a person. Signature fields are never filled.
+- An answer given or corrected by a person is marked as theirs and is never overwritten by a later run.
+- Every step is idempotent: a second run reads only photos and sources that are new, so adding one photo costs
+  one photo.
+- Nothing about a particular checklist is in the code. `app/checklist.py` compiles any checklist in Reonic's block
+  format (including show/hide conditions) into fields and photo slots.
+
+**Where things are kept.** One JSON document per visit in SQLite (`app.db`), photos as files under `var/visits/`.
+Domain knowledge (meter cabinets, asbestos, main fuse, …) is text in `app/knowledge/domain.md`, prompts are one
+file per step in `app/prompts/`.
 
 ## How we know it works
 
@@ -101,16 +182,79 @@ What changed the numbers tonight, measured on the same visits:
 Run-to-run noise is real: transcript 3 scored between 87 % and 92 % in four runs of the same version (39 scored
 fields, so one field is 2.6 points). Quote averages over several runs, not a single best run.
 
+### Ten scenario visits (`tests/visits/`)
+
+The generated visits above all have the same shape. These ten each test one situation, with the expected answers
+written down first (`expected.json`): answers per field, the slot each photo belongs in, flags that must be raised,
+flags that must not be raised, fields that must stay empty. `python scripts/evaluate.py` runs them and the app
+shows the result, misses included.
+
+| Visit | What goes in | What it tests | Checks passed |
+|---|---|---|---|
+| aydin | conversation + 10 photos (ours) | the photos contradict the homeowner; asbestos carport; not the owner | 40 / 41 |
+| petersen | conversation + 11 photos (ours) | existing PV, two meters, talk that is not about this house | 43 / 43 |
+| novak | 5 voice notes + an email + 8 photos (ours) | no conversation at all; self-corrections; a useless photo | 31 / 32 |
+| schmitz | conversation + 8 photos (ours) | dark and unreadable photos; much must stay open | 37 / 37 |
+| becker | Reonic transcript 1 + 12 Reonic photos | the full case: answers that change during the visit | 48 / 48 |
+| hoffmann | Reonic transcript 3, no photos | conversation only: every photo slot must come out missing | 27 / 27 |
+| garage | 5 Reonic photos + a voice note | asbestos roof and old meter cabinet from photos | 18 / 18 |
+| conflict | 2 Reonic photos + a homeowner message | the photo shows a tank, the homeowner says there is none | 10 / 11 |
+| followup | a voice note + an email | an email fills what the visit left open | 16 / 16 |
+| wallbox | 2 Reonic photos + a voice note | a different checklist with conditions | 21 / 21 |
+
+**291 of 294 checks**, 13 to 33 seconds and $0.01 to $0.19 per visit ($0.78 for all ten). One run, measured
+2026-12-12 17:50 with the default models (`gpt-6.1-terra` for every step, `gpt-6-luna` for the small ones).
+
+The three misses:
+- **conflict:** the hot-water field was filled with "Hot water storage tank" from the photo. The homeowner's
+  message says there is no tank, so we expect a conflict for a person to settle. The pipeline took the photo's side
+  without showing the disagreement.
+- **aydin:** the photo of the carport was placed as a possible outdoor-unit location and a scaffolding area instead
+  of "roof surfaces not to cover". The asbestos flag for it is still raised.
+- **novak:** the existing balcony module was written as "approximately 0.6 kWp" and handed to a person, where we
+  expected the 600 watts from the owner's email.
+
+These visits are not a held-out set: prompts were changed after looking at failures on them. Scores move by one or
+two checks between runs.
+
 ## Known limitations
 
 - **Old meter cabinet:** flagged in 10/10 visits, but the field "meter cabinet replacement" matches the key in only
   about half; the generated keys themselves disagree (Yes / Not sure / open for the same kind of cabinet).
 - **Photo quality items** are the most frequent miss: when no photo landed in that part of the checklist, the item
   stays open rather than ticked.
+- **A contradiction can be settled instead of shown.** In our last run of the scenario visits, a photo that
+  contradicts the homeowner was taken as the answer without a conflict being raised (see the "conflict" visit
+  above).
+- **Photo slots:** a photo with an unusual subject can land in the wrong slot (the carport in "aydin"). A person
+  can move it in two taps, but nothing tells them to.
 - **Generated test data:** the visits and photos are model-made. They are hard (spoken IDs, corrections, other
   people's houses), but real visits will be messier. The answer keys for Reonic's transcripts were written with a
-  model's help and reviewed by us.
+  model's help and reviewed by us. We have not tested on a real visit.
+- **The conversation is not recorded by the app.** It reads a transcript in Reonic's format, voice notes and
+  pasted messages. A voice note has one speaker; there is no speaker separation for audio.
 - **Voice in the browser** needs https (or localhost).
+- **The message to the homeowner is a draft.** The app opens it in a mail app or web mail and copies it; it does
+  not send anything itself, and the reply is pasted back by hand.
+- **One user, one machine.** No login. Visits are in a local SQLite file and photos on the local disk; runs are
+  coordinated inside one server process, so it must run as a single instance.
+- **English only.** Prompts, domain knowledge and all tests are in English.
+- **Cost and time** are for the models named above at OpenAI's list prices on 11 December 2026; a visit with a
+  30-minute conversation and about ten photos took 20 to 35 seconds and cost $0.09 to $0.19.
+
+## Data, images and privacy
+
+- **Organiser data:** Reonic's example photos and transcripts are not in this repo and were used only for this
+  hackathon. Their example checklist template (`checklists/reonic_example.en.json`) is included because the app
+  needs a checklist to run.
+- **Images:** every photo under `tests/visits/*/photos/` was generated by us with Google's Gemini image model from
+  the prompts in each visit's `image_prompts.md`. No public or third-party images are used. The people, addresses
+  and conversations in our test visits are invented.
+- **Where data goes:** photos, transcripts and notes of a visit are sent to OpenAI for reading. With Langfuse keys
+  set, the same content (including photos and names) is also stored in the Langfuse project as traces. Without
+  Langfuse keys nothing is sent there.
+- **Third-party code in the repo:** three.js (MIT), GSAP and Plotly in `app/static/vendor/`, the Geist typeface
+  (SIL Open Font License), and the Langfuse agent skill in `.claude/skills/langfuse/` (MIT).
 
 ## Repo
 
@@ -122,3 +266,5 @@ checklists/        Reonic's example checklist and a wallbox checklist (any check
 lab/, scripts/lab_run.py   scorer and test runner      tests/visits/   scenario visits (scripts/evaluate.py)
 docs/              brief, decisions, pitch; docs/KIT.md = the hackathon kit this started from
 ```
+
+`deck/` holds the pitch deck.
