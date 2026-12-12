@@ -13,6 +13,18 @@ const I = {
   down: svg('<path d="M12 4v12M6 11l6 6 6-6M5 20h14"/>'), mail: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'),
   play: svg('<path d="M8 5l11 7-11 7z"/>'), list: svg('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),
 };
+const FLAG_ICONS = {
+  asbestos: svg('<path d="M12 3 2.5 20h19zM12 9v4M12 17h.01"/>'),
+  cabinet: svg('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="m13 6-3 6h3l-2 5M16 11h.01"/>'),
+  fuse: svg('<path d="M8 3v5m8-5v5M6 8h12v2a6 6 0 0 1-6 6v5M9 13h6"/>'),
+  access: svg('<path d="M3 20h5v-5h5v-5h5V5h3M3 4v12"/>'),
+  neighbours: svg('<path d="m2 11 5-5 5 5M4 10v8h6v-8m2 0 5-5 5 5m-8-1v9h6V9"/>'),
+  existing: svg('<path d="m5 8-2 8h18l-2-8zM8 8 7 16m5-8v8m4-8 1 8M4 12h16M8 20h8M12 16v4"/>'),
+  roof: svg('<path d="m2 12 10-8 10 8M5 10v10h14V10M10 12h4v4h-4z"/>'),
+  hotwater: svg('<path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z"/>'),
+  listed: svg('<path d="m3 8 9-5 9 5H3zm1 3h16M6 11v7m4-7v7m4-7v7m4-7v7M4 21h16M3 18h18"/>'),
+  photos: I.cam, note: svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),
+};
 const ROLE = {consultant: "Consultant", homeowner: "Homeowner", household: "Household member", third_party: "Other person", media: "Recording"};
 const STATUS = {conflict: "Conflict", needs_human: "Check this", missing: "Missing", filled: "Filled"};
 const STEPS = [["photos", "Reading the photos"], ["speakers", "Working out who is speaking"], ["read", "Reading the conversation"],
@@ -21,7 +33,8 @@ const STEPS = [["photos", "Reading the photos"], ["speakers", "Working out who i
 const SIM = {photos: [0, 5.2], speakers: [0, .9], read: [.9, 4.4], sort: [5.2, 5.7], verify: [5.7, 7.9], cross: [7.9, 8.9], flags: [8.9, 10.2]}, END = 10.2;
 
 let R = {scene: "home", q: {}}, V = null, LIST = [], EVAL = null, LAB = null, poll = 0, stale = false, uploading = 0, replay = null, flashId = null, fresh = false, lastKey = "";
-let filling = null, fillingAt = 0, fillingTimer = 0, glossary = {};
+let filling = null, fillingAt = 0, fillingTimer = 0, glossary = {}, flagKinds = [], openFlag = null;
+let seenVisitProblem = "", retryProblem = null, loadFailed = false;
 const skipped = new Set();
 const wide = () => matchMedia("(min-width:861px)").matches;
 const pad = n => String(n).padStart(2, "0");
@@ -39,9 +52,70 @@ const typing = () => { const a = document.activeElement; return !!a && $("#app")
 
 async function api(path, opt = {}) {
   const init = opt.json !== undefined ? {method: opt.method || "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(opt.json)} : opt;
-  const r = await fetch(path, init);
-  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
+  let r;
+  try { r = await fetch(path, init); }
+  catch (cause) { const e = cause instanceof Error ? cause : new Error(String(cause)); e.network = true; e.request = true; throw e; }
+  if (!r.ok) {
+    const e = new Error((await r.json().catch(() => ({}))).detail || r.statusText || `HTTP ${r.status}`);
+    e.status = r.status; e.request = true; throw e;
+  }
   return r.json();
+}
+const health = api("/api/health").catch(e => { fail(e, NO_CONNECTION); return null; });
+const errorText = err => String(err instanceof Error ? err.message : err || "");
+const plainError = err => errorText(err).replace(/^(?:(?:[\w.$]*(?:Error|Exception)|BudgetExceeded):\s*)+/i, "").trim();
+const NO_CONNECTION = {kind: "network", title: "No connection to the server", text: "The app could not reach its server. Check your internet connection. Nothing that was already saved is lost.", retry: true};
+const GENERIC_FAILURE = {title: "That did not work", text: "Nothing was changed. Try again."};
+const PAGE_FAILURE = {title: "Something went wrong", text: "The page hit an unexpected problem. Reload it; your visits are saved.", retry: true, action: "Reload"};
+function problemInfo(err) {
+  const raw = errorText(err), text = plainError(err), status = err && err.status;
+  if (err && (err.network || (err.request && !navigator.onLine))) return NO_CONNECTION;
+  if (/incorrect api key|invalid api key|authentication/i.test(raw))
+    return {kind: "auth", title: "The API key was not accepted", text: "The OpenAI API key on this server is wrong or no longer valid. Replace OPENAI_API_KEY in the server's settings and restart it."};
+  if (/no api key|OPENAI_API_KEY|ANTHROPIC_API_KEY|DRY_RUN/i.test(raw))
+    return {kind: "key", title: "No API key", text: "This server has no OpenAI API key, so photos and conversations cannot be read. Add OPENAI_API_KEY in the server's settings and restart it."};
+  if (status === 401 || /\b401\b/.test(raw))
+    return {kind: "auth", title: "The API key was not accepted", text: "The OpenAI API key on this server is wrong or no longer valid. Replace OPENAI_API_KEY in the server's settings and restart it."};
+  if (/HOURLY_USD_CAP|DAILY_USD_CAP|DAILY_TOKEN_CAP|last hour's spend|last 24 hours' spend|today's spend|today's token limit/i.test(raw))
+    return {kind: "budget", title: "Spending limit reached", text};
+  if (/timeout|timed out|connection|rate.?limit|overloaded|\b(?:429|502|503)\b/i.test(raw) || [429, 502, 503].includes(status))
+    return {kind: "service", title: "The AI service did not answer", text: "Nothing was lost. Try again in a moment.", details: true, retry: true};
+  return {kind: "other", title: "The checklist could not be completed", text: "Nothing was lost. Try again; if it keeps happening, the details below say why.", details: true, retry: true};
+}
+function problem(err, retry, fallback) {
+  const classified = problemInfo(err), info = classified.kind === "other" && fallback ? fallback : classified;
+  const box = $("#problem"), close = $('[data-act="problem-close"]'), again = $('[data-act="problem-retry"]');
+  $("#problemTitle").textContent = info.title; $("#problemText").textContent = info.text;
+  $("#problemDetails").hidden = ["key", "auth", "budget"].includes(info.kind) || !errorText(err); $("#problemDetails").open = false;
+  $("#problemRaw").textContent = errorText(err);
+  retryProblem = info.retry && typeof retry === "function" ? retry : null;
+  again.textContent = info.action || "Try again"; $("#caption").hidden = true;
+  again.hidden = !retryProblem; close.className = `btn ${retryProblem ? "ghost" : "volt"}`;
+  if (!box.open) box.showModal();
+  (retryProblem ? again : close).focus();
+}
+function fail(err, fallback = GENERIC_FAILURE, retry) {
+  if (problemInfo(err).kind === "network" && (fallback !== NO_CONNECTION || !retry)) retry = () => R.vid ? load(true) : route();
+  return problem(err, retry, fallback);
+}
+function restoreDialogFocus() {
+  if ($("#problem").open) return;
+  const dialog = [...document.querySelectorAll("dialog[open]")].filter(el => el.id !== "problem").at(-1);
+  if (dialog && !dialog.contains(document.activeElement)) {
+    const target = [...dialog.querySelectorAll("button, a[href], input, select, textarea")].find(el => !el.disabled && el.getClientRects().length);
+    if (target) target.focus();
+  }
+}
+async function readyForAI(show = true) {
+  if ((await health)?.dry_run) { if (show) problem("No API key"); return false; }
+  return true;
+}
+function visitProblem() {
+  if (!V || V.stage === "running" || V.stage === "checking" || (!V.error && V.stage !== "error")) return;
+  const id = V.id, run = V.stage === "error" ? V.run_id : (V.runs || []).at(-1), key = JSON.stringify([id, V.error || "", run]);
+  if (key === seenVisitProblem) return;
+  seenVisitProblem = key;
+  problem(V.error || "", () => { if (V && V.id === id) return V.stage === "error" ? startFill() : checkPhotos(id); });
 }
 const purl = (pid, size = "thumb") => `/api/visits/${V.id}/photos/${pid}?size=${size}`;
 const MAIL_SUBJECT = "A few open points after our visit";
@@ -72,7 +146,7 @@ async function route() {
   const prev = R; R = parse(); replay = null;
   document.body.classList.toggle("nomotion", R.q.still !== undefined);
   if (R.q.all !== undefined) onlyLeft = false;  // ?all: the whole photo list, for a link or a screenshot
-  if (R.vid !== prev.vid) { clearFilling(); V = null; skipped.clear(); clearTimeout(poll); document.body.classList.remove("running"); }
+  if (R.vid !== prev.vid) { clearFilling(); V = null; seenVisitProblem = ""; loadFailed = false; openFlag = null; skipped.clear(); clearTimeout(poll); document.body.classList.remove("running"); }
   try {
     if (R.scene === "home") {  // no page in between: straight into the visit you were on, else the latest filled one
       LIST = await api("/api/visits");
@@ -83,8 +157,9 @@ async function route() {
     if ($("#visits").open) $("#visits").close();
     if (R.scene === "proof") [EVAL, LAB] = await Promise.all([api("/api/eval"), api("/api/lab").catch(() => null)]);
     if (R.vid && !V) return await load(true);
-  } catch (e) { say("The server did not answer", e.message, true); }
+  } catch (e) { fail(e, NO_CONNECTION, () => route()); }
   render();
+  visitProblem();
 }
 async function load(force) {
   clearTimeout(poll);
@@ -93,11 +168,16 @@ async function load(force) {
   try {
     const got = await api(`/api/visits/${vid}?since=${force || !V ? -1 : V.version}`);
     if (R.vid !== vid) return;
+    loadFailed = false;
     const current = got.unchanged ? V : got, expired = filling === vid && Date.now() - fillingAt >= 30000;
     if (filling === vid && (expired || ["running", "done", "error"].includes(current?.stage))) clearFilling();
-    if (!got.unchanged) { const was = V && V.stage; V = got; fresh = fresh || (was === "running" && V.stage === "done"); changed(); }
+    if (!got.unchanged) { const was = V && V.stage; V = got; fresh = fresh || (was === "running" && V.stage === "done"); changed(); visitProblem(); }
     else if ((stale || expired) && !typing()) render();
-  } catch (e) { if (R.vid !== vid) return; if (/no such visit/i.test(e.message)) return go("#/"); }
+  } catch (e) {
+    if (R.vid !== vid) return;
+    if (/no such visit/i.test(e.message)) return go("#/");
+    if (!loadFailed) { loadFailed = true; fail(e, NO_CONNECTION, () => load(true)); }
+  }
   poll = setTimeout(load, filling === vid || V && (V.stage === "running" || V.stage === "checking") ? 500 : 2500);
 }
 function changed() {
@@ -146,7 +226,7 @@ function steps() {
   const defs = [["capture", "Capture", true], ["fill", "Fill", ok || V.stage === "running"], ["review", "Review", ok], ["handover", "Hand over", ok]];
   const current = defs.findIndex(([k]) => k === sc);
   el.innerHTML = defs.map(([k, l, can], i) => `${i ? '<i class="sep"></i>' : ""}<a class="step ${sc === k ? "on" : can ? "can" : ""} ${i < current ? "done" : ""}" ${can ? `href="#/v/${V.id}/${k}"` : 'aria-disabled="true"'}${sc === k ? ' aria-current="step"' : ""}>
-    <b>${pad(i + 1)}</b><i class="step-tick" aria-hidden="true">✓</i><span>${l}</span>${k === "review" && n && sc !== k ? `<i class="n">${n}</i>` : ""}</a>`).join("");
+    <b>${pad(i + 1)}</b><i class="step-tick" aria-hidden="true">✓</i><span>${l}</span>${k === "review" && n && sc !== k && sc !== "handover" ? `<i class="n">${n}</i>` : ""}</a>`).join("");
 }
 function render() {
   stale = false;
@@ -186,7 +266,7 @@ function visitRows() {  // filled visits first, empty ones at the end
   }).join("") || `<p class="none">No visits yet.</p>`;
 }
 async function openVisits() {
-  try { LIST = await api("/api/visits"); } catch (e) { return say("The server did not answer", e.message, true); }
+  try { LIST = await api("/api/visits"); } catch (e) { return fail(e, NO_CONNECTION, openVisits); }
   $("#visitList").innerHTML = visitRows();
   if (!$("#visits").open) $("#visits").showModal();
 }
@@ -256,7 +336,7 @@ SCENES.capture = () => {
   return `<section class="scene capture">
     <div class="head"><p class="eyebrow">${esc(plain(V.checklist_name || "checklist"))}</p>
       <h2 class="title" contenteditable="plaintext-only" spellcheck="false" data-name>${esc(V.name)}</h2>
-      ${V.error && V.stage !== "running" ? `<p class="lede warn">${esc(V.error)}</p>` : ""}
+      ${V.error && V.stage !== "running" ? `<p class="lede warn">${esc(problemInfo(V.error).title)}.</p>` : ""}
       ${!must.length || !left ? `<p class="lede">${must.length ? "Every photo the checklist needs is here." : "Add what you saw and heard."}</p>` : ""}
       <div class="act">${cta}</div>
       <nav class="capture-jumps" aria-label="Capture sections">
@@ -334,7 +414,7 @@ function fillModel() {
     const reading = (st.photos || {}).status === "running";
     for (const id of order) if (V.photos[id].analysis) read.add(id); else if (reading) scan.add(id);
     sorted = (st.sort || {}).status === "done";
-  } else { done = filled(); sorted = true; for (const id of order) if (V.photos[id].analysis) read.add(id); }
+  } else { done = V.stage !== "error" && filled(); sorted = true; for (const id of order) if (V.photos[id].analysis) read.add(id); }
   const facts = Object.fromEntries((filling === V.id && V.stage !== "running" ? [] : ((replay || done) && V.story ? V.story.steps : V.progress) || []).map(p => [p.key, p]));
   for (const [k] of STEPS) {
     const s = st[k] || (st[k] = {status: done ? "done" : "pending"}), f = facts[k];
@@ -383,7 +463,7 @@ function paintFill() {
       <button class="link" data-act="replay">Replay</button>`;
   }
   $("#ferr").hidden = !(V.stage === "error" && !replay);
-  if (V.stage === "error" && !replay) $("#ferr").innerHTML = `<p>${esc(V.error || "Something went wrong.")}</p><button class="btn volt" data-act="fill">Try again ${I.arrow}</button>`;
+  if (V.stage === "error" && !replay) $("#ferr").innerHTML = `<p>${esc(problemInfo(V.error).title)}.</p><button class="btn volt" data-act="fill">Try again ${I.arrow}</button>`;
   if (!m.done) delete root.dataset.done;
 }
 function count(el, to, animate) {
@@ -522,19 +602,50 @@ function queueView(queue, secs) {
 }
 
 /* ---------- 04 hand over ---------- */
+const FLAG_NOTE = {id: "note", label: "Good to know", tint: "stone", words: [], why: ""};
+function flagKind(flag) {
+  if (!flagKinds.length) return FLAG_NOTE;
+  if (flag.kind === "quality") return flagKinds.find(k => k.id === "photos") || FLAG_NOTE;
+  const text = String(flag.text || "").toLowerCase();
+  return flagKinds.find(k => (k.words || []).some(word => new RegExp("(^|[^a-z])" + word).test(text))) || flagKinds.find(k => k.id === "note") || FLAG_NOTE;
+}
+function flagCard(x) {
+  const kind = flagKind(x), tint = ["clay", "ochre", "moss", "sky", "plum", "stone"].includes(kind.tint) ? kind.tint : "stone";
+  const expanded = openFlag === x.i, field = (x.fields || []).find(id => whereIs(id));
+  const photos = (x.photos || []).filter(id => V.photos[id]), quotes = x.quotes || [];
+  const level = ["high", "medium", "low"].includes(x.level) ? x.level : "low";
+  return `<article class="hflag ${expanded ? "open" : ""}" data-flag="${x.i}">
+    <button class="hflag-toggle" data-act="flag-toggle" data-i="${x.i}" aria-expanded="${expanded}" aria-controls="flag-more-${x.i}">
+      <span class="hflag-icon ${tint}" aria-hidden="true">${FLAG_ICONS[kind.id] || FLAG_ICONS.note}</span>
+      <span class="hflag-copy"><span class="hflag-kind">${esc(kind.label)}</span><span class="hflag-text">${esc(x.text)}</span></span>
+      <span class="hflag-level ${level}">${level[0].toUpperCase() + level.slice(1)}</span>
+    </button>
+    <div class="hflag-more" id="flag-more-${x.i}" ${expanded ? "" : "hidden"}>
+      ${kind.why ? `<p class="hflag-why"><b>Why it matters</b>${esc(kind.why)}</p>` : ""}
+      ${quotes.length ? `<div class="talkx">${quotes.map(q => `<div class="ln cited"><span class="w">${esc(ROLE[q.role] || q.speaker || "Said on site")}</span><q>“${esc(q.quote)}”</q></div>`).join("")}</div>` : ""}
+      ${photos.length ? `<div class="hflag-photos">${photos.map(id => `<button class="hflag-photo" data-photo="${esc(id)}" aria-label="Open photo ${esc(V.photos[id].alias || "")}"><img loading="lazy" src="${purl(id)}" alt=""></button>`).join("")}</div>` : ""}
+      ${field || photos.length ? `<button class="link hflag-evidence" data-act="flag" data-i="${x.i}">${field ? "Open in the checklist" : "See the evidence"} ${I.arrow}</button>` : ""}
+    </div>
+  </article>`;
+}
 SCENES.handover = () => {
   const c = V.counts || {}, total = (c.filled || 0) + (c.missing || 0) + (c.conflict || 0) + (c.needs_human || 0), op = stillOpen();
-  const flags = (V.flags || []).map((x, i) => ({...x, i})).filter(x => x.kind !== "conflict"), highs = flags.filter(x => x.level === "high").length;
+  const flags = (V.flags || []).map((x, i) => ({...x, i})).sort((a, b) => (a.level === "high" ? 0 : 1) - (b.level === "high" ? 0 : 1));
+  const highs = flags.filter(x => x.level === "high").length, checks = flags.length - highs;
   const pct = n => `${(100 * (n || 0) / (total || 1)).toFixed(1)}%`;
   return `<section class="scene hand">
     <div class="head"><p class="eyebrow">${esc(V.name)}</p>
-      <h2>${highs ? `${plural(highs, "risk")} the planner <em>must know</em>${flags.length > highs ? `, ${flags.length - highs} to check` : ""}.` : op.length ? `Almost there. ${plural(op.length, "question")} still open.` : `Ready for <em>the planner.</em>`}</h2></div>
-    <div><div style="margin-top:10px">${flags.map((x, n) => `<button class="fl ${x.level}" data-act="flag" data-i="${x.i}"><b>${pad(n + 1)}</b><p>${esc(x.text)}${(x.quotes || []).slice(0, 1).map(q => `<small>“${esc(q.quote)}” · ${esc(ROLE[q.role] || "said on site")}</small>`).join("")}</p><span class="lv">${x.level}</span></button>`).join("")
-      || `<p class="why">Nothing to flag from this visit.</p>`}</div></div>
+      <h2>${highs ? `What the planner <em>must know</em>.` : op.length ? `Almost there.` : `Ready for <em>the planner.</em>`}</h2>
+      <div class="hand-stats">
+        ${highs ? `<div class="hand-stat risk"><span>Risks</span><b>${highs}</b></div>` : ""}
+        ${checks ? `<div class="hand-stat check"><span>To check</span><b>${checks}</b></div>` : ""}
+        <div class="hand-stat answered"><span>Answered</span><b>${c.filled || 0} <small>of ${total}</small></b>
+          <div class="bar"><i style="width:${pct(c.filled)}"></i><i class="c" style="width:${pct(c.conflict)}"></i><i class="a" style="width:${pct(c.needs_human)}"></i></div></div>
+        ${op.length ? `<a class="hand-stat decisions" href="#/v/${V.id}/review/needs/0"><span>Open decisions ${I.arrow}</span><b>${op.length}</b></a>` : ""}
+      </div>
+    </div>
+    <div>${flags.length ? `<div class="hflag-grid">${flags.map(flagCard).join("")}</div>` : `<p class="why">Nothing to flag from this visit.</p>`}</div>
     <div class="side">
-      <div><p class="big">${c.filled || 0}<small> of ${total} answered</small></p>
-        <div class="bar"><i style="width:${pct(c.filled)}"></i><i class="c" style="width:${pct(c.conflict)}"></i><i class="a" style="width:${pct(c.needs_human)}"></i></div></div>
-      ${op.length ? `<a class="btn ghost" href="#/v/${V.id}/review/needs/0">${plural(op.length, "open decision")} ${I.arrow}</a>` : ""}
       <div class="acts"><button class="btn volt" data-act="ask">${op.length ? "Ask the homeowner by email" : "Email the homeowner"} ${I.mail}</button>
         <button class="btn ghost" data-act="export">Download the filled checklist ${I.down}</button>
         <button class="btn ghost" data-act="trace">Processing log ${I.list}</button></div>
@@ -602,10 +713,14 @@ function showPhoto(pid) {
   if (document.activeElement) document.activeElement.blur();
   $("#lightbox").scrollTop = 0; $(".lbside").scrollTop = 0;
 }
-function homeownerMessage() {
+function homeownerPoints() {
   const op = stillOpen().filter(f => item(f).status === "missing"), ph = op.filter(f => f.type === "Image"), qs = op.filter(f => f.type !== "Image");
   const photos = ph.flatMap(f => f.slots.filter(s => s.required && !((item(f).value || {})[s.id] || []).length).map(s => `- ${s.title}${clean(f.description) ? ` (${clean(f.description).replace(/\.$/, "")})` : ""}`));
   const asks = qs.map(f => `- ${f.title}${f.options ? ` (${f.options.map(o => o.text).join(" / ")})` : ""}`);
+  return {photos, asks};
+}
+function homeownerMessage({photos, asks} = homeownerPoints()) {
+  if (!photos.length && !asks.length) return "Hello,\n\nthank you for your time during our visit. We have everything we need from you for now.\n\nKind regards";
   return [`Hello,`, ``, `thank you for your time during our visit. To finish the planning we still need a few things from you.`,
     ...(photos.length ? [``, `Could you send us a photo of:`, ...photos] : []), ...(asks.length ? [``, `And could you tell us:`, ...asks] : []),
     ``, `A reply to this message is enough. Thank you!`].join("\n");
@@ -625,40 +740,70 @@ function openTyped(mode, secureHint = false) {
   $("#typedMic").hidden = !secureHint;
   $("#typedText").rows = mode === "mail" ? 9 : 4; t.showModal();
 }
+function typedProblem(err) {
+  const t = $("#typed"); if (!t.open) { t.returnValue = "cancel"; t.showModal(); }
+  fail(err);
+}
 function exportJson() {  // the server writes it: options and photos by name, evidence per answer, flags
   const a = document.createElement("a"); a.href = `/api/visits/${V.id}/export`; a.download = ""; a.click();
 }
 async function showTrace() {
   const el = $("#trace"); if (el.innerHTML) { el.innerHTML = ""; return; }
-  const runs = await api(`/api/visits/${V.id}/trace`);
+  let runs; try { runs = await api(`/api/visits/${V.id}/trace`); } catch (e) { return fail(e); }
   el.innerHTML = runs.reverse().map(r => `<b>${esc(r.trigger)}</b>` + r.steps.filter(s => !["goal"].includes(s.kind)).map(s => { let d = {}; try { d = JSON.parse(s.payload); } catch (e) {}
     return `<div><span>${esc(s.kind)} · ${esc(s.name)}</span><span>${d.seconds != null ? d.seconds + "s" : ""}${d.input_tokens ? ` · ${((d.input_tokens + d.output_tokens) / 1000).toFixed(1)}k tokens` : ""}</span></div>`; }).join("")).join("");
 }
 
 /* ---------- doing things ---------- */
 async function setItem(id, body) {
-  try { await api(`/api/visits/${V.id}/items/${id}`, {method: "PUT", json: body}); trail.push({v: V.id, f: id}); } catch (e) { say("That did not work", e.message, true); }
+  try { await api(`/api/visits/${V.id}/items/${id}`, {method: "PUT", json: body}); trail.push({v: V.id, f: id}); } catch (e) { fail(e, GENERIC_FAILURE, () => setItem(id, body)); }
   await load(true); if (stale || !typing()) render();
+}
+async function startFill() {
+  const id = V && V.id;
+  if (!id || !await readyForAI() || R.vid !== id) return;
+  try { await api(`/api/visits/${id}/run`, {method: "POST"}); }
+  catch (e) { return fail(e, GENERIC_FAILURE, startFill); }
+  if (R.vid !== id) return;
+  filling = id; fillingAt = Date.now(); clearTimeout(fillingTimer);
+  fillingTimer = setTimeout(() => { if (filling === id) { clearFilling(); if (R.vid === id) { if (typing()) stale = true; else render(); } } }, 30000);
+  fresh = false; await load(true); if (R.vid === id) return go(`#/v/${id}/fill`);
+}
+async function checkPhotos(id) {
+  if (!await readyForAI() || R.vid !== id) return;
+  try { await api(`/api/visits/${id}/check`, {method: "POST"}); }
+  catch (e) { return fail(e, GENERIC_FAILURE, () => checkPhotos(id)); }
+  if (R.vid === id) await load(true);
 }
 async function upload(files, slot) {
   const imgs = [...files].filter(f => f.type.startsWith("image/"));
   if (!imgs.length) return;
   uploading += imgs.length; if (scene() === "capture") render();
-  let i = 0;
+  let i = 0, added = 0;
   const worker = async () => { while (i < imgs.length) { const f = imgs[i++];
     try { const p = await api(`/api/visits/${V.id}/photos?name=${encodeURIComponent(f.name)}`, {method: "POST", body: f});
+          added++;
           if (slot) await api(`/api/visits/${V.id}/photos/${p.id}/slots`, {method: "PUT", json: {slots: [slot]}}); }
-    catch (e) { say(`${f.name} could not be added`, e.message, true); }
+    catch (e) { fail(e, {title: "The photo could not be added", text: `"${f.name}" was not saved. It may not be an image, or it is too large. Choose another photo or try again.`}); }
     uploading--; await load(true); } };
   await Promise.all([worker(), worker(), worker()]);
-  await api(`/api/visits/${V.id}/${scene() === "capture" ? "check" : "run"}`, {method: "POST"});
-  if (scene() !== "capture") say(`Reading ${plural(imgs.length, "new photo")}`);
+  if (!added) { await load(true); return render(); }
+  if (!await readyForAI(false)) {
+    say("Photos added", "Add an API key to read them.");
+    await load(true); return render();
+  }
+  const id = V.id, capture = scene() === "capture";
+  try { await api(`/api/visits/${id}/${capture ? "check" : "run"}`, {method: "POST"});
+    if (!capture) say(`Reading ${plural(imgs.length, "new photo")}`); }
+  catch (e) { fail(e, GENERIC_FAILURE, () => capture ? checkPhotos(id) : startFill()); }
   await load(true); render();
 }
 async function addTalk(file) {
-  let d; try { d = JSON.parse(await file.text()); } catch (e) { return say("That file is not valid JSON", file.name, true); }
-  if (!Array.isArray(d.segments)) return say("That is not a meeting transcript", Array.isArray(d.blocks) ? "It looks like a checklist. Start a visit with “Use a different checklist”." : file.name, true);
-  await api(`/api/visits/${V.id}/sources`, {json: {kind: "transcript", name: d.meetingName || file.name, segments: d.segments}});
+  const invalid = {title: "This file is not a conversation", text: `"${file.name}" could not be read. The conversation must be a transcript file in Reonic's format (.json).`};
+  let d; try { d = JSON.parse(await file.text()); } catch (e) { return fail(e, invalid); }
+  if (!Array.isArray(d.segments)) return fail(null, invalid);
+  try { await api(`/api/visits/${V.id}/sources`, {json: {kind: "transcript", name: d.meetingName || file.name, segments: d.segments}}); }
+  catch (e) { return fail(e); }
   await load(true); render();
 }
 function inView() {  // the field the user is looking at: the open decision, or the answer selected in a section
@@ -676,10 +821,17 @@ async function heard(r) {
 }
 async function newVisit(checklist, named) {
   try { const made = await api("/api/visits", {json: {name: "New visit", checklist: checklist || null, checklist_name: named || null}}); go(`#/v/${made.id}/capture`); }
-  catch (e) { say("The visit could not be created", e.message, true); }
+  catch (e) { fail(e, {title: "The visit could not be started", text: "Nothing was created. Try again.", retry: true}, () => newVisit(checklist, named)); }
+}
+async function openChecklistPicker() {
+  let list; try { list = await api("/api/checklists"); } catch (e) { return fail(e, NO_CONNECTION, openChecklistPicker); }
+  $("#pickList").innerHTML = list.map(c => `<button class="ck" data-act="new" data-ck="${c.id}"><b>${esc(plain(c.name))}</b>
+    <span>${plural(c.questions, "question")} · ${plural(c.photo_slots, "photo")}${c.name === c.blocks.join(" + ") ? "" : " · " + esc(plain(c.blocks.join(", ")))}</span></button>`).join("");
+  return $("#pick").showModal();
 }
 
 document.addEventListener("click", async e => {
+  if (e.target.closest("#visitList a.vp") && !e.target.closest("[data-act]")) seenVisitProblem = "";
   if (e.target.closest("#sections .rl")) $("#sections").close();
   const fold = e.target.closest("summary[data-g]");
   if (fold) { e.preventDefault(); groupOpen[V.id + fold.dataset.g] = !fold.parentElement.open; return render(); }
@@ -691,15 +843,14 @@ document.addEventListener("click", async e => {
   const d = t.dataset, f = d.f && V.fields.find(x => x.id === d.f), it = f && item(f);
   switch (d.act) {
     case "new": $("#pick").close(); $("#visits").close(); return newVisit(null, d.ck);
-    case "new-with": { $("#visits").close(); const list = await api("/api/checklists");
-      $("#pickList").innerHTML = list.map(c => `<button class="ck" data-act="new" data-ck="${c.id}"><b>${esc(plain(c.name))}</b>
-        <span>${plural(c.questions, "question")} · ${plural(c.photo_slots, "photo")}${c.name === c.blocks.join(" + ") ? "" : " · " + esc(plain(c.blocks.join(", ")))}</span></button>`).join("");
-      return $("#pick").showModal(); }
+    case "new-with": $("#visits").close(); return openChecklistPicker();
     case "upload-checklist": $("#pick").close(); return $("#pickChecklist").click();
     case "close-pick": return $("#pick").close();
     case "mail": return openTyped("mail");
     case "sections-open": return $("#sections").showModal();
     case "sections-close": return $("#sections").close();
+    case "problem-close": retryProblem = null; $("#problem").close(); return restoreDialogFocus();
+    case "problem-retry": { const retry = retryProblem; retryProblem = null; $("#problem").close(); restoreDialogFocus(); if (retry) return retry(); return; }
     case "jump": {
       const lane = $(`#lane-${d.to}`), page = $(".capture");
       if (!lane || !page) return;
@@ -710,20 +861,14 @@ document.addEventListener("click", async e => {
     }
     case "left": onlyLeft = !!d.v; return render();
     case "hint": hintFor = hintFor === d.s ? null : d.s; return render();
-    case "del": e.preventDefault(); if (confirm("Delete this visit and its photos?")) { await api(`/api/visits/${d.id}`, {method: "DELETE"});
+    case "del": e.preventDefault(); if (confirm("Delete this visit and its photos?")) { try { await api(`/api/visits/${d.id}`, {method: "DELETE"}); } catch (x) { return fail(x); }
       if (d.id === R.vid) { localStorage.removeItem("svc.last"); go("#/"); } if ($("#visits").open) openVisits(); } return;
     case "photos": { const pick = $("#pickPhotos"); pick.dataset.slot = d.slot || "";
       if (d.slot && scene() === "capture" && !wide()) pick.setAttribute("capture", "environment"); else pick.removeAttribute("capture");  // on the phone: straight to the camera
       return pick.click(); }
     case "talk": return $("#pickTalk").click();
     case "type": return openTyped(scene() === "capture" ? "note" : "say");
-    case "fill": {
-      const id = V.id; await api(`/api/visits/${id}/run`, {method: "POST"});
-      if (R.vid !== id) return;
-      filling = id; fillingAt = Date.now(); clearTimeout(fillingTimer);
-      fillingTimer = setTimeout(() => { if (filling === id) { clearFilling(); if (R.vid === id) { if (typing()) stale = true; else render(); } } }, 30000);
-      fresh = false; await load(true); if (R.vid === id) return go(`#/v/${id}/fill`);
-    }
+    case "fill": return startFill();
     case "replay": return startReplay("");
     case "set": if (f.type === "Radio") return setItem(f.id, it.value === d.v && it.source === "human" ? {value: null} : {value: d.v});
       { const cur = new Set(it.value || []); cur.has(d.v) ? cur.delete(d.v) : cur.add(d.v); return setItem(f.id, {value: cur.size ? [...cur] : null}); }
@@ -742,21 +887,35 @@ document.addEventListener("click", async e => {
     case "heard-no": $("#heard").hidden = true; return say("Discarded", "Nothing was changed.");
     case "heard-again": $("#heard").hidden = true; return startRec();
     case "close-panel": return go(`#/v/${V.id}/review/s/${R.b}`, true);
-    case "flag": { const x = V.flags[+d.i]; if (x.fields[0] && whereIs(x.fields[0])) return go(whereIs(x.fields[0])); if (x.photos[0]) return showPhoto(x.photos[0]); return; }
-    case "ask": { const plain = homeownerMessage(), box = $("#msgText"); $("#msgSent").hidden = true;
+    case "flag-toggle": {
+      openFlag = openFlag === +d.i ? null : +d.i;
+      document.querySelectorAll(".hflag").forEach(card => {
+        const active = +card.dataset.flag === openFlag;
+        card.classList.toggle("open", active); $(".hflag-toggle", card).setAttribute("aria-expanded", String(active)); $(".hflag-more", card).hidden = !active;
+      });
+      return;
+    }
+    case "flag": { const x = V.flags[+d.i], field = (x.fields || []).find(id => whereIs(id));
+      if (field) return go(whereIs(field)); if ((x.photos || [])[0]) return showPhoto(x.photos[0]); return; }
+    case "ask": { const id = V.id; if (!await readyForAI() || R.vid !== id) return;
+      const points = homeownerPoints(), empty = !points.photos.length && !points.asks.length, plain = homeownerMessage(points), box = $("#msgText");
+      $("#msgSent").hidden = true; $("#msgEmpty").hidden = true;
       box.value = plain; $("#replyText").value = ""; $("#msgShare").hidden = !navigator.share; askLog(); $("#msg").showModal();
       $("#msgNote").textContent = "putting it in the homeowner's words…";
       try { const r = await api(`/api/visits/${V.id}/ask`);  // a better-worded draft, unless the user already started editing
-        if (r.message && box.value === plain) box.value = r.message;
+        const draft = String(r.message || "").trim();
+        if (draft && box.value === plain) box.value = r.message;
+        $("#msgEmpty").hidden = !(empty && !draft);
         $("#msgNote").textContent = r.left_out && r.left_out.length ? `not asked, only you can tell: ${r.left_out.join(" · ")}` : ""; }
-      catch (x) { $("#msgNote").textContent = ""; }
+      catch (x) { $("#msgEmpty").hidden = !empty; $("#msgNote").textContent = ""; fail(x); }
       return; }
     case "send-msg": { const text = $("#msgText").value;
       try { if (d.ch === "copied") await navigator.clipboard.writeText(text);
             else if (d.ch === "shared") await navigator.share({text});
             else await navigator.clipboard.writeText(text).catch(() => {}); }  // email: copy, then the user picks where to write it; no tab opens by itself
-      catch (x) { return sentNote("That did not work: " + x.message, null, true); }
-      await api(`/api/visits/${V.id}/followups`, {json: {text, channel: d.ch}}); await load(true); askLog();
+      catch (x) { return fail(x); }
+      try { await api(`/api/visits/${V.id}/followups`, {json: {text, channel: d.ch}}); } catch (x) { return fail(x); }
+      await load(true); askLog();
       const su = encodeURIComponent(MAIL_SUBJECT), bo = encodeURIComponent(text);
       return sentNote(d.ch === "copied" ? "Copied. Paste it into your mail or messenger."
         : d.ch === "shared" ? "Handed to your phone. Nothing is sent until you send it there."
@@ -765,9 +924,9 @@ document.addEventListener("click", async e => {
                             ["Gmail", `https://mail.google.com/mail/?view=cm&fs=1&su=${su}&body=${bo}`],
                             ["Outlook", `https://outlook.live.com/mail/0/deeplink/compose?subject=${su}&body=${bo}`],
                             ["Outlook (work)", `https://outlook.office.com/mail/deeplink/compose?subject=${su}&body=${bo}`]] : null); }
-    case "add-reply": { const text = $("#replyText").value.trim(); if (!text) return sentNote("Paste their answer into the box first.", null, true);
+    case "add-reply": { const text = $("#replyText").value.trim(); if (!text) return fail(null, {title: "Add a reply", text: "Paste their answer into the box first."});
       try { await api(`/api/visits/${V.id}/sources?run=true`, {json: {kind: "message", name: "Reply from the homeowner", text}}); }
-      catch (x) { return sentNote("The reply could not be added: " + x.message, null, true); }
+      catch (x) { return fail(x); }
       $("#msg").close(); await load(true); say("Reply added", "Reading it now. The answers update here.");
       return render(); }
     case "export": return exportJson();
@@ -775,36 +934,44 @@ document.addEventListener("click", async e => {
     case "close-photo": return $("#lightbox").close();
     case "rm-src": { if (!armed(t, "Remove?")) return;
       const s = V.sources.find(x => x.id === d.id), what = !s ? "It" : s.kind === "transcript" ? "Conversation" : s.kind === "message" ? "Message" : "Note";
-      try { removed(await api(`/api/visits/${V.id}/sources/${d.id}`, {method: "DELETE"}), what); } catch (x) { say("It could not be removed", x.message, true); }
+      try { await removed(await api(`/api/visits/${V.id}/sources/${d.id}`, {method: "DELETE"}), what); }
+      catch (x) { fail(x, x.status === 409 ? {title: "Still reading", text: "Wait until the photos and notes have been read, then remove it."} : {title: "It could not be removed", text: "Nothing was changed. Try again."}); }
       return; }
-    case "rm-photo": { if (!armed(t, "Tap again to delete this photo")) return; $("#lightbox").close();
-      try { removed(await api(`/api/visits/${V.id}/photos/${d.id}`, {method: "DELETE"}), "Photo"); } catch (x) { say("The photo could not be deleted", x.message, true); }
+    case "rm-photo": { if (!armed(t, "Tap again to delete this photo")) return;
+      try { const result = await api(`/api/visits/${V.id}/photos/${d.id}`, {method: "DELETE"}); $("#lightbox").close(); await removed(result, "Photo"); }
+      catch (x) { fail(x, x.status === 409 ? {title: "Still reading", text: "Wait until the photos and notes have been read, then remove it."} : {title: "It could not be removed", text: "Nothing was changed. Try again."}); }
       return; }
-    case "move": { const v = $("#move").value; $("#lightbox").close();
-      await api(`/api/visits/${V.id}/photos/${d.id}/slots`, {method: "PUT", json: {slots: v === "auto" ? null : v === "none" ? [] : [v]}}); await load(true); return render(); }
+    case "move": { const v = $("#move").value;
+      try { await api(`/api/visits/${V.id}/photos/${d.id}/slots`, {method: "PUT", json: {slots: v === "auto" ? null : v === "none" ? [] : [v]}}); }
+      catch (x) { return fail(x); }
+      $("#lightbox").close(); await load(true); return render(); }
   }
 });
 $("#pickPhotos").onchange = e => { upload(e.target.files, e.target.dataset.slot); e.target.value = ""; };
 $("#pickTalk").onchange = e => { if (e.target.files[0]) addTalk(e.target.files[0]); e.target.value = ""; };
 $("#pickChecklist").onchange = async e => { const file = e.target.files[0]; e.target.value = ""; if (!file) return;
-  try { const d = JSON.parse(await file.text()); if (!Array.isArray(d.blocks)) throw new Error("no blocks"); newVisit(d); } catch (x) { say("That is not a checklist file", file.name, true); } };
+  try { const d = JSON.parse(await file.text()); if (!Array.isArray(d.blocks)) throw new Error("no blocks"); newVisit(d); }
+  catch (x) { fail(x, {title: "This file is not a checklist", text: `"${file.name}" is not a checklist in Reonic's format.`}); } };
 $("#typed").onclose = async e => { const text = $("#typedText").value.trim(); if (e.target.returnValue !== "go" || !text) return;
   if (e.target.dataset.mode === "mail") {
     try { await api(`/api/visits/${V.id}/sources?run=${filled()}`, {json: {kind: "message", name: "Message from the homeowner", text}}); say("Message added", filled() ? "Reading it now" : "It is read when the checklist is filled"); }
-    catch (x) { say("That did not work", x.message, true); }
+    catch (x) { typedProblem(x); }
     await load(true); return render();
   }
-  try { heard(await api(`/api/visits/${V.id}/say${sayTo()}`, {json: {text}})); } catch (x) { say("That did not work", x.message, true); } };
+  try { heard(await api(`/api/visits/${V.id}/say${sayTo()}`, {json: {text}})); } catch (x) { typedProblem(x); } };
 document.addEventListener("focusout", async e => { const el = e.target;
-  if (el.matches && el.matches("[data-name]") && V && el.textContent.trim() && el.textContent.trim() !== V.name) { await api(`/api/visits/${V.id}`, {method: "PATCH", json: {name: el.textContent.trim()}}); load(true); } });
+  if (el.matches && el.matches("[data-name]") && V && el.textContent.trim() && el.textContent.trim() !== V.name) {
+    try { await api(`/api/visits/${V.id}`, {method: "PATCH", json: {name: el.textContent.trim()}}); load(true); } catch (x) { fail(x); }
+  } });
 document.addEventListener("keydown", e => {
   if (e.target.matches && e.target.matches("[data-name]") && e.key === "Enter") { e.preventDefault(); e.target.blur(); }
+  if (document.querySelector("dialog[open]")) return;
   if (!$("#heard").hidden) {  // what was heard is waiting: Enter sends it, Escape discards it
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); return $("#heard").requestSubmit(); }
     if (e.key === "Escape") { $("#heard").hidden = true; return say("Discarded", "Nothing was changed."); }
     if (document.activeElement === $("#heardText")) return;
   }
-  if (typing() || document.querySelector("dialog[open]") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (typing() || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.code === "Space" && !$("#dock").hidden) { e.preventDefault(); if (!e.repeat) startRec(); return; }
   if (scene() !== "review" || !V) return;
   if (R.a === "needs" && (e.key === "Enter" || /^[1-9]$/.test(e.key))) { const b = e.key === "Enter" ? $('[data-act="confirm"]') : document.querySelectorAll(".alt")[+e.key - 1]; if (b) { e.preventDefault(); b.click(); } return; }
@@ -827,11 +994,14 @@ for (const ev of ["dragover", "dragleave", "drop"]) document.addEventListener(ev
 let rec = null, chunks = [], meter = 0, starting = false, endWhenReady = false, downAt = 0, limit = 0;
 async function startRec() {
   if (rec || starting || !V) return;
+  const id = V.id; starting = true; endWhenReady = false;
+  if (!await readyForAI() || !V || V.id !== id) { starting = false; endWhenReady = false; return; }
   if (!navigator.mediaDevices?.getUserMedia) {
-    say("The microphone needs the secure address", "Open the https address of this app, or type your note.", true);
-    return openTyped(scene() === "capture" ? "note" : "say", true);
+    starting = false;
+    return fail(null, {title: "The microphone needs the secure address", text: "Open the https address of this app, or type your note.", retry: true, action: "Type instead"},
+      () => openTyped(scene() === "capture" ? "note" : "say", true));
   }
-  const orb = $("#orb"); starting = true; endWhenReady = false; $("#heard").hidden = true;
+  const orb = $("#orb"); $("#heard").hidden = true;
   try {
     const stream = await navigator.mediaDevices.getUserMedia({audio: true});
     const ctx = new (window.AudioContext || window.webkitAudioContext)(), an = ctx.createAnalyser(), buf = new Uint8Array(256);
@@ -847,7 +1017,10 @@ async function startRec() {
       orb.classList.add("think"); say("Writing down what you said");
       try { const r = await api(`/api/visits/${V.id}/transcribe`, {method: "POST", headers: {"Content-Type": blob.type || "audio/webm"}, body: blob});
         if (r.text) askHeard(r.text, to); else say("I did not catch that", "Tap the microphone, speak, then tap again."); }
-      catch (x) { say("I could not use that recording", "Try again, or type your note.", true); }
+      catch (x) {
+        const fallback = {title: "The recording could not be used", text: "Nothing was saved. Try again, or type your note.", retry: true, action: "Type instead"};
+        fail(x, fallback, problemInfo(x).kind === "service" ? startRec : () => openTyped(scene() === "capture" ? "note" : "say"));
+      }
       orb.classList.remove("think");
     };
     rec.start(); orb.classList.add("rec"); level(); starting = false;
@@ -855,7 +1028,8 @@ async function startRec() {
     say(f ? `Listening for: ${f.title}` : "Listening", "Tap the microphone again when you are done");
     limit = setTimeout(stopRec, 60000);
     if (endWhenReady) stopRec();
-  } catch (x) { starting = false; say("The microphone is not available", "Check microphone permissions, or type your note.", true); }
+  } catch (x) { starting = false; fail(x, {title: "The microphone is blocked", text: "Allow the microphone for this page in your browser's settings, or type your note.", retry: true, action: "Type instead"},
+    () => openTyped(scene() === "capture" ? "note" : "say")); }
 }
 let heardTo = "";
 function askHeard(text, to) {  // nothing is written until the user has read it and pressed Send
@@ -868,7 +1042,7 @@ $("#heard").addEventListener("submit", async e => {
   e.preventDefault(); const text = $("#heardText").value.trim(), orb = $("#orb"); $("#heard").hidden = true; $("#heardText").blur();
   if (!text) return;
   orb.classList.add("think"); say("Sending");
-  try { await heard(await api(`/api/visits/${V.id}/say${heardTo}`, {json: {text}})); } catch (x) { say("That did not work", x.message, true); }
+  try { await heard(await api(`/api/visits/${V.id}/say${heardTo}`, {json: {text}})); } catch (x) { fail(x); }
   orb.classList.remove("think");
 });
 function stopRec() { if (starting) endWhenReady = true; else if (rec && rec.state === "recording") rec.stop(); }
@@ -884,12 +1058,18 @@ for (const ev of ["pointerup", "pointercancel"]) $("#orb").addEventListener(ev, 
 
 /* ---------- start ---------- */
 $("#orb .glyph").innerHTML = I.mic; $('.dk[data-act="photos"]').innerHTML = I.cam; $('.dk[data-act="type"]').innerHTML = I.keys;
-window.addEventListener("error", e => { let b = $(".fatal"); if (!b) { b = document.createElement("div"); b.className = "fatal"; document.body.append(b); } b.textContent = `${e.message}\n${(e.filename || "").split("/").pop()}:${e.lineno}`; });
-window.addEventListener("unhandledrejection", e => say("Something went wrong", String(e.reason && e.reason.message || e.reason), true));
+$("#problem").addEventListener("close", restoreDialogFocus);
+window.addEventListener("error", e => fail(e.error || e.message, PAGE_FAILURE, () => location.reload()));
+window.addEventListener("unhandledrejection", e => { e.preventDefault(); fail(e.reason, PAGE_FAILURE, () => location.reload()); });
 window.addEventListener("hashchange", route);
 window.addEventListener("resize", () => { clearTimeout(window.rz); window.rz = setTimeout(() => { if (!typing()) render(); }, 200); });
-fetch("/static/glossary.json").then(r => r.ok ? r.json() : {}).then(words => {
+const asset = path => fetch(path).catch(e => { e.network = true; fail(e, NO_CONNECTION); return null; });
+asset("/static/glossary.json").then(r => r && r.ok ? r.json() : {}).then(words => {
   glossary = words && typeof words === "object" ? words : {};
   if (V) { if (typing()) stale = true; else render(); }
 }).catch(() => {});
+asset("/static/flag_kinds.json").then(r => r && r.ok ? r.json() : []).then(kinds => {
+  flagKinds = Array.isArray(kinds) ? kinds.filter(k => k && k.id && Array.isArray(k.words) && k.words.every(w => typeof w === "string")) : [];
+  if (V && scene() === "handover") { if (typing()) stale = true; else render(); }
+}).catch(() => { flagKinds = []; });
 route();

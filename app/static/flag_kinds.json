@@ -1,0 +1,146 @@
+[
+  {
+    "id": "asbestos",
+    "label": "Possible asbestos",
+    "tint": "clay",
+    "words": [
+      "asbestos",
+      "eternit",
+      "fibre cement",
+      "fiber cement",
+      "fibre-cement"
+    ],
+    "why": "Old corrugated fibre-cement roofs may contain asbestos. Nobody should drill or cut them until a specialist has checked."
+  },
+  {
+    "id": "cabinet",
+    "label": "Meter cabinet",
+    "tint": "ochre",
+    "words": [
+      "meter cabinet",
+      "fuse board",
+      "screw-in",
+      "screw fuses",
+      "wooden board",
+      "meter board",
+      "meter panel"
+    ],
+    "why": "Old cabinets often have to be replaced before solar or a heat pump can be connected. It is one of the most expensive surprises."
+  },
+  {
+    "id": "fuse",
+    "label": "Main fuse",
+    "tint": "sky",
+    "words": [
+      "main fuse",
+      "fuse rating",
+      "connection box",
+      "house connection"
+    ],
+    "why": "A heat pump and a wallbox draw a lot of current, so the main fuse rating decides what can be connected. It is often behind a sealed cover."
+  },
+  {
+    "id": "access",
+    "label": "Access",
+    "tint": "plum",
+    "words": [
+      "stairs",
+      "doorway",
+      "door",
+      "passage",
+      "headroom",
+      "narrow",
+      "access"
+    ],
+    "why": "Narrow doors or steep stairs can make it impossible to bring the indoor unit or a tank into the house."
+  },
+  {
+    "id": "neighbours",
+    "label": "Distance to neighbours",
+    "tint": "moss",
+    "words": [
+      "neighbour",
+      "neighbor",
+      "noise",
+      "boundary"
+    ],
+    "why": "The outdoor unit makes noise and needs enough distance to neighbouring buildings."
+  },
+  {
+    "id": "existing",
+    "label": "Existing system",
+    "tint": "moss",
+    "words": [
+      "existing pv",
+      "existing solar",
+      "solar thermal",
+      "collector",
+      "wallbox",
+      "balcony module",
+      "inverter"
+    ],
+    "why": "Existing solar, solar thermal collectors or a wallbox change the plan."
+  },
+  {
+    "id": "roof",
+    "label": "Roof area",
+    "tint": "stone",
+    "words": [
+      "skylight",
+      "chimney",
+      "dormer",
+      "satellite",
+      "shading",
+      "shade",
+      "roof area",
+      "obstacle"
+    ],
+    "why": "Chimneys, skylights and dormers reduce the usable roof area and cast shade on the panels."
+  },
+  {
+    "id": "hotwater",
+    "label": "Hot water",
+    "tint": "sky",
+    "words": [
+      "hot water",
+      "water tank",
+      "storage tank",
+      "instantaneous",
+      "combi"
+    ],
+    "why": "Without a hot water tank, a heat pump usually needs a new one, and a place to put it."
+  },
+  {
+    "id": "listed",
+    "label": "Listed building",
+    "tint": "plum",
+    "words": [
+      "listed",
+      "heritage",
+      "monument"
+    ],
+    "why": "A listed building may need a permit before anything is mounted on the roof."
+  },
+  {
+    "id": "photos",
+    "label": "Photos to retake",
+    "tint": "ochre",
+    "words": [
+      "retake",
+      "blurry",
+      "blurred",
+      "too dark",
+      "glare",
+      "unusable",
+      "hard to use"
+    ],
+    "why": "A photo that cannot be read cannot prove anything. Retaking it on site saves a second visit."
+  },
+  {
+    "id": "note",
+    "label": "Good to know",
+    "tint": "stone",
+    "words": [],
+    "why": ""
+  }
+]

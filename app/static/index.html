@@ -40,6 +40,7 @@
 </form></dialog>
 <dialog id="msg"><form method="dialog" class="dlg">
   <p class="eyebrow">Ask the homeowner · read it, change it, then send it yourself</p>
+  <p class="why" id="msgEmpty" hidden>Nothing is missing that the homeowner could send. What is still open needs you or the installer.</p>
   <textarea id="msgText" rows="10"></textarea>
   <p class="mono" id="msgNote"></p>
   <div class="dlg-row"><span class="mono grow" id="msgLog"></span>
@@ -51,6 +52,13 @@
   <textarea id="replyText" rows="4" placeholder="Paste what the homeowner answered"></textarea>
   <div class="dlg-row"><button class="btn ghost" value="cancel">Close</button><button class="btn volt" type="button" data-act="add-reply">Add the reply</button></div>
 </form></dialog>
+<dialog id="problem" aria-labelledby="problemTitle" aria-describedby="problemText"><div class="dlg">
+  <h3 id="problemTitle"></h3>
+  <p class="why" id="problemText"></p>
+  <details id="problemDetails"><summary>Details</summary><pre id="problemRaw"></pre></details>
+  <div class="dlg-row"><button class="btn ghost" type="button" data-act="problem-close">Close</button>
+    <button class="btn volt" type="button" data-act="problem-retry">Try again</button></div>
+</div></dialog>
 <dialog id="visits"><div class="dlg">
   <div class="dlg-head"><p class="eyebrow">Your visits</p><button class="x" data-act="close-visits" aria-label="Close">×</button></div>
   <div id="visitList"></div>
