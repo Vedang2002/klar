@@ -1,4 +1,4 @@
-# Klar: the site visit copilot
+# [**Klar**](https://klar-5btz.onrender.com): the site visit copilot
 
 **Photos and the conversation from a home visit go in. The installer's checklist comes out, every answer with its
 proof, and anything missing or contradictory flagged before the consultant leaves the house.**
