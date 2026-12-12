@@ -39,6 +39,7 @@ def _conn() -> sqlite3.Connection:
 
 
 def init() -> None:
+    config.DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     with _lock, _conn() as c:
         c.executescript(SCHEMA)
         if "usd" not in [r["name"] for r in c.execute("PRAGMA table_info(usage)")]:

@@ -1,0 +1,470 @@
+{
+ "name": "Novak · voice notes and an email, no conversation",
+ "about": "Our own visit: the owner was not on site, so there is no conversation. Input: five voice notes from the consultant, an email from the owner (tests/visits/novak/email.txt) and 8 photos we generated. The consultant corrects himself twice (roof pitch, tank size). The owner writes 'no PV yet' and then mentions a tenant's balcony module. A flat gravel roof fits no tile option. The owner does not live there. One photo shows only boots.",
+ "visit_id": "3e5d854c43",
+ "seconds": 23.9,
+ "model": "gpt-6.1-terra / gpt-6-luna",
+ "models": {
+  "photos": "gpt-6.1-terra",
+  "conversation": "gpt-6.1-terra",
+  "audit": "gpt-6.1-terra",
+  "judge": "gpt-6.1-terra",
+  "small": "gpt-6-luna"
+ },
+ "effort": {
+  "vision": "none",
+  "read": "none",
+  "audit": "none",
+  "judge": "none",
+  "fast": "none"
+ },
+ "tokens": 100490,
+ "calls": 27,
+ "usd": 0.0811,
+ "spend": {
+  "usd": 0.0811,
+  "input": 95013,
+  "cached": 42501,
+  "output": 5477,
+  "reasoning": 0,
+  "calls": 27,
+  "by_model": {
+   "gpt-6-luna": {
+    "calls": 1,
+    "input": 360,
+    "cached": 0,
+    "output": 142,
+    "reasoning": 0,
+    "usd": 0.0001
+   },
+   "gpt-6.1-terra": {
+    "calls": 26,
+    "input": 94653,
+    "cached": 42501,
+    "output": 5335,
+    "reasoning": 0,
+    "usd": 0.081
+   }
+  },
+  "unpriced": []
+ },
+ "steps": {
+  "photos": 6.0,
+  "speakers": 0.1,
+  "read": 7.9,
+  "sort": 0.0,
+  "verify": 4.5,
+  "cross": 4.0,
+  "flags": 2.9
+ },
+ "counts": {
+  "filled": 25,
+  "missing": 29,
+  "needs_human": 1
+ },
+ "tally": {
+  "match": 31,
+  "wrong": 1,
+  "missed": 0,
+  "invented": 0
+ },
+ "rows": [
+  {
+   "alias": "F01",
+   "title": "Desired system size in kWp",
+   "segment": "PV: Basic customer information",
+   "expected": {
+    "is": "As much as possible",
+    "from": "message"
+   },
+   "got": "As much as possible",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F03",
+   "title": "When should the project be carried out?",
+   "segment": "PV: Basic customer information",
+   "expected": {
+    "is": "In 6-12 months",
+    "from": "message"
+   },
+   "got": "In 6-12 months",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F04",
+   "title": "Competing offer received?",
+   "segment": "PV: Basic customer information",
+   "expected": {
+    "is": "Yes",
+    "from": "message"
+   },
+   "got": "Yes",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F06",
+   "title": "Is the building listed (heritage protection)?",
+   "segment": "PV: Building and scaffolding",
+   "expected": {
+    "is": "No",
+    "from": "message"
+   },
+   "got": "No",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F07",
+   "title": "Ownership",
+   "segment": "PV: Building and scaffolding",
+   "expected": {
+    "is": "Owner only",
+    "from": "message"
+   },
+   "got": "Owner only",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F08",
+   "title": "Can scaffolding be put up?",
+   "segment": "PV: Building and scaffolding",
+   "expected": "Yes",
+   "got": "Yes",
+   "status": "filled",
+   "result": "match",
+   "note": "Scaffolding is not possible on the street side; the paved courtyard has plenty of room."
+  },
+  {
+   "alias": "F12",
+   "title": "Roof pitch",
+   "segment": "PV: Roof planning",
+   "expected": {
+    "contains": [
+     "2"
+    ],
+    "not": [
+     "3"
+    ]
+   },
+   "got": "2 degrees",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F13",
+   "title": "Tile type",
+   "segment": "PV: Roof planning",
+   "expected": {
+    "any_of": [
+     "Other",
+     null
+    ]
+   },
+   "got": "Other",
+   "status": "filled",
+   "result": "match",
+   "note": "The roof has a gravel covering rather than tiles. The roof covering is gravel on bitumen."
+  },
+  {
+   "alias": "F16",
+   "title": "Meter cabinet replacement",
+   "segment": "PV: Meter cabinet",
+   "expected": "Yes",
+   "got": "Yes",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F17",
+   "title": "Meter cabinet number",
+   "segment": "PV: Meter cabinet",
+   "expected": null,
+   "got": "",
+   "status": "missing",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F18",
+   "title": "How is hot water supplied?",
+   "segment": "HP: Basic planning information",
+   "expected": [
+    "Hot water storage tank"
+   ],
+   "got": "Hot water storage tank",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F21",
+   "title": "More information about the hot water",
+   "segment": "HP: Basic planning information",
+   "expected": {
+    "contains": [
+     "300"
+    ],
+    "not": [
+     "200"
+    ]
+   },
+   "got": "300-litre hot water storage tank next to the gas boiler.",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F31",
+   "title": "Customer's date of birth",
+   "segment": "PV system",
+   "expected": {
+    "contains": [
+     "1968"
+    ],
+    "from": "message"
+   },
+   "got": "9 January 1968",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F34",
+   "title": "Existing PV system (incl. balcony solar)",
+   "segment": "PV system",
+   "expected": "Yes",
+   "got": "Yes",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F35",
+   "title": "Details of the existing system (kWp, inverter type, year installed)",
+   "segment": "PV system",
+   "expected": {
+    "contains": [
+     "600"
+    ]
+   },
+   "got": "Tenant's balcony module on second floor; approximately 0.6 kWp; installed 2023.",
+   "status": "needs_human",
+   "result": "wrong",
+   "note": "Double-check: The homeowner is uncertain about the 600 W rating, and it is not clear that this is the module's peak rating."
+  },
+  {
+   "alias": "F36",
+   "title": "Meter number",
+   "segment": "PV system",
+   "expected": {
+    "contains": [
+     "1EMH0007441902"
+    ]
+   },
+   "got": "1EMH0007441902",
+   "status": "filled",
+   "result": "match",
+   "note": "This is the general power meter number."
+  },
+  {
+   "alias": "F37",
+   "title": "Meter location",
+   "segment": "PV system",
+   "expected": {
+    "contains": [
+     "basement"
+    ]
+   },
+   "got": "Basement meter room, left of the stairs",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F39",
+   "title": "Property type",
+   "segment": "PV system",
+   "expected": "Multi-family house",
+   "got": "Multi-family house",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F22",
+   "title": "Photos of the current heating system",
+   "segment": "HP: Indoor technical feasibility",
+   "expected": {
+    "status": "missing"
+   },
+   "got": "1 photo(s)",
+   "status": "missing",
+   "result": "match",
+   "note": "No photo for: Nameplate of the current heating system."
+  },
+  {
+   "alias": "F29",
+   "title": "How far is the heat pump's location from neighbouring buildings?",
+   "segment": "HP: Outdoor technical feasibility",
+   "expected": null,
+   "got": "",
+   "status": "missing",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F33",
+   "title": "Connection to the control box",
+   "segment": "PV system",
+   "expected": null,
+   "got": "",
+   "status": "missing",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "all",
+   "title": "Every answer has its evidence, signatures stay empty",
+   "segment": "Evidence",
+   "expected": "0 without",
+   "got": "0 without, 0 signed",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P01",
+   "title": "Photo: Gravel flat roof with skylights",
+   "segment": "Photo slots",
+   "expected": [
+    "S02"
+   ],
+   "got": "S02, S03",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P02",
+   "title": "Photo: Flat gravel roof with equipment",
+   "segment": "Photo slots",
+   "expected": [
+    "S03",
+    "S02"
+   ],
+   "got": "S02, S03",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P03",
+   "title": "Photo: Old exposed meter board",
+   "segment": "Photo slots",
+   "expected": [
+    "S05"
+   ],
+   "got": "S05",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P04",
+   "title": "Photo: Ferraris electricity meter close-up",
+   "segment": "Photo slots",
+   "expected": [
+    "S13",
+    "S17",
+    "-"
+   ],
+   "got": "",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P05",
+   "title": "Photo: Apartment building and paved courtyard",
+   "segment": "Photo slots",
+   "expected": [
+    "S01"
+   ],
+   "got": "S01, S11",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P06",
+   "title": "Photo: Street-facing apartment building facade",
+   "segment": "Photo slots",
+   "expected": [
+    "S01",
+    "S02",
+    "-"
+   ],
+   "got": "S01",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P07",
+   "title": "Photo: Boiler and hot water tank",
+   "segment": "Photo slots",
+   "expected": [
+    "S07"
+   ],
+   "got": "S07, S09",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P08",
+   "title": "Photo: Floor, wall base and feet",
+   "segment": "Photo slots",
+   "expected": [
+    "-"
+   ],
+   "got": "",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "flag",
+   "title": "Flag: meter",
+   "segment": "Flags",
+   "expected": "raised",
+   "got": "raised",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "flag",
+   "title": "No false flag: asbestos",
+   "segment": "Flags",
+   "expected": "not raised",
+   "got": "not raised",
+   "status": "",
+   "result": "match",
+   "note": ""
+  }
+ ],
+ "ran": "2026-12-12T16:53:22+00:00"
+}

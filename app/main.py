@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import agent, config, ingest, llm, store, tools
+from . import agent, config, demo, ingest, llm, store, tools
 
 STATIC = Path(__file__).parent / "static"
 
@@ -39,6 +39,7 @@ def _watcher():
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     store.init()
+    demo.seed_if_empty()
     ingest.sync()
     if config.WATCH_SECONDS > 0:
         threading.Thread(target=_watcher, daemon=True).start()
@@ -287,7 +288,7 @@ def visit_rename(vid: str, body: NameIn):
 @app.get("/api/eval")
 def eval_results():
     """Scores of our own test visits (written by scripts/evaluate.py), for the page that shows how we know it works."""
-    d = config.ROOT / "var" / "eval"
+    d = config.EVAL_DIR
     return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(d.glob("*.json"))] if d.exists() else []
 
 

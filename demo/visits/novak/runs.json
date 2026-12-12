@@ -1,0 +1,337 @@
+{
+  "runs": [
+    {
+      "id": 173,
+      "goal": "Fill the checklist for \"Test · Novak · voice notes and an email, no conversation\"",
+      "trigger": "test",
+      "status": "done",
+      "started": "2026-12-12T16:52:59+00:00",
+      "ended": "2026-12-12T16:53:22+00:00",
+      "summary": "{\"filled\": 25, \"missing\": 29, \"needs_human\": 1}",
+      "role": "pipeline",
+      "parent_id": null
+    }
+  ],
+  "steps": [
+    {
+      "id": 2461,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:01+00:00",
+      "kind": "speakers",
+      "name": "v1",
+      "payload": "{\"roles\": {\"Consultant\": \"consultant\"}}"
+    },
+    {
+      "id": 2462,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:01+00:00",
+      "kind": "speakers",
+      "name": "v2",
+      "payload": "{\"roles\": {\"Consultant\": \"consultant\"}}"
+    },
+    {
+      "id": 2463,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:01+00:00",
+      "kind": "speakers",
+      "name": "v3",
+      "payload": "{\"roles\": {\"Consultant\": \"consultant\"}}"
+    },
+    {
+      "id": 2464,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:01+00:00",
+      "kind": "speakers",
+      "name": "v4",
+      "payload": "{\"roles\": {\"Consultant\": \"consultant\"}}"
+    },
+    {
+      "id": 2465,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:01+00:00",
+      "kind": "speakers",
+      "name": "v5",
+      "payload": "{\"roles\": {\"Consultant\": \"consultant\"}}"
+    },
+    {
+      "id": 2466,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:01+00:00",
+      "kind": "speakers",
+      "name": "m6",
+      "payload": "{\"roles\": {\"Homeowner\": \"homeowner\"}}"
+    },
+    {
+      "id": 2467,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:01+00:00",
+      "kind": "speakers",
+      "name": "Who is speaking",
+      "payload": "{\"seconds\": 0.1, \"detail\": \"6 new\"}"
+    },
+    {
+      "id": 2468,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:03+00:00",
+      "kind": "said",
+      "name": "v5 · risks that were said",
+      "payload": "{\"risks\": [], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 1503, \"output_tokens\": 12, \"seconds\": 1.3}"
+    },
+    {
+      "id": 2469,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:03+00:00",
+      "kind": "said",
+      "name": "v1 · risks that were said",
+      "payload": "{\"risks\": [], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 1508, \"output_tokens\": 12, \"seconds\": 1.3}"
+    },
+    {
+      "id": 2470,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:03+00:00",
+      "kind": "said",
+      "name": "v2 · risks that were said",
+      "payload": "{\"risks\": [], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 1491, \"output_tokens\": 12, \"seconds\": 1.4}"
+    },
+    {
+      "id": 2471,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:03+00:00",
+      "kind": "said",
+      "name": "v4 · risks that were said",
+      "payload": "{\"risks\": [], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 1495, \"output_tokens\": 12, \"seconds\": 1.6}"
+    },
+    {
+      "id": 2472,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:03+00:00",
+      "kind": "said",
+      "name": "m6 · risks that were said",
+      "payload": "{\"risks\": [\"An existing tenant balcony module affects the PV plan and grid registration.\"], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 1708, \"output_tokens\": 65, \"seconds\": 1.8}"
+    },
+    {
+      "id": 2473,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:03+00:00",
+      "kind": "read",
+      "name": "v4 · all fields",
+      "payload": "{\"answers\": 1, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 3687, \"output_tokens\": 85, \"seconds\": 2.1}"
+    },
+    {
+      "id": 2474,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:04+00:00",
+      "kind": "said",
+      "name": "v3 · risks that were said",
+      "payload": "{\"risks\": [\"The old meter board with seven meters and screw fuses must be replaced.\"], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 1523, \"output_tokens\": 83, \"seconds\": 2.1}"
+    },
+    {
+      "id": 2475,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:04+00:00",
+      "kind": "read",
+      "name": "v2 · all fields",
+      "payload": "{\"answers\": 2, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 3683, \"output_tokens\": 149, \"seconds\": 2.8}"
+    },
+    {
+      "id": 2476,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:04+00:00",
+      "kind": "photo",
+      "name": "P08",
+      "payload": "{\"subject\": \"Floor, wall base and feet\", \"slots\": [], \"issues\": [\"finger or object in frame\"], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 5812, \"output_tokens\": 129, \"seconds\": 3.0}"
+    },
+    {
+      "id": 2477,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:05+00:00",
+      "kind": "read",
+      "name": "v1 · all fields",
+      "payload": "{\"answers\": 4, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 3700, \"output_tokens\": 245, \"seconds\": 4.0}"
+    },
+    {
+      "id": 2478,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:06+00:00",
+      "kind": "photo",
+      "name": "P04",
+      "payload": "{\"subject\": \"Ferraris electricity meter close-up\", \"slots\": [], \"issues\": [], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6447, \"output_tokens\": 246, \"seconds\": 4.3}"
+    },
+    {
+      "id": 2479,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:06+00:00",
+      "kind": "photo",
+      "name": "P03",
+      "payload": "{\"subject\": \"Old exposed meter board\", \"slots\": [\"S05\"], \"issues\": [], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 5813, \"output_tokens\": 257, \"seconds\": 4.6}"
+    },
+    {
+      "id": 2480,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:06+00:00",
+      "kind": "photo",
+      "name": "P02",
+      "payload": "{\"subject\": \"Flat gravel roof with equipment\", \"slots\": [\"S02\", \"S03\"], \"issues\": [], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 5813, \"output_tokens\": 299, \"seconds\": 4.7}"
+    },
+    {
+      "id": 2481,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:06+00:00",
+      "kind": "photo",
+      "name": "P01",
+      "payload": "{\"subject\": \"Gravel flat roof with skylights\", \"slots\": [\"S02\", \"S03\"], \"issues\": [], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 5813, \"output_tokens\": 294, \"seconds\": 4.8}"
+    },
+    {
+      "id": 2482,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:06+00:00",
+      "kind": "read",
+      "name": "v5 · all fields",
+      "payload": "{\"answers\": 3, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 3695, \"output_tokens\": 311, \"seconds\": 4.7}"
+    },
+    {
+      "id": 2483,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:06+00:00",
+      "kind": "photo",
+      "name": "P06",
+      "payload": "{\"subject\": \"Street-facing apartment building facade\", \"slots\": [\"S01\"], \"issues\": [], \"answers\": [\"F39\"], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 5813, \"output_tokens\": 311, \"seconds\": 5.0}"
+    },
+    {
+      "id": 2484,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:07+00:00",
+      "kind": "read",
+      "name": "v3 · all fields",
+      "payload": "{\"answers\": 6, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 3715, \"output_tokens\": 353, \"seconds\": 5.2}"
+    },
+    {
+      "id": 2485,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:07+00:00",
+      "kind": "photo",
+      "name": "P05",
+      "payload": "{\"subject\": \"Apartment building and paved courtyard\", \"slots\": [\"S01\", \"S11\"], \"issues\": [], \"answers\": [\"F39\"], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6447, \"output_tokens\": 361, \"seconds\": 5.7}"
+    },
+    {
+      "id": 2486,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:07+00:00",
+      "kind": "photo",
+      "name": "P07",
+      "payload": "{\"subject\": \"Boiler and hot water tank\", \"slots\": [\"S07\", \"S09\"], \"issues\": [], \"answers\": [\"F18\"], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 5812, \"output_tokens\": 395, \"seconds\": 5.9}"
+    },
+    {
+      "id": 2487,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:07+00:00",
+      "kind": "photos",
+      "name": "Reading the photos",
+      "payload": "{\"seconds\": 6.0, \"detail\": \"8 new\"}"
+    },
+    {
+      "id": 2488,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:07+00:00",
+      "kind": "sort",
+      "name": "Sorting photos into slots",
+      "payload": "{\"seconds\": 0.0}"
+    },
+    {
+      "id": 2489,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:09+00:00",
+      "kind": "read",
+      "name": "m6 · all fields",
+      "payload": "{\"answers\": 11, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 3900, \"output_tokens\": 599, \"seconds\": 7.9}"
+    },
+    {
+      "id": 2490,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:09+00:00",
+      "kind": "read",
+      "name": "Reading the conversation",
+      "payload": "{\"seconds\": 7.9, \"detail\": \"6 new\"}"
+    },
+    {
+      "id": 2491,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:14+00:00",
+      "kind": "verify",
+      "name": "10 answers",
+      "payload": "{\"unsupported\": [], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 2026, \"output_tokens\": 283, \"seconds\": 4.4}"
+    },
+    {
+      "id": 2492,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:14+00:00",
+      "kind": "verify",
+      "name": "10 answers",
+      "payload": "{\"unsupported\": [], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 2441, \"output_tokens\": 278, \"seconds\": 4.4}"
+    },
+    {
+      "id": 2493,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:14+00:00",
+      "kind": "verify",
+      "name": "10 answers",
+      "payload": "{\"unsupported\": [\"Meter number\", \"Meter location\"], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 1998, \"output_tokens\": 290, \"seconds\": 4.5}"
+    },
+    {
+      "id": 2494,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:14+00:00",
+      "kind": "verify",
+      "name": "Checking every answer against its evidence",
+      "payload": "{\"seconds\": 4.5, \"detail\": \"30 checked · 2 dropped · 0 corrected · 4 to double-check\"}"
+    },
+    {
+      "id": 2495,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:16+00:00",
+      "kind": "cross",
+      "name": "cross-check",
+      "payload": "{\"fields\": 39, \"disagreements\": [\"More information about the building\"], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 1499, \"output_tokens\": 72, \"seconds\": 2.4}"
+    },
+    {
+      "id": 2496,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:18+00:00",
+      "kind": "contradictions",
+      "name": "photos against what was said",
+      "payload": "{\"checked\": 19, \"found\": [], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 3442, \"output_tokens\": 12, \"seconds\": 1.5}"
+    },
+    {
+      "id": 2497,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:18+00:00",
+      "kind": "cross",
+      "name": "Cross-checking photos and conversation",
+      "payload": "{\"seconds\": 4.0, \"detail\": \"1 disagreement(s)\"}"
+    },
+    {
+      "id": 2498,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:19+00:00",
+      "kind": "quality",
+      "name": "photo quality check",
+      "payload": "{\"fields\": 2, \"model\": \"gpt-6-luna\", \"input_tokens\": 360, \"output_tokens\": 142, \"seconds\": 1.5}"
+    },
+    {
+      "id": 2499,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:22+00:00",
+      "kind": "flags",
+      "name": "risks for the planner",
+      "payload": "{\"flags\": [\"The old seven-meter board must be replaced before connecting the new system.\", \"The main fuse rating is not visible; establish it before assessing connection capacity.\", \"The tenant’s existing balcony module affects PV design and grid registration; verify its rating.\", \"Skylights, ventilation equipment and antennas reduce usable roof area and may shade modules.\"], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 3869, \"output_tokens\": 170, \"seconds\": 2.9}"
+    },
+    {
+      "id": 2500,
+      "run_id": 173,
+      "ts": "2026-12-12T16:53:22+00:00",
+      "kind": "flags",
+      "name": "Checking for risks",
+      "payload": "{\"seconds\": 2.9, \"detail\": \"4 flag(s)\"}"
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "runs": [
+    {
+      "id": 174,
+      "goal": "Fill the checklist for \"Test · Petersen · existing PV, two meters, and talk that is not about this house\"",
+      "trigger": "test",
+      "status": "done",
+      "started": "2026-12-12T16:53:23+00:00",
+      "ended": "2026-12-12T16:53:56+00:00",
+      "summary": "{\"missing\": 17, \"filled\": 36, \"needs_human\": 2}",
+      "role": "pipeline",
+      "parent_id": null
+    }
+  ],
+  "steps": [
+    {
+      "id": 2501,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:30+00:00",
+      "kind": "speakers",
+      "name": "t1",
+      "payload": "{\"roles\": {\"Speaker 1\": \"consultant\", \"Speaker 2\": \"homeowner\", \"Speaker 3\": \"household\", \"Speaker 4\": \"media\"}, \"model\": \"gpt-6-luna\", \"input_tokens\": 2339, \"output_tokens\": 71, \"seconds\": 6.9}"
+    },
+    {
+      "id": 2502,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:30+00:00",
+      "kind": "speakers",
+      "name": "Who is speaking",
+      "payload": "{\"seconds\": 7.0, \"detail\": \"1 new\"}"
+    },
+    {
+      "id": 2503,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:31+00:00",
+      "kind": "photo",
+      "name": "P01",
+      "payload": "{\"subject\": \"Roof with existing PV modules\", \"slots\": [\"S02\", \"S01\"], \"issues\": [], \"answers\": [\"F34\", \"F13\"], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 5813, \"output_tokens\": 450, \"seconds\": 7.2}"
+    },
+    {
+      "id": 2504,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:32+00:00",
+      "kind": "read",
+      "name": "t1 · PV: Roof planning",
+      "payload": "{\"answers\": 0, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4454, \"output_tokens\": 10, \"seconds\": 1.4}"
+    },
+    {
+      "id": 2505,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:33+00:00",
+      "kind": "said",
+      "name": "t1 · risks that were said",
+      "payload": "{\"risks\": [\"Existing 6.2 kWp PV will remain and must be integrated into the heat pump plan.\"], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 3729, \"output_tokens\": 87, \"seconds\": 2.1}"
+    },
+    {
+      "id": 2506,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:33+00:00",
+      "kind": "read",
+      "name": "t1 · PV: Meter cabinet",
+      "payload": "{\"answers\": 2, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4454, \"output_tokens\": 144, \"seconds\": 2.9}"
+    },
+    {
+      "id": 2507,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:34+00:00",
+      "kind": "photo",
+      "name": "P06",
+      "payload": "{\"subject\": \"Open meter cabinet with two meters\", \"slots\": [\"S05\"], \"issues\": [], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 5812, \"output_tokens\": 230, \"seconds\": 10.1}"
+    },
+    {
+      "id": 2508,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:34+00:00",
+      "kind": "read",
+      "name": "t1 · PV: Building and scaffolding",
+      "payload": "{\"answers\": 2, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4534, \"output_tokens\": 171, \"seconds\": 3.2}"
+    },
+    {
+      "id": 2509,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:34+00:00",
+      "kind": "read",
+      "name": "t1 · HP: Basic planning information",
+      "payload": "{\"answers\": 3, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4491, \"output_tokens\": 193, \"seconds\": 3.4}"
+    },
+    {
+      "id": 2510,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:34+00:00",
+      "kind": "read",
+      "name": "t1 · HP: Outdoor technical feasibility",
+      "payload": "{\"answers\": 2, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4487, \"output_tokens\": 203, \"seconds\": 3.6}"
+    },
+    {
+      "id": 2511,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:34+00:00",
+      "kind": "photo",
+      "name": "P10",
+      "payload": "{\"subject\": \"Closed service connection box\", \"slots\": [\"S15\"], \"issues\": [], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6446, \"output_tokens\": 242, \"seconds\": 10.6}"
+    },
+    {
+      "id": 2512,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:34+00:00",
+      "kind": "read",
+      "name": "t1 · HP: Indoor technical feasibility",
+      "payload": "{\"answers\": 2, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4495, \"output_tokens\": 244, \"seconds\": 3.7}"
+    },
+    {
+      "id": 2513,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:34+00:00",
+      "kind": "photo",
+      "name": "P07",
+      "payload": "{\"subject\": \"Digital electricity meter, feed-in reading\", \"slots\": [\"S14\"], \"issues\": [\"subject cut off\"], \"answers\": [\"F36\"], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6446, \"output_tokens\": 330, \"seconds\": 10.8}"
+    },
+    {
+      "id": 2514,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:35+00:00",
+      "kind": "photo",
+      "name": "P05",
+      "payload": "{\"subject\": \"Marked interior wall penetration\", \"slots\": [\"S10\"], \"issues\": [], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6446, \"output_tokens\": 247, \"seconds\": 11.1}"
+    },
+    {
+      "id": 2515,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:35+00:00",
+      "kind": "read",
+      "name": "t1 · PV: Basic customer information",
+      "payload": "{\"answers\": 3, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4628, \"output_tokens\": 264, \"seconds\": 4.1}"
+    },
+    {
+      "id": 2516,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:35+00:00",
+      "kind": "photo",
+      "name": "P03",
+      "payload": "{\"subject\": \"Heating system nameplate close-up\", \"slots\": [\"S08\"], \"issues\": [], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 5813, \"output_tokens\": 347, \"seconds\": 11.4}"
+    },
+    {
+      "id": 2517,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:35+00:00",
+      "kind": "photo",
+      "name": "P04",
+      "payload": "{\"subject\": \"Boiler room and open floor area\", \"slots\": [\"S09\", \"S07\"], \"issues\": [\"subject cut off\"], \"answers\": [\"F18\"], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 5812, \"output_tokens\": 348, \"seconds\": 11.8}"
+    },
+    {
+      "id": 2518,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:35+00:00",
+      "kind": "photo",
+      "name": "P11",
+      "payload": "{\"subject\": \"Marked exterior brick wall\", \"slots\": [\"S12\", \"S11\"], \"issues\": [], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6447, \"output_tokens\": 283, \"seconds\": 11.9}"
+    },
+    {
+      "id": 2519,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:35+00:00",
+      "kind": "photo",
+      "name": "P02",
+      "payload": "{\"subject\": \"Boiler and hot water tank\", \"slots\": [\"S07\", \"S09\"], \"issues\": [], \"answers\": [\"F18\"], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 5812, \"output_tokens\": 355, \"seconds\": 12.0}"
+    },
+    {
+      "id": 2520,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:36+00:00",
+      "kind": "photo",
+      "name": "P08",
+      "payload": "{\"subject\": \"Wall-mounted SMA solar inverter\", \"slots\": [], \"issues\": [], \"answers\": [\"F34\", \"F35\"], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6446, \"output_tokens\": 302, \"seconds\": 12.4}"
+    },
+    {
+      "id": 2521,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:36+00:00",
+      "kind": "read",
+      "name": "t1 · Heat pump",
+      "payload": "{\"answers\": 6, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4624, \"output_tokens\": 399, \"seconds\": 5.5}"
+    },
+    {
+      "id": 2522,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:37+00:00",
+      "kind": "photo",
+      "name": "P09",
+      "payload": "{\"subject\": \"Tiled roof with existing PV\", \"slots\": [\"S02\", \"S01\"], \"issues\": [\"finger or object in frame\"], \"answers\": [\"F34\"], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6447, \"output_tokens\": 399, \"seconds\": 13.0}"
+    },
+    {
+      "id": 2523,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:37+00:00",
+      "kind": "photos",
+      "name": "Reading the photos",
+      "payload": "{\"seconds\": 13.1, \"detail\": \"11 new\"}"
+    },
+    {
+      "id": 2524,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:37+00:00",
+      "kind": "sort",
+      "name": "Sorting photos into slots",
+      "payload": "{\"seconds\": 0.0}"
+    },
+    {
+      "id": 2525,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:37+00:00",
+      "kind": "read",
+      "name": "t1 · PV system",
+      "payload": "{\"answers\": 8, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4810, \"output_tokens\": 479, \"seconds\": 6.4}"
+    },
+    {
+      "id": 2526,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:37+00:00",
+      "kind": "read",
+      "name": "Reading the conversation",
+      "payload": "{\"seconds\": 6.5, \"detail\": \"1 new\"}"
+    },
+    {
+      "id": 2527,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:40+00:00",
+      "kind": "verify",
+      "name": "5 answers",
+      "payload": "{\"unsupported\": [], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 1419, \"output_tokens\": 126, \"seconds\": 2.6}"
+    },
+    {
+      "id": 2528,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:41+00:00",
+      "kind": "verify",
+      "name": "10 answers",
+      "payload": "{\"unsupported\": [], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 2881, \"output_tokens\": 253, \"seconds\": 4.2}"
+    },
+    {
+      "id": 2529,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:43+00:00",
+      "kind": "verify",
+      "name": "10 answers",
+      "payload": "{\"unsupported\": [], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 3007, \"output_tokens\": 291, \"seconds\": 6.3}"
+    },
+    {
+      "id": 2530,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:47+00:00",
+      "kind": "verify",
+      "name": "10 answers",
+      "payload": "{\"unsupported\": [], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 2216, \"output_tokens\": 268, \"seconds\": 9.8}"
+    },
+    {
+      "id": 2531,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:47+00:00",
+      "kind": "verify",
+      "name": "Checking every answer against its evidence",
+      "payload": "{\"seconds\": 9.9, \"detail\": \"35 checked · 0 dropped · 0 corrected · 1 to double-check\"}"
+    },
+    {
+      "id": 2532,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:50+00:00",
+      "kind": "cross",
+      "name": "cross-check",
+      "payload": "{\"fields\": 39, \"disagreements\": [\"Details of the existing system (kWp, inverter type, year installed)\"], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 1496, \"output_tokens\": 65, \"seconds\": 3.0}"
+    },
+    {
+      "id": 2533,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:51+00:00",
+      "kind": "contradictions",
+      "name": "photos against what was said",
+      "payload": "{\"checked\": 24, \"found\": [], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4285, \"output_tokens\": 13, \"seconds\": 1.5}"
+    },
+    {
+      "id": 2534,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:51+00:00",
+      "kind": "cross",
+      "name": "Cross-checking photos and conversation",
+      "payload": "{\"seconds\": 4.6, \"detail\": \"1 disagreement(s)\"}"
+    },
+    {
+      "id": 2535,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:53+00:00",
+      "kind": "quality",
+      "name": "photo quality check",
+      "payload": "{\"fields\": 2, \"model\": \"gpt-6-luna\", \"input_tokens\": 360, \"output_tokens\": 142, \"seconds\": 1.3}"
+    },
+    {
+      "id": 2536,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:56+00:00",
+      "kind": "flags",
+      "name": "risks for the planner",
+      "payload": "{\"flags\": [\"Main fuse rating is not visible; obtain it before sizing the heat pump connection.\", \"Both meter positions are occupied; assess cabinet modifications for the planned separate heat pump meter.\", \"Access narrows to 74 cm with 178 cm clearance under a pipe; verify equipment transport dimensions.\", \"Existing PV will remain unchanged; account for it in heat pump electrical planning and registration.\"], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4444, \"output_tokens\": 184, \"seconds\": 3.0}"
+    },
+    {
+      "id": 2537,
+      "run_id": 174,
+      "ts": "2026-12-12T16:53:56+00:00",
+      "kind": "flags",
+      "name": "Checking for risks",
+      "payload": "{\"seconds\": 3.0, \"detail\": \"4 flag(s)\"}"
+    }
+  ]
+}

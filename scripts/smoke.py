@@ -1,14 +1,21 @@
 """End-to-end smoke test without an API key: boot app, sync, run, approve. `make check` runs this."""
+import io
+import json
 import os
 import sys
 import tempfile
 import time
 from pathlib import Path
+from unittest.mock import patch
+
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 tmp = Path(tempfile.mkdtemp())
-os.environ.update({"ANTHROPIC_API_KEY": "", "DB_PATH": str(tmp / "t.db"), "DATA_DIR": str(tmp / "data")})
+os.environ.update({"ANTHROPIC_API_KEY": "", "OPENAI_API_KEY": "", "DB_PATH": str(tmp / "t.db"),
+                   "DATA_DIR": str(tmp / "data"), "VISITS_DIR": str(tmp / "visits"),
+                   "EVAL_DIR": str(tmp / "eval"), "SEED_DEMO": "false"})
 (tmp / "data").mkdir()
 (tmp / "data" / "orders.csv").write_text("id,qty\n1,8000\n")
 
@@ -19,6 +26,7 @@ import app.config as config  # noqa: E402
 config.DRY_RUN = True  # force, even if a local .env sets a key
 
 from app.main import app  # noqa: E402
+from app import demo, visits  # noqa: E402
 
 with TestClient(app) as c:
     assert c.get("/api/health").json()["ok"]
@@ -151,3 +159,119 @@ fake = NS(choices=[NS(finish_reason="tool_calls", message=NS(content=None, tool_
 r = _llm.from_openai_response(fake)
 assert r.stop_reason == "tool_use" and r.content[0].input == {"pattern": "*.csv"} and r.usage.input_tokens == 10
 print("openai adapter OK")
+
+# --- packaged demo visits ---------------------------------------------------------------
+def demo_paths(name):
+    root = tmp / name
+    config.DB_PATH = root / "db" / "visits.db"
+    config.VISITS_DIR = root / "photos"
+    config.EVAL_DIR = root / "eval"
+    store.init()
+
+
+config.SEED_DEMO = True
+demo_paths("demo-enabled")
+source = json.loads((demo.DEMO_DIR / "visits" / "aydin" / "visit.json").read_text(encoding="utf-8"))
+occupied = config.VISITS_DIR / source["id"]
+occupied.mkdir(parents=True)
+(occupied / "keep-me").write_text("existing files", encoding="utf-8")
+unrelated_run = store.new_run("unrelated")
+assert demo.seed_if_empty() == 4
+assert demo.seed_if_empty() == 0
+assert (occupied / "keep-me").read_text(encoding="utf-8") == "existing files"
+assert store.q("SELECT goal FROM runs WHERE id=?", (unrelated_run,))[0]["goal"] == "unrelated"
+with TestClient(app) as c:
+    listed = c.get("/api/visits").json()
+    assert len(listed) == 4, listed
+    assert all(v["name"].startswith("Test · ") and v["stage"] == "idle" for v in listed)
+    by_name = {name: next(v for v in listed if v["name"].startswith(f"Test · {name.title()} ·"))
+               for name in ("aydin", "petersen", "novak", "schmitz")}
+    first = by_name["aydin"]
+    assert first["id"] != source["id"]
+    visit = c.get(f"/api/visits/{first['id']}").json()
+    assert visit["ran"] and visit["items"] and visit["flags"] and visit["progress"] == [] and not visit["error"]
+    assert visit["trace_url"] == source["trace_url"]
+    pid = visit["photo_order"][0]
+    for size in ("thumb", "model", "keep"):
+        response = c.get(f"/api/visits/{first['id']}/photos/{pid}", params={"size": size})
+        assert response.status_code == 200 and response.headers["content-type"] == "image/jpeg"
+        with Image.open(io.BytesIO(response.content)) as image:
+            image.verify()
+    exported = c.get(f"/api/visits/{first['id']}/export").json()
+    assert exported["items"] and exported["flags"]
+    trace = c.get(f"/api/visits/{first['id']}/trace").json()
+    original_history = json.loads((demo.DEMO_DIR / "visits" / "aydin" / "runs.json").read_text(encoding="utf-8"))
+    assert trace and len(trace[0]["steps"]) == len(original_history["steps"])
+    assert visit["run_id"] == trace[0]["id"] and visit["run_id"] != source["run_id"]
+    scores = c.get("/api/eval").json()
+    assert len(scores) == 4
+    assert {score["visit_id"] for score in scores} == {v["id"] for v in listed}
+    assert (config.EVAL_DIR / "novak.json").read_bytes() == (demo.DEMO_DIR / "eval" / "novak.json").read_bytes()
+assert demo._trace_url("not a valid trace URL") == ""
+assert demo._trace_url("http://localhost:3000/project/test/traces/test")
+assert demo._trace_url("https://cloud.langfuse.com/project/test/traces/test")
+print("demo seed OK: 4 visits, 3 photo sizes, export, mapped trace, scores, idempotence and collision")
+
+demo_paths("demo-existing-scores")
+config.EVAL_DIR.mkdir(parents=True)
+(config.EVAL_DIR / "existing.json").write_text('{"name":"keep"}', encoding="utf-8")
+assert demo.seed_if_empty() == 4
+assert [p.name for p in config.EVAL_DIR.iterdir()] == ["existing.json"]
+assert json.loads((config.EVAL_DIR / "existing.json").read_text(encoding="utf-8")) == {"name": "keep"}
+print("demo existing scores preserved OK")
+
+config.SEED_DEMO = False
+demo_paths("demo-disabled")
+assert demo.seed_if_empty() == 0
+with TestClient(app) as c:
+    assert c.get("/api/visits").json() == []
+print("demo disabled OK")
+
+config.SEED_DEMO = True
+original_demo = demo.DEMO_DIR
+demo.DEMO_DIR = tmp / "missing-demo"
+demo_paths("demo-missing")
+assert demo.seed_if_empty() == 0
+demo.DEMO_DIR = tmp / "broken-demo"
+(demo.DEMO_DIR / "visits" / "aydin").mkdir(parents=True)
+(demo.DEMO_DIR / "visits" / "aydin" / "visit.json").write_text("{broken", encoding="utf-8")
+demo_paths("demo-broken")
+with patch.object(demo.log, "exception") as logged, TestClient(app) as c:
+    assert c.get("/api/health").status_code == 200 and c.get("/api/visits").json() == []
+    assert logged.called
+demo.DEMO_DIR = original_demo
+print("demo missing and broken snapshot startup OK")
+
+demo_paths("demo-rollback")
+insert_history = demo._insert_history
+insertions = []
+
+
+def fail_second(db, history):
+    insertions.append(True)
+    if len(insertions) == 2:
+        raise OSError("simulated copy failure")
+    return insert_history(db, history)
+
+
+with patch.object(demo, "_insert_history", side_effect=fail_second), patch.object(demo.log, "exception") as logged:
+    assert demo.seed_if_empty() == 0 and logged.called
+assert not visits.listing() and not store.q("SELECT * FROM runs")
+assert not list(config.VISITS_DIR.iterdir()) and not list(config.EVAL_DIR.iterdir())
+print("demo partial failure rollback OK")
+
+demo_paths("demo-cleanup-failure")
+remove_tree = demo.shutil.rmtree
+
+
+def fail_staging_cleanup(path, *args, **kwargs):
+    if Path(path).name.startswith(".demo-") and not kwargs.get("ignore_errors"):
+        raise OSError("simulated staging cleanup failure")
+    return remove_tree(path, *args, **kwargs)
+
+
+with patch.object(demo.shutil, "rmtree", side_effect=fail_staging_cleanup), patch.object(demo.log, "exception") as logged:
+    assert demo.seed_if_empty() == 0 and logged.called
+assert not visits.listing() and not store.q("SELECT * FROM runs")
+assert not list(config.VISITS_DIR.iterdir()) and not list(config.EVAL_DIR.iterdir())
+print("demo staging cleanup failure rollback OK")

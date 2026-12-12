@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 from app import checklist as cl  # noqa: E402
 from app import config, llm, pipeline, store, visits  # noqa: E402
 
-TESTS, OUT = ROOT / "tests" / "visits", ROOT / "var" / "eval"
+TESTS, OUT = ROOT / "tests" / "visits", config.EVAL_DIR
 
 
 IMAGES = (".jpg", ".jpeg", ".png", ".webp")

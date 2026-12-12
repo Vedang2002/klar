@@ -39,7 +39,7 @@ Built for the Reonic track of the CSEE × OpenAI Hackathon, Munich, December 202
 
 ## Setup
 
-You need Python 3.11 or newer (the Docker image uses 3.11; we also ran it on 3.12) and an OpenAI API key. There is
+You need Python 3.12 or newer (the pinned packages do not install on 3.11; the Docker image uses 3.12) and an OpenAI API key. There is
 no build step and no database server.
 
 Windows:
@@ -105,6 +105,9 @@ The phone warns once about the self-made certificate.
 
 **Docker.** `docker build -t klar .` and `docker run -p 8000:8000 --env-file .env klar`. Visits live inside the
 container unless `DB_PATH` and `VISITS_DIR` point at a mounted folder.
+
+**Demo data.** Set `SEED_DEMO=true` to load four finished test visits and their scores when the visit database is
+empty. Refresh the snapshot with `python scripts/demo_snapshot.py export`.
 
 **Tests without a key.** `python scripts/smoke.py` and `python scripts/test_pipeline.py` run the whole pipeline
 against a scripted model.
@@ -263,6 +266,7 @@ app/main.py        API + pages            app/pipeline.py   the steps above
 app/llm.py         every model call       app/prompts/      one prompt per step; app/knowledge/domain.md
 app/static/        the app (index.html, app.js, app.css), phone.html, landing/ (the story page)
 checklists/        Reonic's example checklist and a wallbox checklist (any checklist works)
+demo/              self-loading test visits, photos, processing logs and scores
 lab/, scripts/lab_run.py   scorer and test runner      tests/visits/   scenario visits (scripts/evaluate.py)
 docs/              brief, decisions, pitch; docs/KIT.md = the hackathon kit this started from
 ```

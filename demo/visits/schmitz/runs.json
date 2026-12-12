@@ -1,0 +1,281 @@
+{
+  "runs": [
+    {
+      "id": 175,
+      "goal": "Fill the checklist for \"Test · Schmitz · flag it, don't invent it\"",
+      "trigger": "test",
+      "status": "done",
+      "started": "2026-12-12T16:53:57+00:00",
+      "ended": "2026-12-12T16:54:16+00:00",
+      "summary": "{\"filled\": 25, \"missing\": 29, \"needs_human\": 1}",
+      "role": "pipeline",
+      "parent_id": null
+    }
+  ],
+  "steps": [
+    {
+      "id": 2538,
+      "run_id": 175,
+      "ts": "2026-12-12T16:53:58+00:00",
+      "kind": "speakers",
+      "name": "t1",
+      "payload": "{\"roles\": {\"Speaker 1\": \"consultant\", \"Speaker 2\": \"homeowner\", \"Speaker 3\": \"household\"}, \"model\": \"gpt-6-luna\", \"input_tokens\": 2059, \"output_tokens\": 61, \"seconds\": 1.1}"
+    },
+    {
+      "id": 2539,
+      "run_id": 175,
+      "ts": "2026-12-12T16:53:58+00:00",
+      "kind": "speakers",
+      "name": "Who is speaking",
+      "payload": "{\"seconds\": 1.2, \"detail\": \"1 new\"}"
+    },
+    {
+      "id": 2540,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:00+00:00",
+      "kind": "read",
+      "name": "t1 · PV: Meter cabinet",
+      "payload": "{\"answers\": 1, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4165, \"output_tokens\": 54, \"seconds\": 2.2}"
+    },
+    {
+      "id": 2541,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:01+00:00",
+      "kind": "read",
+      "name": "t1 · HP: Basic planning information",
+      "payload": "{\"answers\": 2, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4202, \"output_tokens\": 141, \"seconds\": 2.6}"
+    },
+    {
+      "id": 2542,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:01+00:00",
+      "kind": "read",
+      "name": "t1 · HP: Indoor technical feasibility",
+      "payload": "{\"answers\": 2, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4206, \"output_tokens\": 155, \"seconds\": 2.7}"
+    },
+    {
+      "id": 2543,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:01+00:00",
+      "kind": "read",
+      "name": "t1 · PV: Roof planning",
+      "payload": "{\"answers\": 2, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4165, \"output_tokens\": 138, \"seconds\": 2.7}"
+    },
+    {
+      "id": 2544,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:01+00:00",
+      "kind": "read",
+      "name": "t1 · HP: Outdoor technical feasibility",
+      "payload": "{\"answers\": 2, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4198, \"output_tokens\": 149, \"seconds\": 2.7}"
+    },
+    {
+      "id": 2545,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:01+00:00",
+      "kind": "said",
+      "name": "t1 · risks that were said",
+      "payload": "{\"risks\": [\"The garage has an old Eternit roof that may contain asbestos.\", \"The old meter cabinet must be replaced before connection.\", \"The main fuse rating could not be checked because the house connection box is sealed.\"], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 3440, \"output_tokens\": 153, \"seconds\": 2.8}"
+    },
+    {
+      "id": 2546,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:01+00:00",
+      "kind": "photo",
+      "name": "P08",
+      "payload": "{\"subject\": \"Blurred roof with skylight\", \"slots\": [\"S02\"], \"issues\": [\"blurry\", \"subject cut off\"], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6158, \"output_tokens\": 213, \"seconds\": 4.1}"
+    },
+    {
+      "id": 2547,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:01+00:00",
+      "kind": "photo",
+      "name": "P04",
+      "payload": "{\"subject\": \"Electricity meter close-up with glare\", \"slots\": [], \"issues\": [\"overexposed or glare\", \"reflection\", \"subject cut off\"], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6158, \"output_tokens\": 231, \"seconds\": 4.3}"
+    },
+    {
+      "id": 2548,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:01+00:00",
+      "kind": "read",
+      "name": "t1 · Heat pump",
+      "payload": "{\"answers\": 3, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4335, \"output_tokens\": 207, \"seconds\": 3.4}"
+    },
+    {
+      "id": 2549,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:02+00:00",
+      "kind": "photo",
+      "name": "P03",
+      "payload": "{\"subject\": \"Open old meter cabinet\", \"slots\": [\"S05\"], \"issues\": [], \"answers\": [\"F16\"], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6158, \"output_tokens\": 311, \"seconds\": 5.1}"
+    },
+    {
+      "id": 2550,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:02+00:00",
+      "kind": "read",
+      "name": "t1 · PV: Building and scaffolding",
+      "payload": "{\"answers\": 3, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4245, \"output_tokens\": 254, \"seconds\": 4.0}"
+    },
+    {
+      "id": 2551,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:02+00:00",
+      "kind": "photo",
+      "name": "P07",
+      "payload": "{\"subject\": \"Steep indoor wooden staircase\", \"slots\": [], \"issues\": [], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6158, \"output_tokens\": 207, \"seconds\": 5.2}"
+    },
+    {
+      "id": 2552,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:02+00:00",
+      "kind": "photo",
+      "name": "P05",
+      "payload": "{\"subject\": \"Closed service connection box\", \"slots\": [\"S15\"], \"issues\": [], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6158, \"output_tokens\": 253, \"seconds\": 5.3}"
+    },
+    {
+      "id": 2553,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:03+00:00",
+      "kind": "read",
+      "name": "t1 · PV system",
+      "payload": "{\"answers\": 4, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4521, \"output_tokens\": 303, \"seconds\": 4.5}"
+    },
+    {
+      "id": 2554,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:03+00:00",
+      "kind": "photo",
+      "name": "P06",
+      "payload": "{\"subject\": \"Fenced garden and garage\", \"slots\": [\"S11\", \"S01\"], \"issues\": [], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6159, \"output_tokens\": 338, \"seconds\": 5.8}"
+    },
+    {
+      "id": 2555,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:03+00:00",
+      "kind": "read",
+      "name": "t1 · PV: Basic customer information",
+      "payload": "{\"answers\": 5, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4339, \"output_tokens\": 318, \"seconds\": 4.7}"
+    },
+    {
+      "id": 2556,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:03+00:00",
+      "kind": "read",
+      "name": "Reading the conversation",
+      "payload": "{\"seconds\": 4.7, \"detail\": \"1 new\"}"
+    },
+    {
+      "id": 2557,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:03+00:00",
+      "kind": "photo",
+      "name": "P02",
+      "payload": "{\"subject\": \"Wall-hung boiler and hot water tank\", \"slots\": [\"S07\", \"S09\"], \"issues\": [\"too dark\"], \"answers\": [\"F18\"], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6161, \"output_tokens\": 359, \"seconds\": 6.4}"
+    },
+    {
+      "id": 2558,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:04+00:00",
+      "kind": "photo",
+      "name": "P01",
+      "payload": "{\"subject\": \"Terraced houses and front roofs\", \"slots\": [\"S02\", \"S01\"], \"issues\": [], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6158, \"output_tokens\": 360, \"seconds\": 6.9}"
+    },
+    {
+      "id": 2559,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:04+00:00",
+      "kind": "photos",
+      "name": "Reading the photos",
+      "payload": "{\"seconds\": 6.9, \"detail\": \"8 new\"}"
+    },
+    {
+      "id": 2560,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:04+00:00",
+      "kind": "sort",
+      "name": "Sorting photos into slots",
+      "payload": "{\"seconds\": 0.0}"
+    },
+    {
+      "id": 2561,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:06+00:00",
+      "kind": "verify",
+      "name": "2 answers",
+      "payload": "{\"unsupported\": [], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 933, \"output_tokens\": 69, \"seconds\": 2.0}"
+    },
+    {
+      "id": 2562,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:08+00:00",
+      "kind": "verify",
+      "name": "10 answers",
+      "payload": "{\"unsupported\": [], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 2833, \"output_tokens\": 289, \"seconds\": 4.2}"
+    },
+    {
+      "id": 2563,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:09+00:00",
+      "kind": "verify",
+      "name": "10 answers",
+      "payload": "{\"unsupported\": [], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 2918, \"output_tokens\": 284, \"seconds\": 4.7}"
+    },
+    {
+      "id": 2564,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:09+00:00",
+      "kind": "verify",
+      "name": "Checking every answer against its evidence",
+      "payload": "{\"seconds\": 4.8, \"detail\": \"22 checked · 0 dropped · 0 corrected · 1 to double-check\"}"
+    },
+    {
+      "id": 2565,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:09+00:00",
+      "kind": "cross",
+      "name": "cross-check",
+      "payload": "{\"fields\": 39, \"disagreements\": []}"
+    },
+    {
+      "id": 2566,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:10+00:00",
+      "kind": "contradictions",
+      "name": "photos against what was said",
+      "payload": "{\"checked\": 18, \"found\": [], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 3487, \"output_tokens\": 13, \"seconds\": 1.5}"
+    },
+    {
+      "id": 2567,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:10+00:00",
+      "kind": "cross",
+      "name": "Cross-checking photos and conversation",
+      "payload": "{\"seconds\": 1.6, \"detail\": \"0 disagreement(s)\"}"
+    },
+    {
+      "id": 2568,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:12+00:00",
+      "kind": "quality",
+      "name": "photo quality check",
+      "payload": "{\"fields\": 2, \"model\": \"gpt-6-luna\", \"input_tokens\": 360, \"output_tokens\": 142, \"seconds\": 1.4}"
+    },
+    {
+      "id": 2569,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:16+00:00",
+      "kind": "flags",
+      "name": "risks for the planner",
+      "payload": "{\"flags\": [\"The old wooden meter cabinet must be replaced before connection.\", \"The garage's old Eternit roof may contain asbestos; leave it undisturbed and verify its material.\", \"The main fuse rating is not visible behind the sealed connection box; verify it before connection planning.\", \"The steep, confined cellar stairs may restrict indoor-unit delivery; check equipment dimensions and headroom.\", \"The proposed outdoor unit is near neighbours; check noise and required clearances.\", \"Skylights and chimneys may reduce usable roof area; identify the project roof and assess shading.\"], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 3969, \"output_tokens\": 257, \"seconds\": 4.0}"
+    },
+    {
+      "id": 2570,
+      "run_id": 175,
+      "ts": "2026-12-12T16:54:16+00:00",
+      "kind": "flags",
+      "name": "Checking for risks",
+      "payload": "{\"seconds\": 4.0, \"detail\": \"6 flag(s)\"}"
+    }
+  ]
+}

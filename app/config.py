@@ -21,6 +21,8 @@ LANGFUSE_ENABLED = bool(os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE
 
 DATA_DIR = Path(os.getenv("DATA_DIR", ROOT / "data"))
 DB_PATH = Path(os.getenv("DB_PATH", ROOT / "app.db"))
+EVAL_DIR = Path(os.getenv("EVAL_DIR", ROOT / "var" / "eval"))
+SEED_DEMO = os.getenv("SEED_DEMO", "false").lower() == "true"
 BRIEF_PATH = ROOT / "docs" / "BRIEF.md"
 PROMPT_PATH = ROOT / "app" / "prompts" / "system.md"
 

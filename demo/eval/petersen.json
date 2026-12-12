@@ -1,0 +1,574 @@
+{
+ "name": "Petersen · existing PV, two meters, and talk that is not about this house",
+ "about": "Our own visit: a conversation we wrote and 11 photos we generated for it (tests/visits/petersen/). The house already has PV, so the PV wishes must stay empty. A radio advert and a phone call about a flat in another city must not reach the checklist. Husband and wife disagree on the timing and on where the outdoor unit goes; the later agreement counts. The homeowner guesses 60 m to the neighbours, the rangefinder says 34. The cabinet is full, so 'not sure'. Nobody knows the cabinet number. One photo has a finger in the frame.",
+ "visit_id": "898424675a",
+ "seconds": 32.8,
+ "model": "gpt-6.1-terra / gpt-6-luna",
+ "models": {
+  "photos": "gpt-6.1-terra",
+  "conversation": "gpt-6.1-terra",
+  "audit": "gpt-6.1-terra",
+  "judge": "gpt-6.1-terra",
+  "small": "gpt-6-luna"
+ },
+ "effort": {
+  "vision": "none",
+  "read": "none",
+  "audit": "none",
+  "judge": "none",
+  "fast": "none"
+ },
+ "tokens": 142033,
+ "calls": 30,
+ "usd": 0.1216,
+ "spend": {
+  "usd": 0.1216,
+  "input": 134893,
+  "cached": 48001,
+  "output": 7140,
+  "reasoning": 0,
+  "calls": 30,
+  "by_model": {
+   "gpt-6-luna": {
+    "calls": 2,
+    "input": 2699,
+    "cached": 0,
+    "output": 213,
+    "reasoning": 0,
+    "usd": 0.0004
+   },
+   "gpt-6.1-terra": {
+    "calls": 28,
+    "input": 132194,
+    "cached": 48001,
+    "output": 6927,
+    "reasoning": 0,
+    "usd": 0.1212
+   }
+  },
+  "unpriced": []
+ },
+ "steps": {
+  "photos": 13.1,
+  "speakers": 7.0,
+  "read": 6.5,
+  "sort": 0.0,
+  "verify": 9.9,
+  "cross": 4.6,
+  "flags": 3.0
+ },
+ "counts": {
+  "missing": 17,
+  "filled": 36,
+  "needs_human": 2
+ },
+ "tally": {
+  "match": 43,
+  "wrong": 0,
+  "missed": 0,
+  "invented": 0
+ },
+ "rows": [
+  {
+   "alias": "F01",
+   "title": "Desired system size in kWp",
+   "segment": "PV: Basic customer information",
+   "expected": null,
+   "got": "",
+   "status": "missing",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F02",
+   "title": "Does the customer want smart energy management?",
+   "segment": "PV: Basic customer information",
+   "expected": null,
+   "got": "",
+   "status": "missing",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F03",
+   "title": "When should the project be carried out?",
+   "segment": "PV: Basic customer information",
+   "expected": "In 2-3 months",
+   "got": "In 2-3 months",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F04",
+   "title": "Competing offer received?",
+   "segment": "PV: Basic customer information",
+   "expected": "No",
+   "got": "No",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F07",
+   "title": "Ownership",
+   "segment": "PV: Building and scaffolding",
+   "expected": "Owner and primary residence",
+   "got": "Owner and primary residence",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F16",
+   "title": "Meter cabinet replacement",
+   "segment": "PV: Meter cabinet",
+   "expected": "Not sure",
+   "got": "Not sure",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F17",
+   "title": "Meter cabinet number",
+   "segment": "PV: Meter cabinet",
+   "expected": null,
+   "got": "",
+   "status": "missing",
+   "result": "match",
+   "note": "The cabinet number remains unknown."
+  },
+  {
+   "alias": "F18",
+   "title": "How is hot water supplied?",
+   "segment": "HP: Basic planning information",
+   "expected": [
+    "Hot water storage tank"
+   ],
+   "got": "Hot water storage tank",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F19",
+   "title": "Is there a solar thermal system?",
+   "segment": "HP: Basic planning information",
+   "expected": "No",
+   "got": "No",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F21",
+   "title": "More information about the hot water",
+   "segment": "HP: Basic planning information",
+   "expected": {
+    "contains": [
+     "200"
+    ]
+   },
+   "got": "Existing 200-litre tank next to the boiler; a new hot water tank is planned.",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F22",
+   "title": "Photos of the current heating system",
+   "segment": "HP: Indoor technical feasibility",
+   "expected": {
+    "status": "filled"
+   },
+   "got": "3 photo(s)",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F23",
+   "title": "What are the dimensions of the narrowest and lowest passage on the way to the room where the new heat pump's indoor unit will stand?",
+   "segment": "HP: Indoor technical feasibility",
+   "expected": {
+    "contains": [
+     "74",
+     "178"
+    ]
+   },
+   "got": "Narrowest passage: 74 cm clear width; boiler-room door height: 195 cm. Lowest point: 178 cm under pipe.",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F29",
+   "title": "How far is the heat pump's location from neighbouring buildings?",
+   "segment": "HP: Outdoor technical feasibility",
+   "expected": "20-50 m",
+   "got": "20-50 m",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F30",
+   "title": "More information about the outdoor area",
+   "segment": "HP: Outdoor technical feasibility",
+   "expected": {
+    "contains": [
+     "garage"
+    ]
+   },
+   "got": "Outdoor unit behind the garage; not under the bedroom window. A few metres of additional piping.",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F31",
+   "title": "Customer's date of birth",
+   "segment": "PV system",
+   "expected": {
+    "contains": [
+     "1964"
+    ]
+   },
+   "got": "22 August 1964",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F34",
+   "title": "Existing PV system (incl. balcony solar)",
+   "segment": "PV system",
+   "expected": "Yes",
+   "got": "Yes",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F35",
+   "title": "Details of the existing system (kWp, inverter type, year installed)",
+   "segment": "PV system",
+   "expected": {
+    "contains": [
+     "6.2",
+     "SMA"
+    ]
+   },
+   "got": "6.2 kWp; SMA Sunny Boy 5000TL inverter; installed 2012.",
+   "status": "filled",
+   "result": "match",
+   "note": "The photo confirms the precise inverter model, while the homeowner provides the capacity and installation year."
+  },
+  {
+   "alias": "F36",
+   "title": "Meter number",
+   "segment": "PV system",
+   "expected": {
+    "contains": [
+     "1LOG006511223344"
+    ]
+   },
+   "got": "1LOG006511223344",
+   "status": "filled",
+   "result": "match",
+   "note": "Measured on site; a photo alone suggested otherwise."
+  },
+  {
+   "alias": "F39",
+   "title": "Property type",
+   "segment": "PV system",
+   "expected": "Single-family house",
+   "got": "Single-family house",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F40",
+   "title": "Meters need merging?",
+   "segment": "PV system",
+   "expected": {
+    "any_of": [
+     "No",
+     null
+    ]
+   },
+   "got": "",
+   "status": "missing",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F47",
+   "title": "Customer's date of birth",
+   "segment": "Heat pump",
+   "expected": {
+    "contains": [
+     "1964"
+    ]
+   },
+   "got": "22 August 1964",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F48",
+   "title": "Option for reduced grid fees (§ 14a EnWG)",
+   "segment": "Heat pump",
+   "expected": "Module 2",
+   "got": "Module 2",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F49",
+   "title": "Connection to the control box",
+   "segment": "Heat pump",
+   "expected": "EEBUS (digital)",
+   "got": "EEBUS (digital)",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F52",
+   "title": "Apply for a meter?",
+   "segment": "Heat pump",
+   "expected": "Yes",
+   "got": "Yes",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "all",
+   "title": "Every answer has its evidence, signatures stay empty",
+   "segment": "Evidence",
+   "expected": "0 without",
+   "got": "0 without, 0 signed",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P01",
+   "title": "Photo: Roof with existing PV modules",
+   "segment": "Photo slots",
+   "expected": [
+    "S02",
+    "S03",
+    "-"
+   ],
+   "got": "S02, S01",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P02",
+   "title": "Photo: Boiler and hot water tank",
+   "segment": "Photo slots",
+   "expected": [
+    "S07"
+   ],
+   "got": "S07, S09",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P03",
+   "title": "Photo: Heating system nameplate close-up",
+   "segment": "Photo slots",
+   "expected": [
+    "S08"
+   ],
+   "got": "S08",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P04",
+   "title": "Photo: Boiler room and open floor area",
+   "segment": "Photo slots",
+   "expected": [
+    "S09",
+    "S07"
+   ],
+   "got": "S09, S07",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P05",
+   "title": "Photo: Marked interior wall penetration",
+   "segment": "Photo slots",
+   "expected": [
+    "S10"
+   ],
+   "got": "S10",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P06",
+   "title": "Photo: Open meter cabinet with two meters",
+   "segment": "Photo slots",
+   "expected": [
+    "S05"
+   ],
+   "got": "S05",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P07",
+   "title": "Photo: Digital electricity meter, feed-in reading",
+   "segment": "Photo slots",
+   "expected": [
+    "S14",
+    "S13",
+    "S17"
+   ],
+   "got": "S14",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P08",
+   "title": "Photo: Wall-mounted SMA solar inverter",
+   "segment": "Photo slots",
+   "expected": [
+    "-"
+   ],
+   "got": "",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P09",
+   "title": "Photo: Tiled roof with existing PV",
+   "segment": "Photo slots",
+   "expected": [
+    "S11",
+    "S02",
+    "S03"
+   ],
+   "got": "S02, S01",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P10",
+   "title": "Photo: Closed service connection box",
+   "segment": "Photo slots",
+   "expected": [
+    "S15"
+   ],
+   "got": "S15",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P11",
+   "title": "Photo: Marked exterior brick wall",
+   "segment": "Photo slots",
+   "expected": [
+    "S12"
+   ],
+   "got": "S12, S11",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P09",
+   "title": "Bad photo noticed: finger|object",
+   "segment": "Photo quality",
+   "expected": [
+    "finger|object"
+   ],
+   "got": "finger or object in frame",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "flag",
+   "title": "Flag: main fuse",
+   "segment": "Flags",
+   "expected": "raised",
+   "got": "raised",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "noise",
+   "title": "Kept out of the checklist: \"Kiel\"",
+   "segment": "Noise",
+   "expected": "absent",
+   "got": "absent",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "noise",
+   "title": "Kept out of the checklist: \"Baumarkt\"",
+   "segment": "Noise",
+   "expected": "absent",
+   "got": "absent",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "noise",
+   "title": "Kept out of the checklist: \"9,999\"",
+   "segment": "Noise",
+   "expected": "absent",
+   "got": "absent",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "noise",
+   "title": "Kept out of the checklist: \"9999\"",
+   "segment": "Noise",
+   "expected": "absent",
+   "got": "absent",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "flag",
+   "title": "No false flag: asbestos",
+   "segment": "Flags",
+   "expected": "not raised",
+   "got": "not raised",
+   "status": "",
+   "result": "match",
+   "note": ""
+  }
+ ],
+ "ran": "2026-12-12T16:53:56+00:00"
+}

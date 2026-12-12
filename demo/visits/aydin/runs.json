@@ -1,0 +1,305 @@
+{
+  "runs": [
+    {
+      "id": 167,
+      "goal": "Fill the checklist for \"Test · Aydin · the photos know better than the homeowner\"",
+      "trigger": "test",
+      "status": "done",
+      "started": "2026-12-12T16:50:46+00:00",
+      "ended": "2026-12-12T16:51:17+00:00",
+      "summary": "{\"filled\": 33, \"missing\": 19, \"conflict\": 1, \"needs_human\": 2}",
+      "role": "pipeline",
+      "parent_id": null
+    }
+  ],
+  "steps": [
+    {
+      "id": 2310,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:48+00:00",
+      "kind": "speakers",
+      "name": "t1",
+      "payload": "{\"roles\": {\"Speaker 1\": \"consultant\", \"Speaker 2\": \"homeowner\", \"Speaker 3\": \"household\"}, \"model\": \"gpt-6-luna\", \"input_tokens\": 2542, \"output_tokens\": 59, \"seconds\": 2.0}"
+    },
+    {
+      "id": 2311,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:48+00:00",
+      "kind": "speakers",
+      "name": "Who is speaking",
+      "payload": "{\"seconds\": 2.1, \"detail\": \"1 new\"}"
+    },
+    {
+      "id": 2312,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:50+00:00",
+      "kind": "photo",
+      "name": "P10",
+      "payload": "{\"subject\": \"Dark, blurred indistinct view\", \"slots\": [], \"issues\": [\"blurry\", \"too dark\"], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6165, \"output_tokens\": 103, \"seconds\": 4.0}"
+    },
+    {
+      "id": 2313,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:50+00:00",
+      "kind": "read",
+      "name": "t1 · PV: Meter cabinet",
+      "payload": "{\"answers\": 1, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4660, \"output_tokens\": 109, \"seconds\": 2.3}"
+    },
+    {
+      "id": 2314,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:51+00:00",
+      "kind": "read",
+      "name": "t1 · PV: Roof planning",
+      "payload": "{\"answers\": 2, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4660, \"output_tokens\": 139, \"seconds\": 2.8}"
+    },
+    {
+      "id": 2315,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:51+00:00",
+      "kind": "read",
+      "name": "t1 · HP: Outdoor technical feasibility",
+      "payload": "{\"answers\": 2, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4693, \"output_tokens\": 161, \"seconds\": 2.9}"
+    },
+    {
+      "id": 2316,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:51+00:00",
+      "kind": "read",
+      "name": "t1 · Heat pump",
+      "payload": "{\"answers\": 3, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4830, \"output_tokens\": 180, \"seconds\": 3.2}"
+    },
+    {
+      "id": 2317,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:51+00:00",
+      "kind": "photo",
+      "name": "P05",
+      "payload": "{\"subject\": \"Open electricity meter cabinet\", \"slots\": [\"S05\"], \"issues\": [], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6158, \"output_tokens\": 202, \"seconds\": 5.3}"
+    },
+    {
+      "id": 2318,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:52+00:00",
+      "kind": "read",
+      "name": "t1 · HP: Indoor technical feasibility",
+      "payload": "{\"answers\": 2, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4701, \"output_tokens\": 187, \"seconds\": 3.4}"
+    },
+    {
+      "id": 2319,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:52+00:00",
+      "kind": "read",
+      "name": "t1 · PV system",
+      "payload": "{\"answers\": 4, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 5016, \"output_tokens\": 234, \"seconds\": 3.8}"
+    },
+    {
+      "id": 2320,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:52+00:00",
+      "kind": "photo",
+      "name": "P08",
+      "payload": "{\"subject\": \"Garden area beside house\", \"slots\": [\"S11\"], \"issues\": [], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6159, \"output_tokens\": 260, \"seconds\": 6.3}"
+    },
+    {
+      "id": 2321,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:52+00:00",
+      "kind": "photo",
+      "name": "P02",
+      "payload": "{\"subject\": \"Loose beaver tail roof tiles\", \"slots\": [\"S04\"], \"issues\": [], \"answers\": [\"F13\"], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6159, \"output_tokens\": 260, \"seconds\": 6.4}"
+    },
+    {
+      "id": 2322,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:53+00:00",
+      "kind": "said",
+      "name": "t1 · risks that were said",
+      "payload": "{\"risks\": [\"The carport has corrugated fibre cement sheets that may contain asbestos, so PV cannot be mounted on the existing roof.\", \"There is no hot water tank, so the heat pump will need one.\", \"The proposed outdoor unit is 2.8 metres from the neighbour's wall and needs a noise calculation.\", \"Disconnected solar thermal collectors occupy the roof and are planned for removal.\"], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 3935, \"output_tokens\": 320, \"seconds\": 4.6}"
+    },
+    {
+      "id": 2323,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:53+00:00",
+      "kind": "photo",
+      "name": "P09",
+      "payload": "{\"subject\": \"Paved passage between buildings\", \"slots\": [\"S11\", \"S01\"], \"issues\": [], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6158, \"output_tokens\": 299, \"seconds\": 6.7}"
+    },
+    {
+      "id": 2324,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:53+00:00",
+      "kind": "read",
+      "name": "t1 · HP: Basic planning information",
+      "payload": "{\"answers\": 3, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4697, \"output_tokens\": 359, \"seconds\": 5.2}"
+    },
+    {
+      "id": 2325,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:53+00:00",
+      "kind": "photo",
+      "name": "P06",
+      "payload": "{\"subject\": \"Electronic electricity meter close-up\", \"slots\": [\"S13\", \"S17\"], \"issues\": [], \"answers\": [\"F36\", \"F50\"], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6158, \"output_tokens\": 420, \"seconds\": 7.3}"
+    },
+    {
+      "id": 2326,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:54+00:00",
+      "kind": "read",
+      "name": "t1 · PV: Building and scaffolding",
+      "payload": "{\"answers\": 4, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4740, \"output_tokens\": 374, \"seconds\": 5.5}"
+    },
+    {
+      "id": 2327,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:54+00:00",
+      "kind": "photo",
+      "name": "P07",
+      "payload": "{\"subject\": \"Wall-hung boiler and utility room\", \"slots\": [\"S07\", \"S09\"], \"issues\": [], \"answers\": [\"F26\"], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6158, \"output_tokens\": 364, \"seconds\": 7.8}"
+    },
+    {
+      "id": 2328,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:54+00:00",
+      "kind": "read",
+      "name": "t1 · PV: Basic customer information",
+      "payload": "{\"answers\": 5, \"unverified\": 0, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4834, \"output_tokens\": 445, \"seconds\": 6.1}"
+    },
+    {
+      "id": 2329,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:54+00:00",
+      "kind": "read",
+      "name": "Reading the conversation",
+      "payload": "{\"seconds\": 6.2, \"detail\": \"1 new\"}"
+    },
+    {
+      "id": 2330,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:55+00:00",
+      "kind": "photo",
+      "name": "P03",
+      "payload": "{\"subject\": \"Tiled roof with solar collectors\", \"slots\": [\"S06\", \"S02\"], \"issues\": [\"subject cut off\"], \"answers\": [\"F13\", \"F19\"], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6159, \"output_tokens\": 398, \"seconds\": 8.7}"
+    },
+    {
+      "id": 2331,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:55+00:00",
+      "kind": "photo",
+      "name": "P04",
+      "payload": "{\"subject\": \"Covered area beside house\", \"slots\": [\"S11\", \"S01\"], \"issues\": [], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6158, \"output_tokens\": 368, \"seconds\": 9.1}"
+    },
+    {
+      "id": 2332,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:56+00:00",
+      "kind": "photo",
+      "name": "P01",
+      "payload": "{\"subject\": \"House roof and front access\", \"slots\": [\"S02\", \"S01\"], \"issues\": [\"subject cut off\"], \"answers\": [], \"error\": null, \"model\": \"gpt-6.1-terra\", \"input_tokens\": 6159, \"output_tokens\": 401, \"seconds\": 9.6}"
+    },
+    {
+      "id": 2333,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:56+00:00",
+      "kind": "photos",
+      "name": "Reading the photos",
+      "payload": "{\"seconds\": 9.7, \"detail\": \"10 new\"}"
+    },
+    {
+      "id": 2334,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:56+00:00",
+      "kind": "sort",
+      "name": "Sorting photos into slots",
+      "payload": "{\"seconds\": 0.0}"
+    },
+    {
+      "id": 2335,
+      "run_id": 167,
+      "ts": "2026-12-12T16:50:58+00:00",
+      "kind": "verify",
+      "name": "2 answers",
+      "payload": "{\"unsupported\": [], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 919, \"output_tokens\": 60, \"seconds\": 2.1}"
+    },
+    {
+      "id": 2336,
+      "run_id": 167,
+      "ts": "2026-12-12T16:51:02+00:00",
+      "kind": "verify",
+      "name": "10 answers",
+      "payload": "{\"unsupported\": [], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 3003, \"output_tokens\": 299, \"seconds\": 6.2}"
+    },
+    {
+      "id": 2337,
+      "run_id": 167,
+      "ts": "2026-12-12T16:51:03+00:00",
+      "kind": "verify",
+      "name": "10 answers",
+      "payload": "{\"unsupported\": [\"Meter number\"], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 2336, \"output_tokens\": 263, \"seconds\": 6.9}"
+    },
+    {
+      "id": 2338,
+      "run_id": 167,
+      "ts": "2026-12-12T16:51:06+00:00",
+      "kind": "verify",
+      "name": "10 answers",
+      "payload": "{\"unsupported\": [], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 3616, \"output_tokens\": 270, \"seconds\": 9.7}"
+    },
+    {
+      "id": 2339,
+      "run_id": 167,
+      "ts": "2026-12-12T16:51:06+00:00",
+      "kind": "verify",
+      "name": "Checking every answer against its evidence",
+      "payload": "{\"seconds\": 9.7, \"detail\": \"32 checked · 1 dropped · 0 corrected · 1 to double-check\"}"
+    },
+    {
+      "id": 2340,
+      "run_id": 167,
+      "ts": "2026-12-12T16:51:09+00:00",
+      "kind": "cross",
+      "name": "cross-check",
+      "payload": "{\"fields\": 39, \"disagreements\": [\"Tile type\", \"Anything else noticeable\"], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 1692, \"output_tokens\": 114, \"seconds\": 3.6}"
+    },
+    {
+      "id": 2341,
+      "run_id": 167,
+      "ts": "2026-12-12T16:51:11+00:00",
+      "kind": "contradictions",
+      "name": "photos against what was said",
+      "payload": "{\"checked\": 22, \"found\": [], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4142, \"output_tokens\": 12, \"seconds\": 1.7}"
+    },
+    {
+      "id": 2342,
+      "run_id": 167,
+      "ts": "2026-12-12T16:51:11+00:00",
+      "kind": "cross",
+      "name": "Cross-checking photos and conversation",
+      "payload": "{\"seconds\": 5.4, \"detail\": \"2 disagreement(s)\"}"
+    },
+    {
+      "id": 2343,
+      "run_id": 167,
+      "ts": "2026-12-12T16:51:13+00:00",
+      "kind": "quality",
+      "name": "photo quality check",
+      "payload": "{\"fields\": 2, \"model\": \"gpt-6-luna\", \"input_tokens\": 360, \"output_tokens\": 142, \"seconds\": 1.5}"
+    },
+    {
+      "id": 2344,
+      "run_id": 167,
+      "ts": "2026-12-12T16:51:17+00:00",
+      "kind": "flags",
+      "name": "risks for the planner",
+      "payload": "{\"flags\": [\"Carport fibre cement sheets may contain asbestos; verify before work and do not mount PV on the existing roof.\", \"Main fuse rating is not visible; verify it before sizing the electrical connection.\", \"Disconnected solar thermal collectors occupy the roof; plan their removal and account for the skylight and chimney.\", \"No hot water tank exists; plan a new tank and move the washing machine to make space.\", \"The utility room door is 68 cm wide; check indoor-unit and tank delivery dimensions.\", \"The proposed outdoor unit is 2.8 metres from the neighbour's wall; calculate noise impact.\"], \"model\": \"gpt-6.1-terra\", \"input_tokens\": 4455, \"output_tokens\": 281, \"seconds\": 4.1}"
+    },
+    {
+      "id": 2345,
+      "run_id": 167,
+      "ts": "2026-12-12T16:51:17+00:00",
+      "kind": "flags",
+      "name": "Checking for risks",
+      "payload": "{\"seconds\": 4.2, \"detail\": \"6 flag(s)\"}"
+    }
+  ]
+}

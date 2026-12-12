@@ -1,0 +1,5054 @@
+{
+  "id": "898424675a",
+  "name": "Test · Petersen · existing PV, two meters, and talk that is not about this house",
+  "created": "2026-12-12T16:53:22+00:00",
+  "updated": "2026-12-12T16:53:56+00:00",
+  "version": 50,
+  "stage": "done",
+  "progress": [
+    {
+      "key": "photos",
+      "label": "Reading the photos",
+      "status": "done",
+      "seconds": 13.1,
+      "detail": "11 new",
+      "error": null
+    },
+    {
+      "key": "speakers",
+      "label": "Who is speaking",
+      "status": "done",
+      "seconds": 7.0,
+      "detail": "1 new",
+      "error": null
+    },
+    {
+      "key": "read",
+      "label": "Reading the conversation",
+      "status": "done",
+      "seconds": 6.5,
+      "detail": "1 new",
+      "error": null
+    },
+    {
+      "key": "sort",
+      "label": "Sorting photos into slots",
+      "status": "done",
+      "seconds": 0.0,
+      "detail": "",
+      "error": null
+    },
+    {
+      "key": "verify",
+      "label": "Checking every answer against its evidence",
+      "status": "done",
+      "seconds": 9.9,
+      "detail": "35 checked · 0 dropped · 0 corrected · 1 to double-check",
+      "error": null
+    },
+    {
+      "key": "cross",
+      "label": "Cross-checking photos and conversation",
+      "status": "done",
+      "seconds": 4.6,
+      "detail": "1 disagreement(s)",
+      "error": null
+    },
+    {
+      "key": "flags",
+      "label": "Checking for risks",
+      "status": "done",
+      "seconds": 3.0,
+      "detail": "4 flag(s)",
+      "error": null
+    }
+  ],
+  "checklist": {
+    "type": "h360Offer",
+    "blocks": [
+      {
+        "name": "PV",
+        "textColor": "#ffffff",
+        "backgroundColor": "#92d050",
+        "segments": [
+          {
+            "name": "PV: Basic customer information",
+            "textColor": "#ffffff",
+            "backgroundColor": "#92d050",
+            "items": [
+              {
+                "id": "9ad18d00-d779-4868-b1d8-475aca011906",
+                "type": "Title",
+                "title": "Customer's PV product wishes"
+              },
+              {
+                "id": "6c27d96c-a094-4a04-a792-66b929c22029",
+                "type": "Radio",
+                "title": "Desired system size in kWp",
+                "description": "How large does the customer imagine the PV system?",
+                "required": true,
+                "isDropdown": false,
+                "parts": [
+                  {
+                    "id": "71481414-335a-49f3-998f-733251db7ab7",
+                    "text": "< 5 kWp"
+                  },
+                  {
+                    "id": "868861be-1ddf-42f9-94f6-cdf56288e0ba",
+                    "text": "5-7 kWp"
+                  },
+                  {
+                    "id": "20008972-5d23-4df1-8f6b-8f0933b4e24c",
+                    "text": "7-10 kWp"
+                  },
+                  {
+                    "id": "9004bed8-4ef4-4be8-923c-41f18601075c",
+                    "text": "10-15 kWp"
+                  },
+                  {
+                    "id": "7c0e8c64-0a1e-4bd0-8cd9-d630a13a38e8",
+                    "text": "As much as possible"
+                  }
+                ]
+              },
+              {
+                "id": "b5e75f13-f2fc-4213-8877-e749616d3f8e",
+                "type": "Radio",
+                "title": "Does the customer want smart energy management?",
+                "description": "",
+                "required": true,
+                "isDropdown": false,
+                "parts": [
+                  {
+                    "id": "5658cef7-0066-4811-9465-6be36adc046a",
+                    "text": "Yes"
+                  },
+                  {
+                    "id": "9cb92d4d-9520-42c8-a490-c83eb4d04a2b",
+                    "text": "No"
+                  }
+                ]
+              },
+              {
+                "id": "9e6950c6-70b7-4121-acb7-f4a348826585",
+                "type": "Radio",
+                "title": "When should the project be carried out?",
+                "description": "",
+                "required": true,
+                "isDropdown": false,
+                "parts": [
+                  {
+                    "id": "01f71abe-0b92-4e40-ba72-73718b31accf",
+                    "text": "As soon as possible"
+                  },
+                  {
+                    "id": "eae19f44-81c0-46d8-8bcd-831f99cff499",
+                    "text": "In 2-3 months"
+                  },
+                  {
+                    "id": "74500378-6d1d-4d7c-bfe3-ca2e3b15da79",
+                    "text": "In 4-6 months"
+                  },
+                  {
+                    "id": "703659f7-a411-414d-aa77-d3861a39a194",
+                    "text": "In 6-12 months"
+                  }
+                ]
+              },
+              {
+                "id": "b9ff8b42-c19f-4c29-977e-0a5eaaf41984",
+                "type": "Radio",
+                "title": "Competing offer received?",
+                "description": "Has the customer already received an offer from a competitor?",
+                "required": true,
+                "isDropdown": false,
+                "parts": [
+                  {
+                    "id": "c780a948-ab37-458a-91f4-1f64c5536bdb",
+                    "text": "Yes"
+                  },
+                  {
+                    "id": "8955ab23-434a-4b0c-a7dd-402f6f300529",
+                    "text": "No"
+                  }
+                ]
+              },
+              {
+                "id": "3a610b58-00e9-4a9f-8250-dfde30075803",
+                "type": "Freetext",
+                "title": "Other customer wishes",
+                "description": "**<mark>Note all other customer wishes here</mark>**",
+                "required": false,
+                "rows": 3,
+                "isSingleLine": false
+              }
+            ]
+          },
+          {
+            "name": "PV: Building and scaffolding",
+            "textColor": "#ffffff",
+            "backgroundColor": "#92d050",
+            "items": [
+              {
+                "id": "6d9e0476-771e-44d3-85ce-acdcaf314f5e",
+                "type": "Title",
+                "title": "Building"
+              },
+              {
+                "id": "e38f2040-5ad2-462f-8bc6-6a44b1dc9762",
+                "type": "Radio",
+                "title": "Is the building listed (heritage protection)?",
+                "description": "",
+                "required": true,
+                "isDropdown": false,
+                "parts": [
+                  {
+                    "id": "b6059c47-9dd4-471a-9147-57167d690e28",
+                    "text": "Yes"
+                  },
+                  {
+                    "id": "5f14b66f-ab89-4d37-acaa-bddc0666d4fd",
+                    "text": "No"
+                  }
+                ]
+              },
+              {
+                "id": "f2e029d6-2700-460b-b79b-1c1789c52e39",
+                "type": "Radio",
+                "title": "Ownership",
+                "description": "Does the customer own the building?",
+                "required": true,
+                "isDropdown": false,
+                "parts": [
+                  {
+                    "id": "bb8e651a-8ac4-492d-8c14-71aaee98c515",
+                    "text": "Owner and primary residence"
+                  },
+                  {
+                    "id": "a7c2f8ea-6665-4148-bb26-4c4ce0510efa",
+                    "text": "Owner only"
+                  },
+                  {
+                    "id": "a97dc845-42f4-45a1-9a3d-0d02a33f0a4d",
+                    "text": "Not the owner"
+                  }
+                ]
+              },
+              {
+                "id": "aab954c2-fdb2-41b5-8880-6efe16b6f01b",
+                "type": "Title",
+                "title": "Scaffolding"
+              },
+              {
+                "id": "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13",
+                "type": "Radio",
+                "title": "Can scaffolding be put up?",
+                "description": "",
+                "required": true,
+                "isDropdown": false,
+                "parts": [
+                  {
+                    "id": "72cf61ad-64b0-4b5b-bdcb-c8d599cfcc67",
+                    "text": "Yes"
+                  },
+                  {
+                    "id": "bcb32ab1-d9a1-43c3-a7cf-13c175d5e192",
+                    "text": "No"
+                  }
+                ]
+              },
+              {
+                "id": "b3d365c5-3e1b-44f1-a790-d3f8cb089a81",
+                "type": "Image",
+                "title": "Scaffolding area",
+                "description": "Take a photo of the area where the scaffolding will stand",
+                "parts": [
+                  {
+                    "id": "806a352f-7026-44bc-9101-d8dc8f9bd449",
+                    "title": "Scaffolding area on every side of the house that needs it",
+                    "description": "Scaffolding areas",
+                    "allowedAttachmentType": "Image",
+                    "maxAttachments": 10,
+                    "required": true
+                  }
+                ]
+              },
+              {
+                "id": "c492d8da-7a50-4054-b0ee-6a3420847abf",
+                "type": "Freetext",
+                "title": "More information about the building",
+                "description": "Note any other relevant information about the building here",
+                "required": false,
+                "rows": 3,
+                "isSingleLine": false
+              },
+              {
+                "id": "e0d8bd3b-0d3e-4a17-b804-9d4e11145ecd",
+                "type": "Signature",
+                "required": true,
+                "locksSegment": true,
+                "title": "Consultant's signature",
+                "description": "I hereby confirm that the information collected above is correct and complete.",
+                "signingPersonType": "User"
+              }
+            ]
+          },
+          {
+            "name": "PV: Roof planning",
+            "textColor": "#ffffff",
+            "backgroundColor": "#92d050",
+            "items": [
+              {
+                "id": "54c4e982-9268-4c1c-b3c8-3cf930817023",
+                "type": "Title",
+                "title": "Roof planning"
+              },
+              {
+                "id": "1aa2942f-cf3c-4dbc-bd41-354d75390a11",
+                "type": "Image",
+                "title": "Photos of the roof surfaces",
+                "description": "Please document the roof surfaces with photos here. If you have drone photos, upload them here.",
+                "parts": [
+                  {
+                    "id": "842e9534-7f80-452a-b4af-4f8159b44e9a",
+                    "title": "Roof surfaces to cover",
+                    "description": "",
+                    "allowedAttachmentType": "Image",
+                    "maxAttachments": 10,
+                    "required": true
+                  },
+                  {
+                    "id": "c917b002-098d-4a22-bc66-b1846b33a641",
+                    "title": "Roof surfaces not to cover",
+                    "description": "",
+                    "allowedAttachmentType": "Image",
+                    "maxAttachments": 10,
+                    "required": true
+                  }
+                ]
+              },
+              {
+                "id": "faf31360-166e-49e0-b2e1-0448c2138fc5",
+                "type": "Freetext",
+                "title": "Roof pitch",
+                "description": "What is the roof pitch?",
+                "required": false,
+                "rows": 3,
+                "isSingleLine": false
+              },
+              {
+                "id": "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b",
+                "type": "Radio",
+                "title": "Tile type",
+                "description": "",
+                "required": true,
+                "isDropdown": false,
+                "parts": [
+                  {
+                    "id": "1b6d6905-c58b-4505-88e7-330c4eeaa753",
+                    "text": "Beaver tail"
+                  },
+                  {
+                    "id": "ea5661bf-9d8d-4c3f-b413-17b628a47bdf",
+                    "text": "Flat tile"
+                  },
+                  {
+                    "id": "002aefcd-8cca-4587-98d2-43b3e3318e6a",
+                    "text": "Pantile"
+                  },
+                  {
+                    "id": "60547455-9b00-432e-81f4-38548958e783",
+                    "text": "Frankfurt pan tile"
+                  },
+                  {
+                    "id": "ffd2bb0f-a95b-4646-9773-2b72075e369d",
+                    "text": "Other"
+                  }
+                ]
+              },
+              {
+                "id": "8386b490-4831-4fd2-b8b1-2b2029872d15",
+                "type": "Image",
+                "title": "Photo of a roof tile",
+                "description": "Take a close-up photo of a roof tile so its type can be identified.",
+                "parts": [
+                  {
+                    "id": "a21f5534-2048-4635-9a47-4786677b58da",
+                    "title": "Roof tile",
+                    "description": "Roof tile",
+                    "allowedAttachmentType": "Image",
+                    "maxAttachments": 10,
+                    "required": true
+                  }
+                ]
+              },
+              {
+                "id": "b14c6c6c-7d71-40de-8909-6c2b4ff99954",
+                "type": "Signature",
+                "required": true,
+                "locksSegment": true,
+                "title": "Consultant's signature",
+                "description": "I hereby confirm that the information documented above is correct.",
+                "signingPersonType": "User"
+              }
+            ]
+          },
+          {
+            "name": "PV: Meter cabinet",
+            "textColor": "#ffffff",
+            "backgroundColor": "#92d050",
+            "items": [
+              {
+                "id": "9b1143a1-f60c-4c6a-8344-c20a9f6817ee",
+                "type": "Image",
+                "title": "Photos of the meter cabinet",
+                "description": "Take photos of the open meter cabinet",
+                "parts": [
+                  {
+                    "id": "fc1b7bf0-dd6a-4ac6-9c5e-d78966699ce5",
+                    "title": "Open meter cabinet",
+                    "description": "",
+                    "allowedAttachmentType": "Image",
+                    "maxAttachments": 10,
+                    "required": true
+                  }
+                ]
+              },
+              {
+                "id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+                "type": "Radio",
+                "title": "Meter cabinet replacement",
+                "description": "Does the meter cabinet need replacing?",
+                "required": true,
+                "isDropdown": false,
+                "parts": [
+                  {
+                    "id": "b174a574-ffc1-40ec-9b8d-82e9fa590dd1",
+                    "text": "Yes"
+                  },
+                  {
+                    "id": "bdde3552-a080-4c8b-a9b9-3a5f892b9e06",
+                    "text": "No"
+                  },
+                  {
+                    "id": "d9a266f2-2f5e-451f-abf5-cf68bcb8cda5",
+                    "text": "Not sure"
+                  }
+                ]
+              },
+              {
+                "id": "adf45a2f-3f33-4c4f-a737-c1ea25e40034",
+                "type": "Freetext",
+                "title": "Meter cabinet number",
+                "description": "What is the meter cabinet's number?",
+                "required": true,
+                "rows": 3,
+                "isSingleLine": false
+              },
+              {
+                "id": "68c09b71-848e-4ce9-aa6e-0ef8574accba",
+                "type": "Signature",
+                "required": true,
+                "locksSegment": true,
+                "title": "Consultant's signature",
+                "description": "I hereby confirm that the information documented above is correct.",
+                "signingPersonType": "User"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Heat pump",
+        "textColor": "#ffffff",
+        "backgroundColor": "#425889",
+        "segments": [
+          {
+            "name": "HP: Basic planning information",
+            "textColor": "#ffffff",
+            "backgroundColor": "#425889",
+            "items": [
+              {
+                "id": "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a",
+                "type": "Checkbox",
+                "title": "How is hot water supplied?",
+                "description": "",
+                "parts": [
+                  {
+                    "id": "9bf40ee2-5231-49c2-af35-8b44eccbd5eb",
+                    "text": "Hot water storage tank",
+                    "required": false
+                  },
+                  {
+                    "id": "827fc899-04bc-45eb-856c-1256b88c168c",
+                    "text": "Instantaneous water heater",
+                    "required": false
+                  }
+                ]
+              },
+              {
+                "id": "1de0a7b5-efbc-484b-8b99-b7894753754a",
+                "type": "Radio",
+                "title": "Is there a solar thermal system?",
+                "description": "",
+                "required": true,
+                "isDropdown": false,
+                "parts": [
+                  {
+                    "id": "1e25cf27-ece9-4fd2-9654-33b056c08c90",
+                    "text": "Yes"
+                  },
+                  {
+                    "id": "7c454444-86a4-4995-8aac-2abdaa94133a",
+                    "text": "No"
+                  }
+                ]
+              },
+              {
+                "id": "4a8e978c-35ba-49ef-b311-dc0b423a03d7",
+                "type": "Image",
+                "title": "Photos of the solar thermal system",
+                "description": "Photograph the solar thermal collectors from outside.",
+                "parts": [
+                  {
+                    "id": "755742a1-44b7-4967-87e8-8d4a28a44bd9",
+                    "title": "Solar thermal system, outside view",
+                    "description": "Solar thermal system",
+                    "allowedAttachmentType": "Image",
+                    "maxAttachments": 10,
+                    "required": true
+                  }
+                ]
+              },
+              {
+                "id": "aeea755f-d220-41f8-9175-f22d35fbc349",
+                "type": "Freetext",
+                "title": "More information about the hot water",
+                "description": "Is there anything else relevant about the hot water supply?",
+                "required": true,
+                "rows": 3,
+                "isSingleLine": false
+              },
+              {
+                "id": "b410e00a-2258-4c9b-b1a6-9a1f691150fe",
+                "type": "Signature",
+                "required": true,
+                "locksSegment": true,
+                "title": "Signature",
+                "description": "I hereby confirm that the information documented above is correct.",
+                "signingPersonType": "User"
+              }
+            ]
+          },
+          {
+            "name": "HP: Indoor technical feasibility",
+            "textColor": "#ffffff",
+            "backgroundColor": "#425889",
+            "items": [
+              {
+                "id": "3257fcff-0b5e-4cf9-bbd8-db16f39c98f0",
+                "type": "Title",
+                "title": "Current heating system"
+              },
+              {
+                "id": "1c1070c9-1532-4fcd-bc3c-a12f0ea383b0",
+                "type": "Image",
+                "title": "Photos of the current heating system",
+                "description": "We need photos of the current heating system and its nameplate.",
+                "parts": [
+                  {
+                    "id": "a154952f-5a94-4b6b-b528-904b8e5683f7",
+                    "title": "Current heating system",
+                    "description": "Current heating system",
+                    "allowedAttachmentType": "Image",
+                    "maxAttachments": 10,
+                    "required": true
+                  },
+                  {
+                    "id": "02baa8c8-cfca-40e3-a872-f7e2c1b1221e",
+                    "title": "Nameplate of the current heating system",
+                    "description": "Nameplate",
+                    "allowedAttachmentType": "Image",
+                    "maxAttachments": 10,
+                    "required": true
+                  }
+                ]
+              },
+              {
+                "id": "a27c83b2-f861-45c3-a251-e1bae3dd7211",
+                "type": "Title",
+                "title": "New heat pump"
+              },
+              {
+                "id": "4de79312-09c1-4786-af04-56ff91d32a12",
+                "type": "Freetext",
+                "title": "What are the dimensions of the narrowest and lowest passage on the way to the room where the new heat pump's indoor unit will stand?",
+                "description": "<mark>These measurements are especially important to make sure the planned heat pump and the storage tank fit into the boiler room and can be carried there.</mark>",
+                "required": true,
+                "rows": 3,
+                "isSingleLine": false
+              },
+              {
+                "id": "7715652d-e2de-475b-9653-781ce74620f3",
+                "type": "Image",
+                "title": "Location of the new heat pump's indoor unit",
+                "description": "Document where the new heat pump will stand",
+                "parts": [
+                  {
+                    "id": "30ec4aa4-f3d4-4958-adc6-c342358069c9",
+                    "title": "Location of the heat pump indoor unit",
+                    "description": "Indoor unit location",
+                    "allowedAttachmentType": "Image",
+                    "maxAttachments": 10,
+                    "required": true
+                  }
+                ]
+              },
+              {
+                "id": "409f7ad8-414c-4014-9461-a28450eae8d7",
+                "type": "Image",
+                "title": "Wall penetration, inside",
+                "description": "Document the planned wall penetration from the boiler room to the outside",
+                "parts": [
+                  {
+                    "id": "7f133743-6191-4ac3-8edb-3cdb1310937b",
+                    "title": "Wall penetration, inside",
+                    "description": "Wall penetration, inside",
+                    "allowedAttachmentType": "Image",
+                    "maxAttachments": 10,
+                    "required": true
+                  }
+                ]
+              },
+              {
+                "id": "f2efc498-c270-4a19-8943-9f390c5c98c6",
+                "type": "Freetext",
+                "title": "Anything else noticeable",
+                "description": "Document any other important information about the boiler room here",
+                "required": false,
+                "rows": 3,
+                "isSingleLine": false
+              },
+              {
+                "id": "44085697-ac56-4715-9bed-c58b9f3d4d1e",
+                "type": "Signature",
+                "required": true,
+                "locksSegment": false,
+                "title": "Signature",
+                "description": "I hereby confirm that the information documented above is correct.",
+                "signingPersonType": "Customer"
+              },
+              {
+                "id": "11344ad3-ca3c-4a8e-b027-a62e2f5d6549",
+                "type": "Signature",
+                "required": true,
+                "locksSegment": true,
+                "title": "Signature",
+                "description": "I hereby confirm that the information documented above is correct.",
+                "signingPersonType": "User"
+              }
+            ]
+          },
+          {
+            "name": "HP: Outdoor technical feasibility",
+            "textColor": "#ffffff",
+            "backgroundColor": "#425889",
+            "items": [
+              {
+                "id": "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9",
+                "type": "Image",
+                "title": "Heat pump location outdoors",
+                "description": "Document where the new heat pump's outdoor unit will stand",
+                "parts": [
+                  {
+                    "id": "1d850399-40ad-4972-ac1e-cdada9ff973c",
+                    "title": "Location, showing some of the surroundings",
+                    "description": "Outdoor unit location",
+                    "allowedAttachmentType": "Image",
+                    "maxAttachments": 10,
+                    "required": true
+                  }
+                ]
+              },
+              {
+                "id": "5dd345d5-89fc-4db5-a60c-31599a7fdf5c",
+                "type": "Image",
+                "title": "Wall penetration, outside",
+                "description": "Document where the core hole will be drilled from outside",
+                "parts": [
+                  {
+                    "id": "401c890e-5d90-461d-98ee-d9b7073abbb9",
+                    "title": "Wall penetration, outside",
+                    "description": "",
+                    "allowedAttachmentType": "Image",
+                    "maxAttachments": 10,
+                    "required": true
+                  }
+                ]
+              },
+              {
+                "id": "a2aa5384-bca5-49f5-8528-3055955fa440",
+                "type": "Radio",
+                "title": "How far is the heat pump's location from neighbouring buildings?",
+                "description": "",
+                "required": true,
+                "isDropdown": false,
+                "parts": [
+                  {
+                    "id": "379a3c84-5d7d-4abf-a19c-02dd003c7669",
+                    "text": "Detached (> 50 m)"
+                  },
+                  {
+                    "id": "2e520f79-7946-4b9f-84f2-a71b61f57381",
+                    "text": "20-50 m"
+                  },
+                  {
+                    "id": "0fd29168-7a9e-402f-ad51-bdda3d772d14",
+                    "text": "10-20 m"
+                  },
+                  {
+                    "id": "47566c1b-17c6-4817-9bdc-70113588cc01",
+                    "text": "5-10 m"
+                  },
+                  {
+                    "id": "4039a434-bbc9-4785-9ec3-6a8913f91df2",
+                    "text": "< 5 m"
+                  }
+                ]
+              },
+              {
+                "id": "ba7ef50f-a44a-41ce-8ed4-09bac0bfbce0",
+                "type": "Freetext",
+                "title": "More information about the outdoor area",
+                "description": "Note any other important information for planning the heat pump's outdoor installation",
+                "required": false,
+                "rows": 3,
+                "isSingleLine": false
+              },
+              {
+                "id": "a49dbd1c-c3b1-4a27-a88f-fb47e616b0e3",
+                "type": "Signature",
+                "required": true,
+                "locksSegment": true,
+                "title": "Consultant's signature",
+                "description": "I hereby confirm that the information documented above is correct.",
+                "signingPersonType": "User"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Step 1 - Grid operator registration",
+        "textColor": "#ffffff",
+        "backgroundColor": "#7b2465",
+        "segments": [
+          {
+            "name": "PV system",
+            "textColor": "#ffffff",
+            "backgroundColor": "#7b2465",
+            "items": [
+              {
+                "id": "0cd22119-acce-4175-841a-9a01997a0500",
+                "type": "Title",
+                "title": "General customer data"
+              },
+              {
+                "id": "04111cdb-40ae-4417-a193-33ded8e28e7d",
+                "type": "Freetext",
+                "title": "Customer's date of birth",
+                "description": "",
+                "required": false,
+                "rows": 3,
+                "isSingleLine": false
+              },
+              {
+                "id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+                "type": "Radio",
+                "title": "Option for reduced grid fees (§ 14a EnWG)",
+                "description": "",
+                "required": false,
+                "isDropdown": false,
+                "parts": [
+                  {
+                    "id": "38985898-169d-44b2-8b58-20e571e8765e",
+                    "text": "Module 1"
+                  },
+                  {
+                    "id": "303e6ca1-269a-4c8b-a0d2-3cf55b167453",
+                    "text": "Module 2"
+                  }
+                ]
+              },
+              {
+                "id": "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4",
+                "type": "Radio",
+                "title": "Connection to the control box",
+                "description": "",
+                "required": false,
+                "isDropdown": false,
+                "parts": [
+                  {
+                    "id": "a2bdbdd8-31aa-43d3-9d95-1c9412c535f2",
+                    "text": "EEBUS (digital)"
+                  },
+                  {
+                    "id": "f5fbe32f-b053-41ca-9b65-2ae73c2d4a97",
+                    "text": "Relay contact"
+                  }
+                ]
+              },
+              {
+                "id": "0c08e347-ba0f-481b-875a-622e45450818",
+                "type": "Radio",
+                "title": "Existing PV system (incl. balcony solar)",
+                "description": "",
+                "required": false,
+                "isDropdown": false,
+                "parts": [
+                  {
+                    "id": "3ce3e0ff-d955-4e79-ab40-d9734e8a7678",
+                    "text": "Yes"
+                  },
+                  {
+                    "id": "92e943e4-8bda-4f45-8e41-292590318975",
+                    "text": "No"
+                  }
+                ]
+              },
+              {
+                "id": "f730f804-c238-4e42-aa2e-a58745297225",
+                "type": "Freetext",
+                "title": "Details of the existing system (kWp, inverter type, year installed)",
+                "description": "",
+                "required": false,
+                "rows": 3,
+                "isSingleLine": false
+              },
+              {
+                "id": "9b4a7f2b-882a-49b8-a213-734b40c58089",
+                "type": "Title",
+                "title": "Meter information"
+              },
+              {
+                "id": "02312763-1094-45f4-89a8-7df62a843f2e",
+                "type": "Freetext",
+                "title": "Meter number",
+                "description": "",
+                "required": false,
+                "rows": 3,
+                "isSingleLine": false
+              },
+              {
+                "id": "28e68255-1c6f-4cec-93a1-f13444060f26",
+                "type": "Freetext",
+                "title": "Meter location",
+                "description": "",
+                "required": false,
+                "rows": 3,
+                "isSingleLine": false
+              },
+              {
+                "id": "4e92c68d-178d-421d-bfe0-e730784e6feb",
+                "type": "Freetext",
+                "title": "If meters are merged: both meter numbers",
+                "description": "",
+                "required": false,
+                "rows": 3,
+                "isSingleLine": false
+              },
+              {
+                "id": "95a7efc3-2acd-4307-a42a-d973f618f6bc",
+                "type": "Radio",
+                "title": "Property type",
+                "description": "",
+                "required": false,
+                "isDropdown": false,
+                "parts": [
+                  {
+                    "id": "a26318e2-382e-40e9-a795-680e89ef7f04",
+                    "text": "Single-family house"
+                  },
+                  {
+                    "id": "7f4c2afe-bac1-475f-a962-c83c527afdd3",
+                    "text": "Multi-family house"
+                  },
+                  {
+                    "id": "5472fc6a-2c0f-441e-8319-a7ab6582d7f6",
+                    "text": "Semi-detached house"
+                  },
+                  {
+                    "id": "4bd52b21-ab41-4dae-9ce6-25793740d9a7",
+                    "text": "Apartment"
+                  },
+                  {
+                    "id": "915c1008-589f-413c-ad74-5098613179aa",
+                    "text": "Barn"
+                  },
+                  {
+                    "id": "a66bbb7f-c321-4d4f-b87b-91af87e2967f",
+                    "text": "Garage"
+                  },
+                  {
+                    "id": "765694f3-3b0a-4837-a9ba-0072bafc8275",
+                    "text": "Carport"
+                  }
+                ]
+              },
+              {
+                "id": "bbb6898c-dffd-44d9-8e06-a42e5643d9de",
+                "type": "Radio",
+                "title": "Meters need merging?",
+                "description": "",
+                "required": false,
+                "isDropdown": false,
+                "parts": [
+                  {
+                    "id": "b80281f3-482d-4baa-8ea5-0c14f78bcadc",
+                    "text": "Yes"
+                  },
+                  {
+                    "id": "7a6cd366-e365-4625-8d57-0d5083ed54fd",
+                    "text": "No"
+                  }
+                ]
+              },
+              {
+                "id": "c72e7218-9c14-4299-84a9-f85a80aee8dc",
+                "type": "Radio",
+                "title": "Meter change needed?",
+                "description": "",
+                "required": false,
+                "isDropdown": false,
+                "parts": [
+                  {
+                    "id": "79565e30-ddba-4d23-8c30-919750cdd168",
+                    "text": "Yes"
+                  },
+                  {
+                    "id": "97a6ed5b-9310-45e7-adcd-2d22728acfac",
+                    "text": "No"
+                  }
+                ]
+              },
+              {
+                "id": "7d8b632d-b31f-43bc-a553-3d4cc6a8373a",
+                "type": "Title",
+                "title": "Planning documentation"
+              },
+              {
+                "id": "2ad2c496-2915-4a9b-99fe-a4a36e7eb981",
+                "type": "Description",
+                "title": "Please take good photos and follow the instructions",
+                "description": "Please make sure every photo shows the relevant information. This avoids follow-up questions and keeps the process as lean as possible."
+              },
+              {
+                "id": "2541a74d-d6fb-4c29-b866-1a159bdac688",
+                "type": "Image",
+                "title": "Photo of meter 1.8.0 (readable meter number and reading)",
+                "description": "Take a clear photo of the meter number and the current 1.8.0 reading (consumption).",
+                "parts": [
+                  {
+                    "id": "99f5a523-c637-4204-a0f9-2b7cf5a1cb3f",
+                    "title": "Meter 1.8.0 (readable meter number and reading)",
+                    "description": "",
+                    "allowedAttachmentType": "Both",
+                    "maxAttachments": 10,
+                    "required": false
+                  }
+                ]
+              },
+              {
+                "id": "05b94107-b12a-45c5-9682-a538d7f8a6e4",
+                "type": "Image",
+                "title": "Photo of meter 2.8.0 (readable meter number and reading)",
+                "description": "If present, photograph the meter number and the 2.8.0 reading (feed-in).",
+                "parts": [
+                  {
+                    "id": "c7fb337b-54fe-4fa1-80a9-39bf2db2740b",
+                    "title": "Meter 2.8.0",
+                    "description": "",
+                    "allowedAttachmentType": "Both",
+                    "maxAttachments": 10,
+                    "required": false
+                  }
+                ]
+              },
+              {
+                "id": "2dd18f63-5bfd-474b-81d0-f7a8f4ebc287",
+                "type": "Image",
+                "title": "Photo of the service connection box",
+                "description": "Photograph the closed service connection box. The PV system sticker must be visible.",
+                "parts": [
+                  {
+                    "id": "d9ccf6b2-9ec7-43bb-b41a-c7a26471bcd0",
+                    "title": "Service connection box",
+                    "description": "",
+                    "allowedAttachmentType": "Both",
+                    "maxAttachments": 10,
+                    "required": false
+                  }
+                ]
+              },
+              {
+                "id": "c53e0089-f574-4d16-87e6-12e4046ac946",
+                "type": "Image",
+                "title": "Photo or file of the power of attorney",
+                "description": "Including IBAN, BIC, bank and account holder",
+                "parts": [
+                  {
+                    "id": "e5d8e8bc-9bca-4106-be3b-8424e5bce0f4",
+                    "title": "Power of attorney",
+                    "description": "",
+                    "allowedAttachmentType": "Both",
+                    "maxAttachments": 10,
+                    "required": false
+                  }
+                ]
+              },
+              {
+                "id": "148134d0-069e-402e-8098-3799af32c279",
+                "type": "Checkbox",
+                "title": "Photo quality check",
+                "description": "",
+                "parts": [
+                  {
+                    "id": "9fa05e6f-ab61-4f8f-9e70-1aede7b1439a",
+                    "text": "No distracting reflections",
+                    "required": false
+                  },
+                  {
+                    "id": "35835be6-be60-4433-9ec5-3ddcecf98151",
+                    "text": "Correct brightness (adjust the brightness settings)",
+                    "required": false
+                  },
+                  {
+                    "id": "3e7dea0b-fe56-4e28-ade2-544ad842e264",
+                    "text": "No fingers, shadows or other objects in the picture",
+                    "required": false
+                  },
+                  {
+                    "id": "5285d876-f281-4c9c-b3be-25b1d48851c6",
+                    "text": "Important areas photographed from different angles",
+                    "required": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Step 1 - Grid operator registration",
+        "textColor": "#ffffff",
+        "backgroundColor": "#ff7a00",
+        "segments": [
+          {
+            "name": "Heat pump",
+            "textColor": "#ffffff",
+            "backgroundColor": "#ff7a00",
+            "items": [
+              {
+                "id": "ff94736e-8f53-46a4-b484-4981b0d814fc",
+                "type": "Title",
+                "title": "General customer data"
+              },
+              {
+                "id": "6e3005da-1499-4a57-91de-79d6f15719b5",
+                "type": "Freetext",
+                "title": "Customer's date of birth",
+                "description": "",
+                "required": false,
+                "rows": 3,
+                "isSingleLine": false
+              },
+              {
+                "id": "493519fa-c6eb-463f-bc3b-1585317f8716",
+                "type": "Radio",
+                "title": "Option for reduced grid fees (§ 14a EnWG)",
+                "description": "",
+                "required": false,
+                "isDropdown": false,
+                "parts": [
+                  {
+                    "id": "9e12a18f-4a87-439c-832d-68523f0de05f",
+                    "text": "Module 1"
+                  },
+                  {
+                    "id": "2b0ef577-7e97-4563-b8be-2189e36221ac",
+                    "text": "Module 2"
+                  }
+                ]
+              },
+              {
+                "id": "562091a5-de37-4c4a-93a9-500f85b53a52",
+                "type": "Radio",
+                "title": "Connection to the control box",
+                "description": "",
+                "required": false,
+                "isDropdown": false,
+                "parts": [
+                  {
+                    "id": "73415cdb-b550-4a6c-b08d-eb00c9551c05",
+                    "text": "EEBUS (digital)"
+                  },
+                  {
+                    "id": "7443579d-68df-4ac1-8c02-c115758950b0",
+                    "text": "Relay contact"
+                  }
+                ]
+              },
+              {
+                "id": "a4976c54-3acf-4545-bdd5-340a898ace12",
+                "type": "Title",
+                "title": "Meter information"
+              },
+              {
+                "id": "8d990f28-3dc4-43fc-9476-e34b06c5bb4f",
+                "type": "Freetext",
+                "title": "Meter number",
+                "description": "",
+                "required": false,
+                "rows": 3,
+                "isSingleLine": false
+              },
+              {
+                "id": "56a5c6e3-8b48-4181-9015-1ba7b54b6282",
+                "type": "Freetext",
+                "title": "Meter location",
+                "description": "",
+                "required": false,
+                "rows": 3,
+                "isSingleLine": false
+              },
+              {
+                "id": "3f99f655-a4fe-4fc8-87d0-411c9d5083c7",
+                "type": "Radio",
+                "title": "Apply for a meter?",
+                "description": "",
+                "required": false,
+                "isDropdown": false,
+                "parts": [
+                  {
+                    "id": "842e1eb2-935a-4d8d-a7dc-3c08de25def3",
+                    "text": "Yes"
+                  },
+                  {
+                    "id": "5770760e-0531-43c7-93b8-356842e7e52e",
+                    "text": "No"
+                  }
+                ]
+              },
+              {
+                "id": "03bf624b-ef18-4439-8973-f7f7cfefa634",
+                "type": "Title",
+                "title": "Planning documentation"
+              },
+              {
+                "id": "1e1366bf-11d6-4a42-8936-7b01a40ae257",
+                "type": "Description",
+                "title": "Please take good photos and follow the instructions",
+                "description": "Please make sure every photo shows the relevant information. This avoids follow-up questions and keeps the process as lean as possible."
+              },
+              {
+                "id": "8725cdfd-dd2a-4a6f-8de6-a927291132ab",
+                "type": "Image",
+                "title": "Photo of meter 1.8.0 (readable meter number and reading)",
+                "description": "Take a clear photo of the meter number and the current 1.8.0 reading (consumption).",
+                "parts": [
+                  {
+                    "id": "c2cc9f8f-e808-45d9-aae5-762d7e284408",
+                    "title": "Meter 1.8.0 (readable meter number and reading)",
+                    "description": "",
+                    "allowedAttachmentType": "Both",
+                    "maxAttachments": 10,
+                    "required": false
+                  }
+                ]
+              },
+              {
+                "id": "ddae4772-80e2-452f-b0a7-d32d8fc084e9",
+                "type": "Image",
+                "title": "Photo or file of the power of attorney",
+                "description": "Including IBAN, BIC, bank and account holder",
+                "parts": [
+                  {
+                    "id": "90b82921-6619-43ba-a147-0b9f91d87485",
+                    "title": "Power of attorney",
+                    "description": "",
+                    "allowedAttachmentType": "Both",
+                    "maxAttachments": 10,
+                    "required": false
+                  }
+                ]
+              },
+              {
+                "id": "025b3032-678d-4113-828c-ac733e37f1cf",
+                "type": "Checkbox",
+                "title": "Photo quality check",
+                "description": "",
+                "parts": [
+                  {
+                    "id": "8e265141-9379-4d7f-9483-1a8643034c63",
+                    "text": "No distracting reflections",
+                    "required": false
+                  },
+                  {
+                    "id": "8ed0718b-6f99-4a57-8aec-2f66ed9cc929",
+                    "text": "Correct brightness (adjust the brightness settings)",
+                    "required": false
+                  },
+                  {
+                    "id": "8e5ad284-dca6-4635-8efe-b923d2448222",
+                    "text": "No fingers, shadows or other objects in the picture",
+                    "required": false
+                  },
+                  {
+                    "id": "8f369a04-5f66-48b9-8057-c1a2df69dd73",
+                    "text": "Important areas photographed from different angles",
+                    "required": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "t1",
+      "kind": "transcript",
+      "name": "First appointment - heat pump for a house with existing PV",
+      "segments": [
+        {
+          "i": 0,
+          "t": 3.0,
+          "speaker": "Speaker 1",
+          "text": "Good morning! Jan Hartmann, from the installer."
+        },
+        {
+          "i": 1,
+          "t": 6.4,
+          "speaker": "Speaker 2",
+          "text": "Morning. Petersen. Come in, shoes can stay on."
+        },
+        {
+          "i": 2,
+          "t": 10.2,
+          "speaker": "Speaker 1",
+          "text": "Thanks. Nice house. When was it built?"
+        },
+        {
+          "i": 3,
+          "t": 13.6,
+          "speaker": "Speaker 2",
+          "text": "Ninety-four. We built it ourselves, well, had it built."
+        },
+        {
+          "i": 4,
+          "t": 17.8,
+          "speaker": "Speaker 1",
+          "text": "So you're the owners, and you live here."
+        },
+        {
+          "i": 5,
+          "t": 21.5,
+          "speaker": "Speaker 2",
+          "text": "Yes, both. Since ninety-four."
+        },
+        {
+          "i": 6,
+          "t": 23.9,
+          "speaker": "Speaker 1",
+          "text": "And it's a detached single-family house."
+        },
+        {
+          "i": 7,
+          "t": 26.9,
+          "speaker": "Speaker 2",
+          "text": "Yes. Just us, the kids are gone."
+        },
+        {
+          "i": 8,
+          "t": 30.4,
+          "speaker": "Speaker 4",
+          "text": "And now the weather. Rain in the north, up to twelve degrees. And remember: heat pumps from nine thousand nine hundred ninety-nine euros, only this week at Baumarkt Nord."
+        },
+        {
+          "i": 9,
+          "t": 41.7,
+          "speaker": "Speaker 2",
+          "text": "Let me turn the radio off. Sorry."
+        },
+        {
+          "i": 10,
+          "t": 45.1,
+          "speaker": "Speaker 1",
+          "text": "No problem. So, on the phone you said the oil heating has to go."
+        },
+        {
+          "i": 11,
+          "t": 51.1,
+          "speaker": "Speaker 2",
+          "text": "It has to go. It's from two thousand three, and the tank inspection is due next year. I'm not paying for that again."
+        },
+        {
+          "i": 12,
+          "t": 60.2,
+          "speaker": "Speaker 1",
+          "text": "And solar you already have, I saw from the street."
+        },
+        {
+          "i": 13,
+          "t": 64.7,
+          "speaker": "Speaker 2",
+          "text": "Yes, since twenty twelve. Six point two kilowatt peak. Runs like a clock."
+        },
+        {
+          "i": 14,
+          "t": 70.3,
+          "speaker": "Speaker 1",
+          "text": "Do you know the inverter?"
+        },
+        {
+          "i": 15,
+          "t": 73.0,
+          "speaker": "Speaker 2",
+          "text": "SMA. Sunny Boy five thousand, I think. It's in the basement, you'll see it."
+        },
+        {
+          "i": 16,
+          "t": 79.0,
+          "speaker": "Speaker 1",
+          "text": "Good. So no new PV, just the heat pump."
+        },
+        {
+          "i": 17,
+          "t": 83.1,
+          "speaker": "Speaker 2",
+          "text": "Just the heat pump. The PV stays as it is."
+        },
+        {
+          "i": 18,
+          "t": 87.6,
+          "speaker": "Speaker 3",
+          "text": "Good morning. Coffee?"
+        },
+        {
+          "i": 19,
+          "t": 89.6,
+          "speaker": "Speaker 1",
+          "text": "Morning, Mrs. Petersen. Yes, please."
+        },
+        {
+          "i": 20,
+          "t": 92.3,
+          "speaker": "Speaker 1",
+          "text": "When would you like it installed?"
+        },
+        {
+          "i": 21,
+          "t": 95.3,
+          "speaker": "Speaker 2",
+          "text": "As soon as possible. Tomorrow, if you can."
+        },
+        {
+          "i": 22,
+          "t": 99.1,
+          "speaker": "Speaker 3",
+          "text": "Uwe. Not before the summer holidays. My mother is staying with us until July, I'm not having her sit in a cold house with workmen."
+        },
+        {
+          "i": 23,
+          "t": 109.0,
+          "speaker": "Speaker 2",
+          "text": "Hm. She's right. When are the holidays, in two months?"
+        },
+        {
+          "i": 24,
+          "t": 113.5,
+          "speaker": "Speaker 3",
+          "text": "Ten weeks."
+        },
+        {
+          "i": 25,
+          "t": 115.1,
+          "speaker": "Speaker 2",
+          "text": "Then after that. In two to three months."
+        },
+        {
+          "i": 26,
+          "t": 118.9,
+          "speaker": "Speaker 1",
+          "text": "Two to three months, okay. That fits our lead time anyway."
+        },
+        {
+          "i": 27,
+          "t": 123.8,
+          "speaker": "Speaker 1",
+          "text": "Did anyone else make you an offer?"
+        },
+        {
+          "i": 28,
+          "t": 127.2,
+          "speaker": "Speaker 2",
+          "text": "No. You're the first. My brother-in-law has one from his plumber, but that's for his house."
+        },
+        {
+          "i": 29,
+          "t": 133.9,
+          "speaker": "Speaker 1",
+          "text": "Okay."
+        },
+        {
+          "i": 30,
+          "t": 165.1,
+          "speaker": "Speaker 1",
+          "text": "Shall we go down?"
+        },
+        {
+          "i": 31,
+          "t": 167.5,
+          "speaker": "Speaker 2",
+          "text": "This way. Mind the pipe, it's low."
+        },
+        {
+          "i": 32,
+          "t": 170.9,
+          "speaker": "Speaker 1",
+          "text": "Ooh. Yes. Let me measure that."
+        },
+        {
+          "i": 33,
+          "t": 181.9,
+          "speaker": "Speaker 1",
+          "text": "One seventy-eight under the pipe."
+        },
+        {
+          "i": 34,
+          "t": 184.6,
+          "speaker": "Speaker 2",
+          "text": "Everybody hits it once."
+        },
+        {
+          "i": 35,
+          "t": 187.0,
+          "speaker": "Speaker 1",
+          "text": "And the door to the boiler room. You said eighty on the phone?"
+        },
+        {
+          "i": 36,
+          "t": 192.6,
+          "speaker": "Speaker 2",
+          "text": "Eighty, yes."
+        },
+        {
+          "i": 37,
+          "t": 201.2,
+          "speaker": "Speaker 1",
+          "text": "Seventy-four clear. And one ninety-five high. So the narrowest is seventy-four wide, and the lowest point is that pipe, one seventy-eight."
+        },
+        {
+          "i": 38,
+          "t": 209.6,
+          "speaker": "Speaker 2",
+          "text": "Will the thing fit through?"
+        },
+        {
+          "i": 39,
+          "t": 212.3,
+          "speaker": "Speaker 1",
+          "text": "Yes. Lying on a trolley under the pipe, it works."
+        },
+        {
+          "i": 40,
+          "t": 216.8,
+          "speaker": "Speaker 1",
+          "text": "So, this is the boiler. Buderus."
+        },
+        {
+          "i": 41,
+          "t": 219.9,
+          "speaker": "Speaker 2",
+          "text": "Buderus, two thousand three. Twenty-five kilowatts."
+        },
+        {
+          "i": 42,
+          "t": 223.0,
+          "speaker": "Speaker 1",
+          "text": "I'll take the nameplate. And the oil tanks?"
+        },
+        {
+          "i": 43,
+          "t": 226.7,
+          "speaker": "Speaker 2",
+          "text": "Next room. Two steel tanks, fifteen hundred litres each."
+        },
+        {
+          "i": 44,
+          "t": 230.9,
+          "speaker": "Speaker 1",
+          "text": "How much do you burn?"
+        },
+        {
+          "i": 45,
+          "t": 233.6,
+          "speaker": "Speaker 2",
+          "text": "Two thousand litres a year. Roughly."
+        },
+        {
+          "i": 46,
+          "t": 236.6,
+          "speaker": "Speaker 1",
+          "text": "And hot water?"
+        },
+        {
+          "i": 47,
+          "t": 238.6,
+          "speaker": "Speaker 2",
+          "text": "That tank there, next to the boiler. Two hundred litres."
+        },
+        {
+          "i": 48,
+          "t": 243.1,
+          "speaker": "Speaker 1",
+          "text": "Any solar thermal on the roof? For hot water?"
+        },
+        {
+          "i": 49,
+          "t": 247.3,
+          "speaker": "Speaker 2",
+          "text": "No. Only the PV."
+        },
+        {
+          "i": 50,
+          "t": 249.6,
+          "speaker": "Speaker 1",
+          "text": "Okay. The new indoor unit would go here, where the boiler stands. And the new hot water tank next to it."
+        },
+        {
+          "i": 51,
+          "t": 273.1,
+          "speaker": "Speaker 2",
+          "text": "Excuse me, my phone."
+        },
+        {
+          "i": 52,
+          "t": 275.4,
+          "speaker": "Speaker 2",
+          "text": "Petersen. Yes. No, the flat in Kiel has gas heating, I told you. Eighty square metres, third floor. The tenant moves out in March. Send me the contract. Bye."
+        },
+        {
+          "i": 53,
+          "t": 286.7,
+          "speaker": "Speaker 2",
+          "text": "Sorry. We're selling a flat."
+        },
+        {
+          "i": 54,
+          "t": 289.4,
+          "speaker": "Speaker 1",
+          "text": "No problem."
+        },
+        {
+          "i": 55,
+          "t": 291.1,
+          "speaker": "Speaker 1",
+          "text": "The meter cabinet?"
+        },
+        {
+          "i": 56,
+          "t": 293.0,
+          "speaker": "Speaker 2",
+          "text": "Here, under the stairs."
+        },
+        {
+          "i": 57,
+          "t": 301.4,
+          "speaker": "Speaker 1",
+          "text": "Okay. That's a newer one. From twenty twelve, with the PV?"
+        },
+        {
+          "i": 58,
+          "t": 306.2,
+          "speaker": "Speaker 2",
+          "text": "Yes, the electrician redid it then."
+        },
+        {
+          "i": 59,
+          "t": 309.3,
+          "speaker": "Speaker 1",
+          "text": "Two meters. One for consumption, one for the feed-in?"
+        },
+        {
+          "i": 60,
+          "t": 313.4,
+          "speaker": "Speaker 2",
+          "text": "Yes. The right one counts what we sell."
+        },
+        {
+          "i": 61,
+          "t": 317.2,
+          "speaker": "Speaker 1",
+          "text": "Main meter: one L O G, zero zero six five, one one two two, three three four four."
+        },
+        {
+          "i": 62,
+          "t": 324.6,
+          "speaker": "Speaker 1",
+          "text": "And the feed-in meter: one L O G, zero zero six five, one one two two, three three five one. Display two point eight point zero, forty-one thousand two hundred thirty-six."
+        },
+        {
+          "i": 63,
+          "t": 336.7,
+          "speaker": "Speaker 3",
+          "text": "Is that a lot?"
+        },
+        {
+          "i": 64,
+          "t": 339.0,
+          "speaker": "Speaker 1",
+          "text": "That's what you've fed in since twenty twelve. It's fine."
+        },
+        {
+          "i": 65,
+          "t": 343.5,
+          "speaker": "Speaker 1",
+          "text": "What I can't tell you today is whether there's room for the heat pump's breaker. It's full. There's no free slot that I can see."
+        },
+        {
+          "i": 66,
+          "t": 353.4,
+          "speaker": "Speaker 2",
+          "text": "So a new cabinet?"
+        },
+        {
+          "i": 67,
+          "t": 355.7,
+          "speaker": "Speaker 1",
+          "text": "I don't know. Maybe just a small sub-distribution. The electrician has to look at it. I'll put not sure."
+        },
+        {
+          "i": 68,
+          "t": 363.5,
+          "speaker": "Speaker 2",
+          "text": "Does the cabinet have a number? The grid operator asked me that once."
+        },
+        {
+          "i": 69,
+          "t": 369.1,
+          "speaker": "Speaker 1",
+          "text": "There's usually a sticker."
+        },
+        {
+          "i": 70,
+          "t": 376.4,
+          "speaker": "Speaker 1",
+          "text": "I don't see one. Do you know it?"
+        },
+        {
+          "i": 71,
+          "t": 380.2,
+          "speaker": "Speaker 2",
+          "text": "No idea."
+        },
+        {
+          "i": 72,
+          "t": 381.8,
+          "speaker": "Speaker 1",
+          "text": "Then we leave that open."
+        },
+        {
+          "i": 73,
+          "t": 424.5,
+          "speaker": "Speaker 1",
+          "text": "Outside. Where should the unit go?"
+        },
+        {
+          "i": 74,
+          "t": 427.6,
+          "speaker": "Speaker 3",
+          "text": "Not under our bedroom window, please."
+        },
+        {
+          "i": 75,
+          "t": 430.6,
+          "speaker": "Speaker 2",
+          "text": "I thought next to the terrace. Short way to the basement."
+        },
+        {
+          "i": 76,
+          "t": 435.5,
+          "speaker": "Speaker 3",
+          "text": "That is under the bedroom window, Uwe."
+        },
+        {
+          "i": 77,
+          "t": 438.9,
+          "speaker": "Speaker 1",
+          "text": "What about behind the garage? It's a few metres more pipe, but nobody sleeps there."
+        },
+        {
+          "i": 78,
+          "t": 445.2,
+          "speaker": "Speaker 3",
+          "text": "Yes. Behind the garage."
+        },
+        {
+          "i": 79,
+          "t": 447.5,
+          "speaker": "Speaker 2",
+          "text": "Fine. Behind the garage."
+        },
+        {
+          "i": 80,
+          "t": 449.9,
+          "speaker": "Speaker 1",
+          "text": "And the neighbours, the house back there?"
+        },
+        {
+          "i": 81,
+          "t": 453.3,
+          "speaker": "Speaker 2",
+          "text": "The Hansens. They're far. Sixty metres at least."
+        },
+        {
+          "i": 82,
+          "t": 457.1,
+          "speaker": "Speaker 1",
+          "text": "Let me take the rangefinder."
+        },
+        {
+          "i": 83,
+          "t": 469.8,
+          "speaker": "Speaker 1",
+          "text": "Thirty-four metres to their wall."
+        },
+        {
+          "i": 84,
+          "t": 472.5,
+          "speaker": "Speaker 2",
+          "text": "Thirty-four? I'd have bet on sixty."
+        },
+        {
+          "i": 85,
+          "t": 475.5,
+          "speaker": "Speaker 1",
+          "text": "Everyone does. Thirty-four is no problem at all."
+        },
+        {
+          "i": 86,
+          "t": 514.3,
+          "speaker": "Speaker 1",
+          "text": "Last part, paperwork. With a heat pump you get reduced grid fees. Module one is a flat discount, over your normal meter. Module two is a lower price per kilowatt hour, but it needs a separate meter for the heat pump."
+        },
+        {
+          "i": 87,
+          "t": 530.0,
+          "speaker": "Speaker 2",
+          "text": "What's better for us?"
+        },
+        {
+          "i": 88,
+          "t": 532.3,
+          "speaker": "Speaker 1",
+          "text": "With your consumption and the PV, module two. You'd save about a hundred and fifty more a year."
+        },
+        {
+          "i": 89,
+          "t": 539.7,
+          "speaker": "Speaker 2",
+          "text": "Then module two."
+        },
+        {
+          "i": 90,
+          "t": 541.7,
+          "speaker": "Speaker 3",
+          "text": "Another meter?"
+        },
+        {
+          "i": 91,
+          "t": 543.3,
+          "speaker": "Speaker 1",
+          "text": "Yes, we apply for it. One more meter in the cabinet."
+        },
+        {
+          "i": 92,
+          "t": 548.2,
+          "speaker": "Speaker 2",
+          "text": "Do it."
+        },
+        {
+          "i": 93,
+          "t": 549.8,
+          "speaker": "Speaker 1",
+          "text": "And the control box talks to the heat pump digitally, over EEBUS. That's standard with us."
+        },
+        {
+          "i": 94,
+          "t": 556.4,
+          "speaker": "Speaker 2",
+          "text": "Okay."
+        },
+        {
+          "i": 95,
+          "t": 557.7,
+          "speaker": "Speaker 1",
+          "text": "Then I need the date of birth of whoever holds the electricity contract."
+        },
+        {
+          "i": 96,
+          "t": 563.3,
+          "speaker": "Speaker 2",
+          "text": "That's my wife."
+        },
+        {
+          "i": 97,
+          "t": 565.3,
+          "speaker": "Speaker 3",
+          "text": "Twenty-second of August, nineteen sixty-four."
+        },
+        {
+          "i": 98,
+          "t": 568.0,
+          "speaker": "Speaker 1",
+          "text": "Twenty-second of August sixty-four. Thank you."
+        },
+        {
+          "i": 99,
+          "t": 571.0,
+          "speaker": "Speaker 1",
+          "text": "That's everything. You'll get the offer on Monday."
+        },
+        {
+          "i": 100,
+          "t": 574.8,
+          "speaker": "Speaker 3",
+          "text": "And the price?"
+        },
+        {
+          "i": 101,
+          "t": 576.8,
+          "speaker": "Speaker 1",
+          "text": "Roughly thirty-two thousand before subsidy. But let me calculate it properly."
+        },
+        {
+          "i": 102,
+          "t": 581.6,
+          "speaker": "Speaker 2",
+          "text": "Okay. Thank you for coming."
+        },
+        {
+          "i": 103,
+          "t": 584.3,
+          "speaker": "Speaker 1",
+          "text": "Thank you for the coffee."
+        }
+      ],
+      "roles": {
+        "Speaker 1": {
+          "role": "consultant",
+          "name": "Jan Hartmann"
+        },
+        "Speaker 2": {
+          "role": "homeowner",
+          "name": "Uwe Petersen"
+        },
+        "Speaker 3": {
+          "role": "household",
+          "name": "Mrs. Petersen"
+        },
+        "Speaker 4": {
+          "role": "media",
+          "name": ""
+        }
+      },
+      "read": true,
+      "added": "2026-12-12T16:53:23+00:00"
+    }
+  ],
+  "photos": {
+    "96d091a8": {
+      "id": "96d091a8",
+      "alias": "P01",
+      "name": "01",
+      "w": 1344,
+      "h": 756,
+      "metrics": {
+        "sharpness": 1608.8,
+        "brightness": 123.8,
+        "dark_fraction": 0.051,
+        "blown_fraction": 0.0,
+        "measured_issues": []
+      },
+      "dhash": "ba9f9e8ec5d4d8b8",
+      "analysis": {
+        "subject": "Roof with existing PV modules",
+        "shows": "A brick house has a pitched, tiled roof with an existing array of PV modules. A garden and a low-roofed extension are visible below.",
+        "slots": [
+          {
+            "slot": "842e9534-7f80-452a-b4af-4f8159b44e9a",
+            "alias": "S02",
+            "confidence": 0.7,
+            "why": "The photo documents a roof surface, although the intended coverage is not stated."
+          },
+          {
+            "slot": "806a352f-7026-44bc-9101-d8dc8f9bd449",
+            "alias": "S01",
+            "confidence": 0.6,
+            "why": "The garden and extension show some of the ground below the roof."
+          }
+        ],
+        "observations": [
+          "An existing PV array occupies much of the visible roof slope.",
+          "The roof has dark, individually laid, profiled tiles.",
+          "A low-roofed brick extension adjoins the house.",
+          "Shrubs and lawn are present along the visible side of the house."
+        ],
+        "hidden": [
+          "Other roof slopes and their condition",
+          "Existing PV system capacity, inverter type and installation year",
+          "Dimensions and ground conditions for scaffolding"
+        ],
+        "readable": [],
+        "risks": [
+          {
+            "level": "medium",
+            "text": "The existing PV array occupies much of the visible roof slope and must be accounted for in planning and grid registration."
+          },
+          {
+            "level": "medium",
+            "text": "The extension and shrubs may complicate scaffolding access to part of the roof."
+          }
+        ],
+        "issues": [],
+        "usable": true
+      },
+      "duplicate_of": null,
+      "added": "2026-12-12T16:53:23+00:00"
+    },
+    "81223f65": {
+      "id": "81223f65",
+      "alias": "P02",
+      "name": "02",
+      "w": 1344,
+      "h": 756,
+      "metrics": {
+        "sharpness": 565.1,
+        "brightness": 103.1,
+        "dark_fraction": 0.063,
+        "blown_fraction": 0.004,
+        "measured_issues": []
+      },
+      "dhash": "38afb7ba92b83818",
+      "analysis": {
+        "subject": "Boiler and hot water tank",
+        "shows": "A floor-standing boiler with a front-mounted burner stands next to an upright hot water tank. The room has exposed pipework and a floor drain.",
+        "slots": [
+          {
+            "slot": "a154952f-5a94-4b6b-b528-904b8e5683f7",
+            "alias": "S07",
+            "confidence": 0.99,
+            "why": "The current boiler and associated equipment are clearly visible."
+          },
+          {
+            "slot": "30ec4aa4-f3d4-4958-adc6-c342358069c9",
+            "alias": "S09",
+            "confidence": 0.6,
+            "why": "The photo shows the boiler room and surrounding floor space, potentially documenting an indoor unit location."
+          }
+        ],
+        "observations": [
+          "Blue floor-standing boiler with a red front-mounted burner and metal flue.",
+          "White upright hot water tank stands immediately beside the boiler.",
+          "A small red expansion vessel and insulated and copper pipework are visible above the equipment.",
+          "Concrete floor and walls; a floor drain is visible in front of the equipment.",
+          "Open floor space is visible to the right of the boiler and tank."
+        ],
+        "hidden": [
+          "Boiler manufacturer, model, year and output: labels are too small to read.",
+          "Passage dimensions and suitability for moving equipment into the room are not shown."
+        ],
+        "readable": [],
+        "risks": [],
+        "issues": [],
+        "usable": true
+      },
+      "duplicate_of": null,
+      "added": "2026-12-12T16:53:23+00:00"
+    },
+    "1e3cccc2": {
+      "id": "1e3cccc2",
+      "alias": "P03",
+      "name": "03",
+      "w": 1344,
+      "h": 756,
+      "metrics": {
+        "sharpness": 1442.1,
+        "brightness": 117.0,
+        "dark_fraction": 0.046,
+        "blown_fraction": 0.0,
+        "measured_issues": []
+      },
+      "dhash": "7f7b9d6179794d62",
+      "analysis": {
+        "subject": "Heating system nameplate close-up",
+        "shows": "A readable nameplate is mounted on a blue heating boiler casing. It identifies a Buderus Logano G125 boiler rated at 25 kW and manufactured in 2003.",
+        "slots": [
+          {
+            "slot": "02baa8c8-cfca-40e3-a872-f7e2c1b1221e",
+            "alias": "S08",
+            "confidence": 0.99,
+            "why": "The current heating system's nameplate is the main subject and is readable."
+          }
+        ],
+        "observations": [
+          "Blue metal boiler casing with a screwed-on nameplate.",
+          "The nameplate identifies type G125 - 25 and a water content of 33 L."
+        ],
+        "hidden": [
+          "The complete heating system and surrounding equipment are outside the frame."
+        ],
+        "readable": [
+          {
+            "what": "nameplate",
+            "text": "Buderus\nBuderus Heiztechnik GmbH\nBuderus Logano G125\nTyp: G125 - 25\nHerstell-Nr."
+          }
+        ],
+        "risks": [],
+        "issues": [],
+        "usable": true
+      },
+      "duplicate_of": null,
+      "added": "2026-12-12T16:53:23+00:00"
+    },
+    "dfb6f0c1": {
+      "id": "dfb6f0c1",
+      "alias": "P04",
+      "name": "04",
+      "w": 1344,
+      "h": 756,
+      "metrics": {
+        "sharpness": 440.5,
+        "brightness": 115.7,
+        "dark_fraction": 0.016,
+        "blown_fraction": 0.003,
+        "measured_issues": []
+      },
+      "dhash": "c35756a6a6a7a3c1",
+      "analysis": {
+        "subject": "Boiler room and open floor area",
+        "shows": "A concrete-walled room has an open floor area beside a partially visible boiler and a white storage tank. Pipes and a red expansion vessel are visible above the tank.",
+        "slots": [
+          {
+            "slot": "30ec4aa4-f3d4-4958-adc6-c342358069c9",
+            "alias": "S09",
+            "confidence": 0.7,
+            "why": "The open floor area plausibly documents a location for the indoor unit."
+          },
+          {
+            "slot": "a154952f-5a94-4b6b-b528-904b8e5683f7",
+            "alias": "S07",
+            "confidence": 0.65,
+            "why": "The current heating equipment and tank are visible, but the boiler is partly cut off."
+          }
+        ],
+        "observations": [
+          "A white upright hot water storage tank stands beside the blue boiler.",
+          "A red expansion vessel is mounted on the pipework above the tank.",
+          "The room has concrete walls and floor, with a floor drain and an open area to the right of the equipment.",
+          "A folding ruler leans against the right wall."
+        ],
+        "hidden": [
+          "Heating system nameplate and specifications are not readable.",
+          "Room and access passage dimensions are not shown."
+        ],
+        "readable": [],
+        "risks": [],
+        "issues": [
+          "subject cut off"
+        ],
+        "usable": true
+      },
+      "duplicate_of": null,
+      "added": "2026-12-12T16:53:23+00:00"
+    },
+    "6d4e2afb": {
+      "id": "6d4e2afb",
+      "alias": "P05",
+      "name": "05",
+      "w": 1536,
+      "h": 1024,
+      "metrics": {
+        "sharpness": 320.6,
+        "brightness": 117.0,
+        "dark_fraction": 0.052,
+        "blown_fraction": 0.006,
+        "measured_issues": []
+      },
+      "dhash": "3f006626c688c0e0",
+      "analysis": {
+        "subject": "Marked interior wall penetration",
+        "shows": "A circled cross is marked on an interior concrete wall, to the left of a window. Pipes run along the ceiling above it.",
+        "slots": [
+          {
+            "slot": "7f133743-6191-4ac3-8edb-3cdb1310937b",
+            "alias": "S10",
+            "confidence": 0.94,
+            "why": "A circled cross marks a likely wall penetration point inside."
+          }
+        ],
+        "observations": [
+          "Circled cross on concrete wall, left of the window.",
+          "Several pipes run horizontally near the ceiling above the mark.",
+          "Streaks are visible on the left side of the wall."
+        ],
+        "hidden": [
+          "Exterior side of the marked wall and any obstructions there are not visible.",
+          "Wall thickness and services within the wall are not visible."
+        ],
+        "readable": [],
+        "risks": [
+          {
+            "level": "medium",
+            "text": "Confirm the exterior exit point and check for concealed services before drilling at the marked location."
+          }
+        ],
+        "issues": [],
+        "usable": true
+      },
+      "duplicate_of": null,
+      "added": "2026-12-12T16:53:23+00:00"
+    },
+    "e7463667": {
+      "id": "e7463667",
+      "alias": "P06",
+      "name": "06",
+      "w": 1344,
+      "h": 756,
+      "metrics": {
+        "sharpness": 432.0,
+        "brightness": 147.8,
+        "dark_fraction": 0.054,
+        "blown_fraction": 0.0,
+        "measured_issues": []
+      },
+      "dhash": "3e86cec6c6cec696",
+      "analysis": {
+        "subject": "Open meter cabinet with two meters",
+        "shows": "An open white meter cabinet contains two digital electricity meters above three rows of breakers.",
+        "slots": [
+          {
+            "slot": "fc1b7bf0-dd6a-4ac6-9c5e-d78966699ce5",
+            "alias": "S05",
+            "confidence": 0.99,
+            "why": "The open meter cabinet is the main subject."
+          }
+        ],
+        "observations": [
+          "Two digital meters occupy the visible meter positions.",
+          "Three rows of breakers are visible below the meters.",
+          "The cabinet is mounted in a wall beneath a sloping wooden ceiling."
+        ],
+        "hidden": [
+          "Meter numbers and display readings are too small to read.",
+          "Main fuse rating is not visible.",
+          "Cabinet number is not readable."
+        ],
+        "readable": [],
+        "risks": [
+          {
+            "level": "medium",
+            "text": "Both visible meter positions are occupied; additional meter space may need assessment."
+          }
+        ],
+        "issues": [],
+        "usable": true
+      },
+      "duplicate_of": null,
+      "added": "2026-12-12T16:53:23+00:00"
+    },
+    "666153f5": {
+      "id": "666153f5",
+      "alias": "P07",
+      "name": "07",
+      "w": 1536,
+      "h": 1024,
+      "metrics": {
+        "sharpness": 545.5,
+        "brightness": 163.3,
+        "dark_fraction": 0.169,
+        "blown_fraction": 0.001,
+        "measured_issues": []
+      },
+      "dhash": "fee266767a727272",
+      "analysis": {
+        "subject": "Digital electricity meter, feed-in reading",
+        "shows": "A digital electricity meter displays its 2.8.0 feed-in reading. Part of another meter is visible to the left.",
+        "slots": [
+          {
+            "slot": "c7fb337b-54fe-4fa1-80a9-39bf2db2740b",
+            "alias": "S14",
+            "confidence": 1.0,
+            "why": "The meter number and 2.8.0 reading are readable."
+          }
+        ],
+        "observations": [
+          "The digital meter displays a 2.8.0 reading of 41236 kWh.",
+          "A second, black mechanical meter is partially visible on the left.",
+          "The digital meter's lower cover is sealed."
+        ],
+        "hidden": [
+          "The 1.8.0 consumption reading is not displayed.",
+          "The second meter's complete reading is cut off."
+        ],
+        "readable": [
+          {
+            "what": "meter number",
+            "text": "1LOG006511223351"
+          },
+          {
+            "what": "meter reading",
+            "text": "2.8.0 41236 kWh"
+          }
+        ],
+        "risks": [],
+        "issues": [
+          "subject cut off"
+        ],
+        "usable": true
+      },
+      "duplicate_of": null,
+      "added": "2026-12-12T16:53:23+00:00"
+    },
+    "a9f5024b": {
+      "id": "a9f5024b",
+      "alias": "P08",
+      "name": "08",
+      "w": 1536,
+      "h": 1024,
+      "metrics": {
+        "sharpness": 331.3,
+        "brightness": 105.8,
+        "dark_fraction": 0.026,
+        "blown_fraction": 0.003,
+        "measured_issues": []
+      },
+      "dhash": "010612121216068c",
+      "analysis": {
+        "subject": "Wall-mounted SMA solar inverter",
+        "shows": "A red SMA Sunny Boy inverter is mounted on a concrete wall beside a window. Several cables connect to its underside.",
+        "slots": [],
+        "observations": [
+          "The inverter has a small display and a lit green indicator.",
+          "Cables and conduits run along the wall and ceiling."
+        ],
+        "hidden": [
+          "Inverter display contents are not legible.",
+          "PV array capacity and installation year are not visible."
+        ],
+        "readable": [
+          {
+            "what": "label",
+            "text": "SMA Sunny Boy 5000TL"
+          }
+        ],
+        "risks": [
+          {
+            "level": "medium",
+            "text": "The existing solar inverter should be considered in PV planning and grid registration."
+          }
+        ],
+        "issues": [],
+        "usable": true
+      },
+      "duplicate_of": null,
+      "added": "2026-12-12T16:53:23+00:00"
+    },
+    "6ac75a1d": {
+      "id": "6ac75a1d",
+      "alias": "P09",
+      "name": "09",
+      "w": 1536,
+      "h": 1024,
+      "metrics": {
+        "sharpness": 1860.3,
+        "brightness": 110.5,
+        "dark_fraction": 0.028,
+        "blown_fraction": 0.0,
+        "measured_issues": []
+      },
+      "dhash": "e1bc96d1d9f8fc9c",
+      "analysis": {
+        "subject": "Tiled roof with existing PV",
+        "shows": "A brick house has an array of PV modules on a dark tiled roof. The view also includes a lawn, a neighbouring structure and vegetation.",
+        "slots": [
+          {
+            "slot": "842e9534-7f80-452a-b4af-4f8159b44e9a",
+            "alias": "S02",
+            "confidence": 0.6,
+            "why": "The roof surface is visible, but its planned coverage is not known."
+          },
+          {
+            "slot": "806a352f-7026-44bc-9101-d8dc8f9bd449",
+            "alias": "S01",
+            "confidence": 0.6,
+            "why": "The lawn and access area beside the house are visible."
+          }
+        ],
+        "observations": [
+          "Existing PV modules cover a large part of the visible roof slope.",
+          "The dark roof covering consists of individual profiled tiles laid in rows.",
+          "A roof window and a dormer are visible to the right of the PV array.",
+          "A lawn, shrubs and a tree are visible near the house."
+        ],
+        "hidden": [
+          "Existing PV system capacity, inverter type and installation year",
+          "Roof areas outside the frame",
+          "Roof tile type cannot be confirmed from this distance"
+        ],
+        "readable": [],
+        "risks": [
+          {
+            "level": "medium",
+            "text": "The existing PV array must be considered in system planning and grid registration."
+          },
+          {
+            "level": "medium",
+            "text": "The roof window and dormer reduce the unobstructed roof area."
+          }
+        ],
+        "issues": [
+          "finger or object in frame"
+        ],
+        "usable": true
+      },
+      "duplicate_of": null,
+      "added": "2026-12-12T16:53:23+00:00"
+    },
+    "713e7be6": {
+      "id": "713e7be6",
+      "alias": "P10",
+      "name": "10",
+      "w": 1536,
+      "h": 1024,
+      "metrics": {
+        "sharpness": 281.3,
+        "brightness": 142.2,
+        "dark_fraction": 0.064,
+        "blown_fraction": 0.0,
+        "measured_issues": []
+      },
+      "dhash": "fcfef2f3f2f2eeec",
+      "analysis": {
+        "subject": "Closed service connection box",
+        "shows": "A closed grey box is mounted on a concrete wall, with a thick black cable entering from below. The lower fastening is sealed.",
+        "slots": [
+          {
+            "slot": "d9ccf6b2-9ec7-43bb-b41a-c7a26471bcd0",
+            "alias": "S15",
+            "confidence": 0.9,
+            "why": "The closed, sealed box and incoming cable are consistent with a service connection box, though no PV sticker is visible."
+          }
+        ],
+        "observations": [
+          "Grey enclosure mounted on a concrete wall",
+          "Thick black cable enters the bottom of the enclosure",
+          "Seal attached to the lower fastening",
+          "No PV system sticker visible"
+        ],
+        "hidden": [
+          "Main fuse rating: not visible on the closed cover",
+          "Components inside the box: cover closed"
+        ],
+        "readable": [],
+        "risks": [
+          {
+            "level": "medium",
+            "text": "The main fuse rating cannot be checked from this photo."
+          }
+        ],
+        "issues": [],
+        "usable": true
+      },
+      "duplicate_of": null,
+      "added": "2026-12-12T16:53:23+00:00"
+    },
+    "db496f79": {
+      "id": "db496f79",
+      "alias": "P11",
+      "name": "11",
+      "w": 1536,
+      "h": 1024,
+      "metrics": {
+        "sharpness": 1477.9,
+        "brightness": 108.9,
+        "dark_fraction": 0.022,
+        "blown_fraction": 0.0,
+        "measured_issues": []
+      },
+      "dhash": "30686c6c65656c7c",
+      "analysis": {
+        "subject": "Marked exterior brick wall",
+        "shows": "A white cross is marked low on a brick wall beside a basement window. A paved path runs along the wall, with a garage door and garden bed alongside.",
+        "slots": [
+          {
+            "slot": "401c890e-5d90-461d-98ee-d9b7073abbb9",
+            "alias": "S12",
+            "confidence": 0.9,
+            "why": "A cross marks a possible wall penetration point from outside."
+          },
+          {
+            "slot": "1d850399-40ad-4972-ac1e-cdada9ff973c",
+            "alias": "S11",
+            "confidence": 0.65,
+            "why": "The paved area beside the wall could document an outdoor unit location."
+          }
+        ],
+        "observations": [
+          "White cross low on the brick wall, immediately left of a basement window.",
+          "Paved path runs along the wall; a planted bed borders the path.",
+          "Garage door is adjacent to the marked wall."
+        ],
+        "hidden": [
+          "Wall construction and services behind the marked point.",
+          "Distance to neighbouring buildings."
+        ],
+        "readable": [],
+        "risks": [
+          {
+            "level": "medium",
+            "text": "The marked point is close to a basement window; check clearances and the route before drilling."
+          }
+        ],
+        "issues": [],
+        "usable": true
+      },
+      "duplicate_of": null,
+      "added": "2026-12-12T16:53:23+00:00"
+    }
+  },
+  "photo_order": [
+    "96d091a8",
+    "81223f65",
+    "1e3cccc2",
+    "dfb6f0c1",
+    "6d4e2afb",
+    "e7463667",
+    "666153f5",
+    "a9f5024b",
+    "6ac75a1d",
+    "713e7be6",
+    "db496f79"
+  ],
+  "items": {
+    "b3d365c5-3e1b-44f1-a790-d3f8cb089a81": {
+      "value": {
+        "806a352f-7026-44bc-9101-d8dc8f9bd449": [
+          "96d091a8",
+          "6ac75a1d"
+        ]
+      },
+      "display": "2 photo(s)",
+      "status": "filled",
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "type": "photo",
+          "photo": "96d091a8",
+          "slot": "806a352f-7026-44bc-9101-d8dc8f9bd449",
+          "note": "The garden and extension show some of the ground below the roof.",
+          "confidence": 0.6
+        },
+        {
+          "type": "photo",
+          "photo": "6ac75a1d",
+          "slot": "806a352f-7026-44bc-9101-d8dc8f9bd449",
+          "note": "The lawn and access area beside the house are visible.",
+          "confidence": 0.6
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": true
+    },
+    "1aa2942f-cf3c-4dbc-bd41-354d75390a11": {
+      "value": {
+        "842e9534-7f80-452a-b4af-4f8159b44e9a": [
+          "96d091a8",
+          "6ac75a1d"
+        ]
+      },
+      "display": "2 photo(s)",
+      "status": "missing",
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "type": "photo",
+          "photo": "96d091a8",
+          "slot": "842e9534-7f80-452a-b4af-4f8159b44e9a",
+          "note": "The photo documents a roof surface, although the intended coverage is not stated.",
+          "confidence": 0.7
+        },
+        {
+          "type": "photo",
+          "photo": "6ac75a1d",
+          "slot": "842e9534-7f80-452a-b4af-4f8159b44e9a",
+          "note": "The roof surface is visible, but its planned coverage is not known.",
+          "confidence": 0.6
+        }
+      ],
+      "note": "No photo for: Roof surfaces not to cover.",
+      "source": "pipeline",
+      "required": true
+    },
+    "8386b490-4831-4fd2-b8b1-2b2029872d15": {
+      "value": null,
+      "display": "",
+      "status": "missing",
+      "confidence": 0.0,
+      "evidence": [],
+      "note": "No photo for: Roof tile.",
+      "source": "pipeline",
+      "required": true
+    },
+    "9b1143a1-f60c-4c6a-8344-c20a9f6817ee": {
+      "value": {
+        "fc1b7bf0-dd6a-4ac6-9c5e-d78966699ce5": [
+          "e7463667"
+        ]
+      },
+      "display": "1 photo(s)",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "photo",
+          "photo": "e7463667",
+          "slot": "fc1b7bf0-dd6a-4ac6-9c5e-d78966699ce5",
+          "note": "The open meter cabinet is the main subject.",
+          "confidence": 0.99
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": true
+    },
+    "4a8e978c-35ba-49ef-b311-dc0b423a03d7": {
+      "value": null,
+      "display": "",
+      "status": "missing",
+      "confidence": 0.0,
+      "evidence": [],
+      "note": "No photo for: Solar thermal system, outside view.",
+      "source": "pipeline",
+      "required": true
+    },
+    "1c1070c9-1532-4fcd-bc3c-a12f0ea383b0": {
+      "value": {
+        "a154952f-5a94-4b6b-b528-904b8e5683f7": [
+          "81223f65",
+          "dfb6f0c1"
+        ],
+        "02baa8c8-cfca-40e3-a872-f7e2c1b1221e": [
+          "1e3cccc2"
+        ]
+      },
+      "display": "3 photo(s)",
+      "status": "filled",
+      "confidence": 0.65,
+      "evidence": [
+        {
+          "type": "photo",
+          "photo": "81223f65",
+          "slot": "a154952f-5a94-4b6b-b528-904b8e5683f7",
+          "note": "The current boiler and associated equipment are clearly visible.",
+          "confidence": 0.99
+        },
+        {
+          "type": "photo",
+          "photo": "dfb6f0c1",
+          "slot": "a154952f-5a94-4b6b-b528-904b8e5683f7",
+          "note": "The current heating equipment and tank are visible, but the boiler is partly cut off.",
+          "confidence": 0.65
+        },
+        {
+          "type": "photo",
+          "photo": "1e3cccc2",
+          "slot": "02baa8c8-cfca-40e3-a872-f7e2c1b1221e",
+          "note": "The current heating system's nameplate is the main subject and is readable.",
+          "confidence": 0.99
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": true
+    },
+    "7715652d-e2de-475b-9653-781ce74620f3": {
+      "value": {
+        "30ec4aa4-f3d4-4958-adc6-c342358069c9": [
+          "dfb6f0c1",
+          "81223f65"
+        ]
+      },
+      "display": "2 photo(s)",
+      "status": "filled",
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "type": "photo",
+          "photo": "dfb6f0c1",
+          "slot": "30ec4aa4-f3d4-4958-adc6-c342358069c9",
+          "note": "The open floor area plausibly documents a location for the indoor unit.",
+          "confidence": 0.7
+        },
+        {
+          "type": "photo",
+          "photo": "81223f65",
+          "slot": "30ec4aa4-f3d4-4958-adc6-c342358069c9",
+          "note": "The photo shows the boiler room and surrounding floor space, potentially documenting an indoor unit location.",
+          "confidence": 0.6
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": true
+    },
+    "409f7ad8-414c-4014-9461-a28450eae8d7": {
+      "value": {
+        "7f133743-6191-4ac3-8edb-3cdb1310937b": [
+          "6d4e2afb"
+        ]
+      },
+      "display": "1 photo(s)",
+      "status": "filled",
+      "confidence": 0.94,
+      "evidence": [
+        {
+          "type": "photo",
+          "photo": "6d4e2afb",
+          "slot": "7f133743-6191-4ac3-8edb-3cdb1310937b",
+          "note": "A circled cross marks a likely wall penetration point inside.",
+          "confidence": 0.94
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": true
+    },
+    "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9": {
+      "value": {
+        "1d850399-40ad-4972-ac1e-cdada9ff973c": [
+          "db496f79"
+        ]
+      },
+      "display": "1 photo(s)",
+      "status": "filled",
+      "confidence": 0.65,
+      "evidence": [
+        {
+          "type": "photo",
+          "photo": "db496f79",
+          "slot": "1d850399-40ad-4972-ac1e-cdada9ff973c",
+          "note": "The paved area beside the wall could document an outdoor unit location.",
+          "confidence": 0.65
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": true
+    },
+    "5dd345d5-89fc-4db5-a60c-31599a7fdf5c": {
+      "value": {
+        "401c890e-5d90-461d-98ee-d9b7073abbb9": [
+          "db496f79"
+        ]
+      },
+      "display": "1 photo(s)",
+      "status": "filled",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "photo",
+          "photo": "db496f79",
+          "slot": "401c890e-5d90-461d-98ee-d9b7073abbb9",
+          "note": "A cross marks a possible wall penetration point from outside.",
+          "confidence": 0.9
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": true
+    },
+    "2541a74d-d6fb-4c29-b866-1a159bdac688": {
+      "value": null,
+      "display": "",
+      "status": "missing",
+      "confidence": 0.0,
+      "evidence": [],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "05b94107-b12a-45c5-9682-a538d7f8a6e4": {
+      "value": {
+        "c7fb337b-54fe-4fa1-80a9-39bf2db2740b": [
+          "666153f5"
+        ]
+      },
+      "display": "1 photo(s)",
+      "status": "filled",
+      "confidence": 1.0,
+      "evidence": [
+        {
+          "type": "photo",
+          "photo": "666153f5",
+          "slot": "c7fb337b-54fe-4fa1-80a9-39bf2db2740b",
+          "note": "The meter number and 2.8.0 reading are readable.",
+          "confidence": 1.0
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "2dd18f63-5bfd-474b-81d0-f7a8f4ebc287": {
+      "value": {
+        "d9ccf6b2-9ec7-43bb-b41a-c7a26471bcd0": [
+          "713e7be6"
+        ]
+      },
+      "display": "1 photo(s)",
+      "status": "filled",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "type": "photo",
+          "photo": "713e7be6",
+          "slot": "d9ccf6b2-9ec7-43bb-b41a-c7a26471bcd0",
+          "note": "The closed, sealed box and incoming cable are consistent with a service connection box, though no PV sticker is visible.",
+          "confidence": 0.9
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "c53e0089-f574-4d16-87e6-12e4046ac946": {
+      "value": null,
+      "display": "",
+      "status": "missing",
+      "confidence": 0.0,
+      "evidence": [],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "8725cdfd-dd2a-4a6f-8de6-a927291132ab": {
+      "value": null,
+      "display": "",
+      "status": "missing",
+      "confidence": 0.0,
+      "evidence": [],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "ddae4772-80e2-452f-b0a7-d32d8fc084e9": {
+      "value": null,
+      "display": "",
+      "status": "missing",
+      "confidence": 0.0,
+      "evidence": [],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "6c27d96c-a094-4a04-a792-66b929c22029": {
+      "value": null,
+      "display": "",
+      "status": "missing",
+      "confidence": 0.0,
+      "evidence": [],
+      "note": "",
+      "source": "pipeline",
+      "required": true
+    },
+    "b5e75f13-f2fc-4213-8877-e749616d3f8e": {
+      "value": null,
+      "display": "",
+      "status": "missing",
+      "confidence": 0.0,
+      "evidence": [],
+      "note": "",
+      "source": "pipeline",
+      "required": true
+    },
+    "9e6950c6-70b7-4121-acb7-f4a348826585": {
+      "value": "eae19f44-81c0-46d8-8bcd-831f99cff499",
+      "display": "In 2-3 months",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 25,
+          "t": 115.1,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "Then after that. In two to three months."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 21,
+          "t": 95.3,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "As soon as possible. Tomorrow, if you can.",
+          "note": "changed later",
+          "superseded": true
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": true
+    },
+    "b9ff8b42-c19f-4c29-977e-0a5eaaf41984": {
+      "value": "8955ab23-434a-4b0c-a7dd-402f6f300529",
+      "display": "No",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 28,
+          "t": 127.2,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "No. You're the first. My brother-in-law has one from his plumber, but that's for his house."
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": true
+    },
+    "3a610b58-00e9-4a9f-8250-dfde30075803": {
+      "value": "Heat pump only; retain existing PV unchanged. Outdoor unit behind the garage, not under the bedroom window.",
+      "display": "Heat pump only; retain existing PV unchanged. Outdoor unit behind the garage, not under the bedroom window.",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 17,
+          "t": 83.1,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "Just the heat pump. The PV stays as it is."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 74,
+          "t": 427.6,
+          "speaker": "Speaker 3",
+          "role": "household",
+          "quote": "Not under our bedroom window, please."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 79,
+          "t": 447.5,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "Fine. Behind the garage."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 75,
+          "t": 430.6,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "I thought next to the terrace. Short way to the basement.",
+          "note": "changed later",
+          "superseded": true
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "e38f2040-5ad2-462f-8bc6-6a44b1dc9762": {
+      "value": null,
+      "display": "",
+      "status": "missing",
+      "confidence": 0.0,
+      "evidence": [],
+      "note": "",
+      "source": "pipeline",
+      "required": true
+    },
+    "f2e029d6-2700-460b-b79b-1c1789c52e39": {
+      "value": "bb8e651a-8ac4-492d-8c14-71aaee98c515",
+      "display": "Owner and primary residence",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 4,
+          "t": 17.8,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "So you're the owners, and you live here."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 5,
+          "t": 21.5,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "Yes, both. Since ninety-four."
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": true
+    },
+    "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13": {
+      "value": null,
+      "display": "",
+      "status": "missing",
+      "confidence": 0.0,
+      "evidence": [],
+      "note": "",
+      "source": "pipeline",
+      "required": true
+    },
+    "c492d8da-7a50-4054-b0ee-6a3420847abf": {
+      "value": "Detached single-family house, built in 1994.",
+      "display": "Detached single-family house, built in 1994.",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 3,
+          "t": 13.6,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "Ninety-four. We built it ourselves, well, had it built."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 6,
+          "t": 23.9,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "And it's a detached single-family house."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 7,
+          "t": 26.9,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "Yes. Just us, the kids are gone."
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "faf31360-166e-49e0-b2e1-0448c2138fc5": {
+      "value": null,
+      "display": "",
+      "status": "missing",
+      "confidence": 0.0,
+      "evidence": [],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b": {
+      "value": "60547455-9b00-432e-81f4-38548958e783",
+      "display": "Frankfurt pan tile",
+      "status": "needs_human",
+      "confidence": 0.5,
+      "evidence": [
+        {
+          "type": "photo",
+          "photo": "96d091a8",
+          "note": "The exposed tiles appear to have shallow waves and stepped horizontal rows; the type should be checked close up."
+        }
+      ],
+      "note": "Double-check: The profiled tiles are consistent with the proposed type, but the exact type needs a closer check.",
+      "source": "pipeline",
+      "required": true
+    },
+    "9e18fc3f-02f8-4064-bc94-9179ee9393de": {
+      "value": "d9a266f2-2f5e-451f-abf5-cf68bcb8cda5",
+      "display": "Not sure",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 67,
+          "t": 355.7,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "I don't know. Maybe just a small sub-distribution. The electrician has to look at it. I'll put not sure."
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": true
+    },
+    "adf45a2f-3f33-4c4f-a737-c1ea25e40034": {
+      "value": null,
+      "display": "",
+      "status": "missing",
+      "confidence": 0.0,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 70,
+          "t": 376.4,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "I don't see one. Do you know it?"
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 71,
+          "t": 380.2,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "No idea."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 72,
+          "t": 381.8,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "Then we leave that open."
+        }
+      ],
+      "note": "The cabinet number remains unknown.",
+      "source": "pipeline",
+      "required": true
+    },
+    "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a": {
+      "value": [
+        "9bf40ee2-5231-49c2-af35-8b44eccbd5eb"
+      ],
+      "display": "Hot water storage tank",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "photo",
+          "photo": "dfb6f0c1",
+          "note": "A large upright insulated cylinder is connected to the heating pipework."
+        },
+        {
+          "type": "photo",
+          "photo": "81223f65",
+          "note": "An upright insulated cylinder with pipe connections stands beside the boiler."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 47,
+          "t": 238.6,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "That tank there, next to the boiler. Two hundred litres."
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "1de0a7b5-efbc-484b-8b99-b7894753754a": {
+      "value": "7c454444-86a4-4995-8aac-2abdaa94133a",
+      "display": "No",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 49,
+          "t": 247.3,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "No. Only the PV."
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": true
+    },
+    "aeea755f-d220-41f8-9175-f22d35fbc349": {
+      "value": "Existing 200-litre tank next to the boiler; a new hot water tank is planned.",
+      "display": "Existing 200-litre tank next to the boiler; a new hot water tank is planned.",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 47,
+          "t": 238.6,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "That tank there, next to the boiler. Two hundred litres."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 50,
+          "t": 249.6,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "And the new hot water tank next to it."
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": true
+    },
+    "4de79312-09c1-4786-af04-56ff91d32a12": {
+      "value": "Narrowest passage: 74 cm clear width; boiler-room door height: 195 cm. Lowest point: 178 cm under pipe.",
+      "display": "Narrowest passage: 74 cm clear width; boiler-room door height: 195 cm. Lowest point: 178 cm under pipe.",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 33,
+          "t": 181.9,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "One seventy-eight under the pipe."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 37,
+          "t": 201.2,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "Seventy-four clear. And one ninety-five high. So the narrowest is seventy-four wide, and the lowest point is that pipe, one seventy-eight."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 36,
+          "t": 192.6,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "Eighty, yes.",
+          "note": "measured",
+          "superseded": true
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": true
+    },
+    "f2efc498-c270-4a19-8943-9f390c5c98c6": {
+      "value": "Indoor unit planned at existing boiler location, with new hot water tank beside it. Transport under low pipe possible with unit lying on a trolley.",
+      "display": "Indoor unit planned at existing boiler location, with new hot water tank beside it. Transport under low pipe possible with unit lying on a trolley.",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 39,
+          "t": 212.3,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "Lying on a trolley under the pipe, it works."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 50,
+          "t": 249.6,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "The new indoor unit would go here, where the boiler stands. And the new hot water tank next to it."
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "a2aa5384-bca5-49f5-8528-3055955fa440": {
+      "value": "2e520f79-7946-4b9f-84f2-a71b61f57381",
+      "display": "20-50 m",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 83,
+          "t": 469.8,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "Thirty-four metres to their wall."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 81,
+          "t": 453.3,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "Sixty metres at least.",
+          "note": "measured",
+          "superseded": true
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": true
+    },
+    "ba7ef50f-a44a-41ce-8ed4-09bac0bfbce0": {
+      "value": "Outdoor unit behind the garage; not under the bedroom window. A few metres of additional piping.",
+      "display": "Outdoor unit behind the garage; not under the bedroom window. A few metres of additional piping.",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 74,
+          "t": 427.6,
+          "speaker": "Speaker 3",
+          "role": "household",
+          "quote": "Not under our bedroom window, please."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 77,
+          "t": 438.9,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "What about behind the garage? It's a few metres more pipe, but nobody sleeps there."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 79,
+          "t": 447.5,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "Fine. Behind the garage."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 75,
+          "t": 430.6,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "I thought next to the terrace. Short way to the basement.",
+          "note": "changed later",
+          "superseded": true
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "04111cdb-40ae-4417-a193-33ded8e28e7d": {
+      "value": "22 August 1964",
+      "display": "22 August 1964",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 95,
+          "t": 557.7,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "Then I need the date of birth of whoever holds the electricity contract."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 96,
+          "t": 563.3,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "That's my wife."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 97,
+          "t": 565.3,
+          "speaker": "Speaker 3",
+          "role": "household",
+          "quote": "Twenty-second of August, nineteen sixty-four."
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5": {
+      "value": "303e6ca1-269a-4c8b-a0d2-3cf55b167453",
+      "display": "Module 2",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 89,
+          "t": 539.7,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "Then module two."
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4": {
+      "value": "a2bdbdd8-31aa-43d3-9d95-1c9412c535f2",
+      "display": "EEBUS (digital)",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 93,
+          "t": 549.8,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "And the control box talks to the heat pump digitally, over EEBUS."
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "0c08e347-ba0f-481b-875a-622e45450818": {
+      "value": "3ce3e0ff-d955-4e79-ab40-d9734e8a7678",
+      "display": "Yes",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "photo",
+          "photo": "96d091a8",
+          "note": "A roof-mounted array of PV modules is visible."
+        },
+        {
+          "type": "photo",
+          "photo": "a9f5024b",
+          "note": "A connected SMA Sunny Boy solar inverter is visible."
+        },
+        {
+          "type": "photo",
+          "photo": "6ac75a1d",
+          "note": "PV modules are visible on the roof."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 13,
+          "t": 64.7,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "Yes, since twenty twelve. Six point two kilowatt peak."
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "02312763-1094-45f4-89a8-7df62a843f2e": {
+      "value": "1LOG006511223344",
+      "display": "1LOG006511223344",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 61,
+          "t": 317.2,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "Main meter: one L O G, zero zero six five, one one two two, three three four four."
+        },
+        {
+          "type": "photo",
+          "photo": "666153f5",
+          "note": "The number is printed beneath the digital meter display.",
+          "superseded": true
+        }
+      ],
+      "note": "Measured on site; a photo alone suggested otherwise.",
+      "source": "pipeline",
+      "required": false
+    },
+    "28e68255-1c6f-4cec-93a1-f13444060f26": {
+      "value": "Under the stairs",
+      "display": "Under the stairs",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 55,
+          "t": 291.1,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "The meter cabinet?"
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 56,
+          "t": 293.0,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "Here, under the stairs."
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "4e92c68d-178d-421d-bfe0-e730784e6feb": {
+      "value": null,
+      "display": "",
+      "status": "missing",
+      "confidence": 0.0,
+      "evidence": [],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "95a7efc3-2acd-4307-a42a-d973f618f6bc": {
+      "value": "a26318e2-382e-40e9-a795-680e89ef7f04",
+      "display": "Single-family house",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 6,
+          "t": 23.9,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "And it's a detached single-family house."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 7,
+          "t": 26.9,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "Yes. Just us, the kids are gone."
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "bbb6898c-dffd-44d9-8e06-a42e5643d9de": {
+      "value": null,
+      "display": "",
+      "status": "missing",
+      "confidence": 0.0,
+      "evidence": [],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "c72e7218-9c14-4299-84a9-f85a80aee8dc": {
+      "value": null,
+      "display": "",
+      "status": "missing",
+      "confidence": 0.0,
+      "evidence": [],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "148134d0-069e-402e-8098-3799af32c279": {
+      "value": [
+        "9fa05e6f-ab61-4f8f-9e70-1aede7b1439a",
+        "35835be6-be60-4433-9ec5-3ddcecf98151",
+        "3e7dea0b-fe56-4e28-ade2-544ad842e264"
+      ],
+      "display": "No distracting reflections, Correct brightness (adjust the brightness settings), No fingers, shadows or other objects in the picture",
+      "status": "needs_human",
+      "confidence": 0.85,
+      "evidence": [
+        {
+          "type": "photo",
+          "photo": "666153f5",
+          "note": "subject cut off"
+        },
+        {
+          "type": "photo",
+          "photo": "713e7be6",
+          "note": "no quality problem found"
+        }
+      ],
+      "note": "Not ticked: Important areas photographed from different angles: only one photo per subject. Retake those photos or tick it yourself.",
+      "source": "pipeline",
+      "required": false
+    },
+    "6e3005da-1499-4a57-91de-79d6f15719b5": {
+      "value": "22 August 1964",
+      "display": "22 August 1964",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 95,
+          "t": 557.7,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "Then I need the date of birth of whoever holds the electricity contract."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 96,
+          "t": 563.3,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "That's my wife."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 97,
+          "t": 565.3,
+          "speaker": "Speaker 3",
+          "role": "household",
+          "quote": "Twenty-second of August, nineteen sixty-four."
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "493519fa-c6eb-463f-bc3b-1585317f8716": {
+      "value": "2b0ef577-7e97-4563-b8be-2189e36221ac",
+      "display": "Module 2",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 89,
+          "t": 539.7,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "Then module two."
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "562091a5-de37-4c4a-93a9-500f85b53a52": {
+      "value": "73415cdb-b550-4a6c-b08d-eb00c9551c05",
+      "display": "EEBUS (digital)",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 93,
+          "t": 549.8,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "And the control box talks to the heat pump digitally, over EEBUS."
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "8d990f28-3dc4-43fc-9476-e34b06c5bb4f": {
+      "value": "1LOG006511223344",
+      "display": "1LOG006511223344",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 61,
+          "t": 317.2,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "Main meter: one L O G, zero zero six five, one one two two, three three four four."
+        }
+      ],
+      "note": "This is the existing main meter; the separate heat pump meter is to be applied for.",
+      "source": "pipeline",
+      "required": false
+    },
+    "56a5c6e3-8b48-4181-9015-1ba7b54b6282": {
+      "value": "Under the stairs",
+      "display": "Under the stairs",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 55,
+          "t": 291.1,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "The meter cabinet?"
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 56,
+          "t": 293.0,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "Here, under the stairs."
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "3f99f655-a4fe-4fc8-87d0-411c9d5083c7": {
+      "value": "842e1eb2-935a-4d8d-a7dc-3c08de25def3",
+      "display": "Yes",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 91,
+          "t": 543.3,
+          "speaker": "Speaker 1",
+          "role": "consultant",
+          "quote": "Yes, we apply for it. One more meter in the cabinet."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 92,
+          "t": 548.2,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "Do it."
+        }
+      ],
+      "note": "",
+      "source": "pipeline",
+      "required": false
+    },
+    "025b3032-678d-4113-828c-ac733e37f1cf": {
+      "value": null,
+      "display": "",
+      "status": "missing",
+      "confidence": 0.0,
+      "evidence": [],
+      "note": "No photos in this part of the checklist yet, so their quality cannot be checked.",
+      "source": "pipeline",
+      "required": false
+    },
+    "f730f804-c238-4e42-aa2e-a58745297225": {
+      "value": "6.2 kWp; SMA Sunny Boy 5000TL inverter; installed 2012.",
+      "display": "6.2 kWp; SMA Sunny Boy 5000TL inverter; installed 2012.",
+      "status": "filled",
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "type": "photo",
+          "photo": "a9f5024b",
+          "note": "The inverter model is printed on its front."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 13,
+          "t": 64.7,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "Yes, since twenty twelve. Six point two kilowatt peak."
+        },
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 15,
+          "t": 73.0,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "SMA. Sunny Boy five thousand, I think."
+        }
+      ],
+      "note": "The photo confirms the precise inverter model, while the homeowner provides the capacity and installation year.",
+      "source": "pipeline",
+      "required": false
+    }
+  },
+  "candidates": {
+    "photo": {
+      "96d091a8": {
+        "0c08e347-ba0f-481b-875a-622e45450818": {
+          "origin": "photo",
+          "label": "photo P01",
+          "value": "3ce3e0ff-d955-4e79-ab40-d9734e8a7678",
+          "basis": "photo",
+          "confidence": 0.99,
+          "superseded": [],
+          "note": "",
+          "evidence": [
+            {
+              "type": "photo",
+              "photo": "96d091a8",
+              "note": "A roof-mounted array of PV modules is visible."
+            }
+          ],
+          "audited": true
+        },
+        "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b": {
+          "origin": "photo",
+          "label": "photo P01",
+          "value": "60547455-9b00-432e-81f4-38548958e783",
+          "basis": "photo",
+          "confidence": 0.5,
+          "superseded": [],
+          "note": "Double-check: The profiled tiles are consistent with the proposed type, but the exact type needs a closer check.",
+          "evidence": [
+            {
+              "type": "photo",
+              "photo": "96d091a8",
+              "note": "The exposed tiles appear to have shallow waves and stepped horizontal rows; the type should be checked close up."
+            }
+          ],
+          "audited": true
+        }
+      },
+      "e7463667": {},
+      "713e7be6": {},
+      "666153f5": {
+        "02312763-1094-45f4-89a8-7df62a843f2e": {
+          "origin": "photo",
+          "label": "photo P07",
+          "value": "1LOG006511223351",
+          "basis": "photo",
+          "confidence": 0.99,
+          "superseded": [],
+          "note": "",
+          "evidence": [
+            {
+              "type": "photo",
+              "photo": "666153f5",
+              "note": "The number is printed beneath the digital meter display."
+            }
+          ],
+          "audited": true
+        }
+      },
+      "6d4e2afb": {},
+      "1e3cccc2": {},
+      "dfb6f0c1": {
+        "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a": {
+          "origin": "photo",
+          "label": "photo P04",
+          "value": [
+            "9bf40ee2-5231-49c2-af35-8b44eccbd5eb"
+          ],
+          "basis": "photo",
+          "confidence": 0.98,
+          "superseded": [],
+          "note": "",
+          "evidence": [
+            {
+              "type": "photo",
+              "photo": "dfb6f0c1",
+              "note": "A large upright insulated cylinder is connected to the heating pipework."
+            }
+          ],
+          "audited": true
+        }
+      },
+      "db496f79": {},
+      "81223f65": {
+        "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a": {
+          "origin": "photo",
+          "label": "photo P02",
+          "value": [
+            "9bf40ee2-5231-49c2-af35-8b44eccbd5eb"
+          ],
+          "basis": "photo",
+          "confidence": 0.99,
+          "superseded": [],
+          "note": "",
+          "evidence": [
+            {
+              "type": "photo",
+              "photo": "81223f65",
+              "note": "An upright insulated cylinder with pipe connections stands beside the boiler."
+            }
+          ],
+          "audited": true
+        }
+      },
+      "a9f5024b": {
+        "0c08e347-ba0f-481b-875a-622e45450818": {
+          "origin": "photo",
+          "label": "photo P08",
+          "value": "3ce3e0ff-d955-4e79-ab40-d9734e8a7678",
+          "basis": "photo",
+          "confidence": 0.95,
+          "superseded": [],
+          "note": "",
+          "evidence": [
+            {
+              "type": "photo",
+              "photo": "a9f5024b",
+              "note": "A connected SMA Sunny Boy solar inverter is visible."
+            }
+          ],
+          "audited": true
+        },
+        "f730f804-c238-4e42-aa2e-a58745297225": {
+          "origin": "photo",
+          "label": "photo P08",
+          "value": "SMA Sunny Boy 5000TL inverter",
+          "basis": "photo",
+          "confidence": 0.99,
+          "superseded": [],
+          "note": "",
+          "evidence": [
+            {
+              "type": "photo",
+              "photo": "a9f5024b",
+              "note": "The inverter model is printed on its front."
+            }
+          ],
+          "audited": true
+        }
+      },
+      "6ac75a1d": {
+        "0c08e347-ba0f-481b-875a-622e45450818": {
+          "origin": "photo",
+          "label": "photo P09",
+          "value": "3ce3e0ff-d955-4e79-ab40-d9734e8a7678",
+          "basis": "photo",
+          "confidence": 0.99,
+          "superseded": [],
+          "note": "",
+          "evidence": [
+            {
+              "type": "photo",
+              "photo": "6ac75a1d",
+              "note": "PV modules are visible on the roof."
+            }
+          ],
+          "audited": true
+        }
+      }
+    },
+    "text": {
+      "t1": {
+        "9e6950c6-70b7-4121-acb7-f4a348826585": {
+          "origin": "t1",
+          "value": "eae19f44-81c0-46d8-8bcd-831f99cff499",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 25,
+              "t": 115.1,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "Then after that. In two to three months."
+            }
+          ],
+          "note": "",
+          "basis": "corrected",
+          "superseded": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 21,
+              "t": 95.3,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "As soon as possible. Tomorrow, if you can.",
+              "note": "changed later"
+            }
+          ],
+          "audited": true
+        },
+        "b9ff8b42-c19f-4c29-977e-0a5eaaf41984": {
+          "origin": "t1",
+          "value": "8955ab23-434a-4b0c-a7dd-402f6f300529",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 28,
+              "t": 127.2,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "No. You're the first. My brother-in-law has one from his plumber, but that's for his house."
+            }
+          ],
+          "note": "",
+          "basis": "stated",
+          "superseded": [],
+          "audited": true
+        },
+        "3a610b58-00e9-4a9f-8250-dfde30075803": {
+          "origin": "t1",
+          "value": "Heat pump only; retain existing PV unchanged. Outdoor unit behind the garage, not under the bedroom window.",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 17,
+              "t": 83.1,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "Just the heat pump. The PV stays as it is."
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 74,
+              "t": 427.6,
+              "speaker": "Speaker 3",
+              "role": "household",
+              "quote": "Not under our bedroom window, please."
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 79,
+              "t": 447.5,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "Fine. Behind the garage."
+            }
+          ],
+          "note": "",
+          "basis": "stated",
+          "superseded": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 75,
+              "t": 430.6,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "I thought next to the terrace. Short way to the basement.",
+              "note": "changed later"
+            }
+          ],
+          "audited": true
+        },
+        "f2e029d6-2700-460b-b79b-1c1789c52e39": {
+          "origin": "t1",
+          "value": "bb8e651a-8ac4-492d-8c14-71aaee98c515",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 4,
+              "t": 17.8,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "So you're the owners, and you live here."
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 5,
+              "t": 21.5,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "Yes, both. Since ninety-four."
+            }
+          ],
+          "note": "",
+          "basis": "stated",
+          "superseded": [],
+          "audited": true
+        },
+        "c492d8da-7a50-4054-b0ee-6a3420847abf": {
+          "origin": "t1",
+          "value": "Detached single-family house, built in 1994.",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 3,
+              "t": 13.6,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "Ninety-four. We built it ourselves, well, had it built."
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 6,
+              "t": 23.9,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "And it's a detached single-family house."
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 7,
+              "t": 26.9,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "Yes. Just us, the kids are gone."
+            }
+          ],
+          "note": "",
+          "basis": "stated",
+          "superseded": [],
+          "audited": true
+        },
+        "9e18fc3f-02f8-4064-bc94-9179ee9393de": {
+          "origin": "t1",
+          "value": "d9a266f2-2f5e-451f-abf5-cf68bcb8cda5",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 67,
+              "t": 355.7,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "I don't know. Maybe just a small sub-distribution. The electrician has to look at it. I'll put not sure."
+            }
+          ],
+          "note": "",
+          "basis": "stated",
+          "superseded": [],
+          "audited": true
+        },
+        "adf45a2f-3f33-4c4f-a737-c1ea25e40034": {
+          "origin": "t1",
+          "value": null,
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 70,
+              "t": 376.4,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "I don't see one. Do you know it?"
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 71,
+              "t": 380.2,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "No idea."
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 72,
+              "t": 381.8,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "Then we leave that open."
+            }
+          ],
+          "note": "The cabinet number remains unknown.",
+          "basis": "stated",
+          "superseded": []
+        },
+        "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a": {
+          "origin": "t1",
+          "value": [
+            "9bf40ee2-5231-49c2-af35-8b44eccbd5eb"
+          ],
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 47,
+              "t": 238.6,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "That tank there, next to the boiler. Two hundred litres."
+            }
+          ],
+          "note": "",
+          "basis": "stated",
+          "superseded": [],
+          "audited": true
+        },
+        "1de0a7b5-efbc-484b-8b99-b7894753754a": {
+          "origin": "t1",
+          "value": "7c454444-86a4-4995-8aac-2abdaa94133a",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 49,
+              "t": 247.3,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "No. Only the PV."
+            }
+          ],
+          "note": "",
+          "basis": "stated",
+          "superseded": [],
+          "audited": true
+        },
+        "aeea755f-d220-41f8-9175-f22d35fbc349": {
+          "origin": "t1",
+          "value": "Existing 200-litre tank next to the boiler; a new hot water tank is planned.",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 47,
+              "t": 238.6,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "That tank there, next to the boiler. Two hundred litres."
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 50,
+              "t": 249.6,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "And the new hot water tank next to it."
+            }
+          ],
+          "note": "",
+          "basis": "stated",
+          "superseded": [],
+          "audited": true
+        },
+        "4de79312-09c1-4786-af04-56ff91d32a12": {
+          "origin": "t1",
+          "value": "Narrowest passage: 74 cm clear width; boiler-room door height: 195 cm. Lowest point: 178 cm under pipe.",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 33,
+              "t": 181.9,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "One seventy-eight under the pipe."
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 37,
+              "t": 201.2,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "Seventy-four clear. And one ninety-five high. So the narrowest is seventy-four wide, and the lowest point is that pipe, one seventy-eight."
+            }
+          ],
+          "note": "",
+          "basis": "measured",
+          "superseded": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 36,
+              "t": 192.6,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "Eighty, yes.",
+              "note": "measured"
+            }
+          ],
+          "audited": true
+        },
+        "f2efc498-c270-4a19-8943-9f390c5c98c6": {
+          "origin": "t1",
+          "value": "Indoor unit planned at existing boiler location, with new hot water tank beside it. Transport under low pipe possible with unit lying on a trolley.",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 39,
+              "t": 212.3,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "Lying on a trolley under the pipe, it works."
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 50,
+              "t": 249.6,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "The new indoor unit would go here, where the boiler stands. And the new hot water tank next to it."
+            }
+          ],
+          "note": "",
+          "basis": "stated",
+          "superseded": [],
+          "audited": true
+        },
+        "a2aa5384-bca5-49f5-8528-3055955fa440": {
+          "origin": "t1",
+          "value": "2e520f79-7946-4b9f-84f2-a71b61f57381",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 83,
+              "t": 469.8,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "Thirty-four metres to their wall."
+            }
+          ],
+          "note": "",
+          "basis": "measured",
+          "superseded": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 81,
+              "t": 453.3,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "Sixty metres at least.",
+              "note": "measured"
+            }
+          ],
+          "audited": true
+        },
+        "ba7ef50f-a44a-41ce-8ed4-09bac0bfbce0": {
+          "origin": "t1",
+          "value": "Outdoor unit behind the garage; not under the bedroom window. A few metres of additional piping.",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 74,
+              "t": 427.6,
+              "speaker": "Speaker 3",
+              "role": "household",
+              "quote": "Not under our bedroom window, please."
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 77,
+              "t": 438.9,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "What about behind the garage? It's a few metres more pipe, but nobody sleeps there."
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 79,
+              "t": 447.5,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "Fine. Behind the garage."
+            }
+          ],
+          "note": "",
+          "basis": "corrected",
+          "superseded": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 75,
+              "t": 430.6,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "I thought next to the terrace. Short way to the basement.",
+              "note": "changed later"
+            }
+          ],
+          "audited": true
+        },
+        "04111cdb-40ae-4417-a193-33ded8e28e7d": {
+          "origin": "t1",
+          "value": "22 August 1964",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 95,
+              "t": 557.7,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "Then I need the date of birth of whoever holds the electricity contract."
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 96,
+              "t": 563.3,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "That's my wife."
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 97,
+              "t": 565.3,
+              "speaker": "Speaker 3",
+              "role": "household",
+              "quote": "Twenty-second of August, nineteen sixty-four."
+            }
+          ],
+          "note": "",
+          "basis": "stated",
+          "superseded": [],
+          "audited": true
+        },
+        "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5": {
+          "origin": "t1",
+          "value": "303e6ca1-269a-4c8b-a0d2-3cf55b167453",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 89,
+              "t": 539.7,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "Then module two."
+            }
+          ],
+          "note": "",
+          "basis": "stated",
+          "superseded": [],
+          "audited": true
+        },
+        "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4": {
+          "origin": "t1",
+          "value": "a2bdbdd8-31aa-43d3-9d95-1c9412c535f2",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 93,
+              "t": 549.8,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "And the control box talks to the heat pump digitally, over EEBUS."
+            }
+          ],
+          "note": "",
+          "basis": "stated",
+          "superseded": [],
+          "audited": true
+        },
+        "0c08e347-ba0f-481b-875a-622e45450818": {
+          "origin": "t1",
+          "value": "3ce3e0ff-d955-4e79-ab40-d9734e8a7678",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 13,
+              "t": 64.7,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "Yes, since twenty twelve. Six point two kilowatt peak."
+            }
+          ],
+          "note": "",
+          "basis": "stated",
+          "superseded": [],
+          "audited": true
+        },
+        "f730f804-c238-4e42-aa2e-a58745297225": {
+          "origin": "t1",
+          "value": "6.2 kWp; installed 2012; SMA Sunny Boy 5000 (model uncertain)",
+          "confidence": 0.9,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 13,
+              "t": 64.7,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "Yes, since twenty twelve. Six point two kilowatt peak."
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 15,
+              "t": 73.0,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "SMA. Sunny Boy five thousand, I think."
+            }
+          ],
+          "note": "",
+          "basis": "estimated",
+          "superseded": [],
+          "audited": true
+        },
+        "02312763-1094-45f4-89a8-7df62a843f2e": {
+          "origin": "t1",
+          "value": "1LOG006511223344",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 61,
+              "t": 317.2,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "Main meter: one L O G, zero zero six five, one one two two, three three four four."
+            }
+          ],
+          "note": "",
+          "basis": "measured",
+          "superseded": [],
+          "audited": true
+        },
+        "28e68255-1c6f-4cec-93a1-f13444060f26": {
+          "origin": "t1",
+          "value": "Under the stairs",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 55,
+              "t": 291.1,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "The meter cabinet?"
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 56,
+              "t": 293.0,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "Here, under the stairs."
+            }
+          ],
+          "note": "",
+          "basis": "stated",
+          "superseded": [],
+          "audited": true
+        },
+        "95a7efc3-2acd-4307-a42a-d973f618f6bc": {
+          "origin": "t1",
+          "value": "a26318e2-382e-40e9-a795-680e89ef7f04",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 6,
+              "t": 23.9,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "And it's a detached single-family house."
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 7,
+              "t": 26.9,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "Yes. Just us, the kids are gone."
+            }
+          ],
+          "note": "",
+          "basis": "stated",
+          "superseded": [],
+          "audited": true
+        },
+        "6e3005da-1499-4a57-91de-79d6f15719b5": {
+          "origin": "t1",
+          "value": "22 August 1964",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 95,
+              "t": 557.7,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "Then I need the date of birth of whoever holds the electricity contract."
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 96,
+              "t": 563.3,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "That's my wife."
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 97,
+              "t": 565.3,
+              "speaker": "Speaker 3",
+              "role": "household",
+              "quote": "Twenty-second of August, nineteen sixty-four."
+            }
+          ],
+          "note": "",
+          "basis": "stated",
+          "superseded": [],
+          "audited": true
+        },
+        "493519fa-c6eb-463f-bc3b-1585317f8716": {
+          "origin": "t1",
+          "value": "2b0ef577-7e97-4563-b8be-2189e36221ac",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 89,
+              "t": 539.7,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "Then module two."
+            }
+          ],
+          "note": "",
+          "basis": "stated",
+          "superseded": [],
+          "audited": true
+        },
+        "562091a5-de37-4c4a-93a9-500f85b53a52": {
+          "origin": "t1",
+          "value": "73415cdb-b550-4a6c-b08d-eb00c9551c05",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 93,
+              "t": 549.8,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "And the control box talks to the heat pump digitally, over EEBUS."
+            }
+          ],
+          "note": "",
+          "basis": "stated",
+          "superseded": [],
+          "audited": true
+        },
+        "8d990f28-3dc4-43fc-9476-e34b06c5bb4f": {
+          "origin": "t1",
+          "value": "1LOG006511223344",
+          "confidence": 0.99,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 61,
+              "t": 317.2,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "Main meter: one L O G, zero zero six five, one one two two, three three four four."
+            }
+          ],
+          "note": "This is the existing main meter; the separate heat pump meter is to be applied for.",
+          "basis": "measured",
+          "superseded": [],
+          "audited": true
+        },
+        "56a5c6e3-8b48-4181-9015-1ba7b54b6282": {
+          "origin": "t1",
+          "value": "Under the stairs",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 55,
+              "t": 291.1,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "The meter cabinet?"
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 56,
+              "t": 293.0,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "Here, under the stairs."
+            }
+          ],
+          "note": "",
+          "basis": "stated",
+          "superseded": [],
+          "audited": true
+        },
+        "3f99f655-a4fe-4fc8-87d0-411c9d5083c7": {
+          "origin": "t1",
+          "value": "842e1eb2-935a-4d8d-a7dc-3c08de25def3",
+          "confidence": 1.0,
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 91,
+              "t": 543.3,
+              "speaker": "Speaker 1",
+              "role": "consultant",
+              "quote": "Yes, we apply for it. One more meter in the cabinet."
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 92,
+              "t": 548.2,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "Do it."
+            }
+          ],
+          "note": "",
+          "basis": "stated",
+          "superseded": [],
+          "audited": true
+        }
+      }
+    },
+    "said": {
+      "t1": [
+        {
+          "level": "medium",
+          "text": "Existing 6.2 kWp PV will remain and must be integrated into the heat pump plan.",
+          "evidence": [
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 13,
+              "t": 64.7,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "Yes, since twenty twelve. Six point two kilowatt peak. Runs like a clock."
+            },
+            {
+              "type": "transcript",
+              "source": "t1",
+              "segment": 17,
+              "t": 83.1,
+              "speaker": "Speaker 2",
+              "role": "homeowner",
+              "quote": "Just the heat pump. The PV stays as it is."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "flags": [
+    {
+      "level": "medium",
+      "kind": "risk",
+      "text": "Main fuse rating is not visible; obtain it before sizing the heat pump connection.",
+      "photos": [
+        "e7463667",
+        "713e7be6"
+      ],
+      "fields": [],
+      "quotes": []
+    },
+    {
+      "level": "medium",
+      "kind": "risk",
+      "text": "Both meter positions are occupied; assess cabinet modifications for the planned separate heat pump meter.",
+      "photos": [
+        "e7463667"
+      ],
+      "fields": [
+        "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+        "8d990f28-3dc4-43fc-9476-e34b06c5bb4f",
+        "3f99f655-a4fe-4fc8-87d0-411c9d5083c7"
+      ],
+      "quotes": []
+    },
+    {
+      "level": "medium",
+      "kind": "risk",
+      "text": "Access narrows to 74 cm with 178 cm clearance under a pipe; verify equipment transport dimensions.",
+      "photos": [],
+      "fields": [
+        "4de79312-09c1-4786-af04-56ff91d32a12",
+        "f2efc498-c270-4a19-8943-9f390c5c98c6"
+      ],
+      "quotes": []
+    },
+    {
+      "level": "medium",
+      "kind": "risk",
+      "text": "Existing PV will remain unchanged; account for it in heat pump electrical planning and registration.",
+      "photos": [
+        "96d091a8",
+        "a9f5024b"
+      ],
+      "fields": [
+        "3a610b58-00e9-4a9f-8250-dfde30075803",
+        "0c08e347-ba0f-481b-875a-622e45450818",
+        "f730f804-c238-4e42-aa2e-a58745297225"
+      ],
+      "quotes": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 13,
+          "t": 64.7,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "Yes, since twenty twelve. Six point two kilowatt peak. Runs like a clock."
+        }
+      ]
+    }
+  ],
+  "followups": [],
+  "run_id": 174,
+  "ran": true,
+  "error": null,
+  "trace_url": "",
+  "runs": [
+    174
+  ],
+  "pins": {},
+  "unsorted": [
+    "a9f5024b"
+  ],
+  "referee": {
+    "key": "5652b17927481222",
+    "verdicts": {
+      "F35": {
+        "field": "F35",
+        "verdict": "resolved",
+        "value": "6.2 kWp; SMA Sunny Boy 5000TL inverter; installed 2012.",
+        "why": "The photo confirms the precise inverter model, while the homeowner provides the capacity and installation year."
+      }
+    }
+  },
+  "contra": {
+    "key": "bc160c3c7cc1473b",
+    "found": []
+  },
+  "quality_map": {
+    "key": "c787e7d135cd1574",
+    "map": {
+      "148134d0-069e-402e-8098-3799af32c279": {
+        "9fa05e6f-ab61-4f8f-9e70-1aede7b1439a": "reflection",
+        "35835be6-be60-4433-9ec5-3ddcecf98151": "brightness",
+        "3e7dea0b-fe56-4e28-ade2-544ad842e264": "obstruction",
+        "5285d876-f281-4c9c-b3be-25b1d48851c6": "angles"
+      },
+      "025b3032-678d-4113-828c-ac733e37f1cf": {
+        "8e265141-9379-4d7f-9483-1a8643034c63": "reflection",
+        "8ed0718b-6f99-4a57-8aec-2f66ed9cc929": "brightness",
+        "8e5ad284-dca6-4635-8efe-b923d2448222": "obstruction",
+        "8f369a04-5f66-48b9-8057-c1a2df69dd73": "angles"
+      }
+    }
+  },
+  "hidden": [],
+  "gaps": [
+    {
+      "field": "6c27d96c-a094-4a04-a792-66b929c22029",
+      "title": "Desired system size in kWp",
+      "segment": "PV: Basic customer information",
+      "required": true,
+      "kind": "answer",
+      "note": ""
+    },
+    {
+      "field": "b5e75f13-f2fc-4213-8877-e749616d3f8e",
+      "title": "Does the customer want smart energy management?",
+      "segment": "PV: Basic customer information",
+      "required": true,
+      "kind": "answer",
+      "note": ""
+    },
+    {
+      "field": "e38f2040-5ad2-462f-8bc6-6a44b1dc9762",
+      "title": "Is the building listed (heritage protection)?",
+      "segment": "PV: Building and scaffolding",
+      "required": true,
+      "kind": "answer",
+      "note": ""
+    },
+    {
+      "field": "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13",
+      "title": "Can scaffolding be put up?",
+      "segment": "PV: Building and scaffolding",
+      "required": true,
+      "kind": "answer",
+      "note": ""
+    },
+    {
+      "field": "1aa2942f-cf3c-4dbc-bd41-354d75390a11",
+      "title": "Photos of the roof surfaces",
+      "segment": "PV: Roof planning",
+      "required": true,
+      "kind": "photo",
+      "note": "No photo for: Roof surfaces not to cover."
+    },
+    {
+      "field": "8386b490-4831-4fd2-b8b1-2b2029872d15",
+      "title": "Photo of a roof tile",
+      "segment": "PV: Roof planning",
+      "required": true,
+      "kind": "photo",
+      "note": "No photo for: Roof tile."
+    },
+    {
+      "field": "adf45a2f-3f33-4c4f-a737-c1ea25e40034",
+      "title": "Meter cabinet number",
+      "segment": "PV: Meter cabinet",
+      "required": true,
+      "kind": "answer",
+      "note": "The cabinet number remains unknown."
+    },
+    {
+      "field": "4a8e978c-35ba-49ef-b311-dc0b423a03d7",
+      "title": "Photos of the solar thermal system",
+      "segment": "HP: Basic planning information",
+      "required": true,
+      "kind": "photo",
+      "note": "No photo for: Solar thermal system, outside view."
+    },
+    {
+      "field": "025b3032-678d-4113-828c-ac733e37f1cf",
+      "title": "Photo quality check",
+      "segment": "Heat pump",
+      "required": false,
+      "kind": "answer",
+      "note": "No photos in this part of the checklist yet, so their quality cannot be checked."
+    }
+  ],
+  "counts": {
+    "missing": 17,
+    "filled": 36,
+    "needs_human": 2
+  },
+  "risk_flags": [
+    {
+      "level": "medium",
+      "kind": "risk",
+      "text": "Main fuse rating is not visible; obtain it before sizing the heat pump connection.",
+      "photos": [
+        "e7463667",
+        "713e7be6"
+      ],
+      "fields": [],
+      "quotes": []
+    },
+    {
+      "level": "medium",
+      "kind": "risk",
+      "text": "Both meter positions are occupied; assess cabinet modifications for the planned separate heat pump meter.",
+      "photos": [
+        "e7463667"
+      ],
+      "fields": [
+        "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+        "8d990f28-3dc4-43fc-9476-e34b06c5bb4f",
+        "3f99f655-a4fe-4fc8-87d0-411c9d5083c7"
+      ],
+      "quotes": []
+    },
+    {
+      "level": "medium",
+      "kind": "risk",
+      "text": "Access narrows to 74 cm with 178 cm clearance under a pipe; verify equipment transport dimensions.",
+      "photos": [],
+      "fields": [
+        "4de79312-09c1-4786-af04-56ff91d32a12",
+        "f2efc498-c270-4a19-8943-9f390c5c98c6"
+      ],
+      "quotes": []
+    },
+    {
+      "level": "medium",
+      "kind": "risk",
+      "text": "Existing PV will remain unchanged; account for it in heat pump electrical planning and registration.",
+      "photos": [
+        "96d091a8",
+        "a9f5024b"
+      ],
+      "fields": [
+        "3a610b58-00e9-4a9f-8250-dfde30075803",
+        "0c08e347-ba0f-481b-875a-622e45450818",
+        "f730f804-c238-4e42-aa2e-a58745297225"
+      ],
+      "quotes": [
+        {
+          "type": "transcript",
+          "source": "t1",
+          "segment": 13,
+          "t": 64.7,
+          "speaker": "Speaker 2",
+          "role": "homeowner",
+          "quote": "Yes, since twenty twelve. Six point two kilowatt peak. Runs like a clock."
+        }
+      ]
+    }
+  ],
+  "risk_key": "c4d86794f6e9b711",
+  "story": {
+    "new": 12,
+    "seconds": 32.7,
+    "steps": [
+      {
+        "key": "photos",
+        "label": "Reading the photos",
+        "status": "done",
+        "seconds": 13.1,
+        "detail": "11 new",
+        "error": null
+      },
+      {
+        "key": "speakers",
+        "label": "Who is speaking",
+        "status": "done",
+        "seconds": 7.0,
+        "detail": "1 new",
+        "error": null
+      },
+      {
+        "key": "read",
+        "label": "Reading the conversation",
+        "status": "done",
+        "seconds": 6.5,
+        "detail": "1 new",
+        "error": null
+      },
+      {
+        "key": "sort",
+        "label": "Sorting photos into slots",
+        "status": "done",
+        "seconds": 0.0,
+        "detail": "",
+        "error": null
+      },
+      {
+        "key": "verify",
+        "label": "Checking every answer against its evidence",
+        "status": "done",
+        "seconds": 9.9,
+        "detail": "35 checked · 0 dropped · 0 corrected · 1 to double-check",
+        "error": null
+      },
+      {
+        "key": "cross",
+        "label": "Cross-checking photos and conversation",
+        "status": "done",
+        "seconds": 4.6,
+        "detail": "1 disagreement(s)",
+        "error": null
+      },
+      {
+        "key": "flags",
+        "label": "Checking for risks",
+        "status": "done",
+        "seconds": 3.0,
+        "detail": "4 flag(s)",
+        "error": null
+      }
+    ]
+  }
+}

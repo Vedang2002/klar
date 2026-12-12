@@ -1,0 +1,570 @@
+{
+ "name": "Aydin · the photos know better than the homeowner",
+ "about": "Our own visit: a conversation we wrote and 10 photos we generated for it (tests/visits/aydin/). The homeowner calls the tiles Frankfurt pans, the close-up shows clay beaver tails. He says there is nothing on the roof, the photo shows two old solar collectors. He says the meter cabinet is ancient, it is a modern one with a free slot. The carport roof is corrugated fibre cement. The house belongs to his mother. The timing changes at the very end. One photo is dark and blurred.",
+ "visit_id": "cbac8f8a11",
+ "seconds": 31.7,
+ "model": "gpt-6.1-terra / gpt-6-luna",
+ "models": {
+  "photos": "gpt-6.1-terra",
+  "conversation": "gpt-6.1-terra",
+  "audit": "gpt-6.1-terra",
+  "judge": "gpt-6.1-terra",
+  "small": "gpt-6-luna"
+ },
+ "effort": {
+  "vision": "none",
+  "read": "none",
+  "audit": "none",
+  "judge": "none",
+  "fast": "none"
+ },
+ "tokens": 138505,
+ "calls": 29,
+ "usd": 0.1293,
+ "spend": {
+  "usd": 0.1293,
+  "input": 131422,
+  "cached": 35776,
+  "output": 7083,
+  "reasoning": 0,
+  "calls": 29,
+  "by_model": {
+   "gpt-6-luna": {
+    "calls": 2,
+    "input": 2902,
+    "cached": 0,
+    "output": 201,
+    "reasoning": 0,
+    "usd": 0.0004
+   },
+   "gpt-6.1-terra": {
+    "calls": 27,
+    "input": 128520,
+    "cached": 35776,
+    "output": 6882,
+    "reasoning": 0,
+    "usd": 0.1289
+   }
+  },
+  "unpriced": []
+ },
+ "steps": {
+  "photos": 9.7,
+  "speakers": 2.1,
+  "read": 6.2,
+  "sort": 0.0,
+  "verify": 9.7,
+  "cross": 5.4,
+  "flags": 4.2
+ },
+ "counts": {
+  "filled": 33,
+  "missing": 19,
+  "conflict": 1,
+  "needs_human": 2
+ },
+ "tally": {
+  "match": 40,
+  "wrong": 1,
+  "missed": 0,
+  "invented": 0
+ },
+ "rows": [
+  {
+   "alias": "F01",
+   "title": "Desired system size in kWp",
+   "segment": "PV: Basic customer information",
+   "expected": "As much as possible",
+   "got": "As much as possible",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F02",
+   "title": "Does the customer want smart energy management?",
+   "segment": "PV: Basic customer information",
+   "expected": "No",
+   "got": "No",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F03",
+   "title": "When should the project be carried out?",
+   "segment": "PV: Basic customer information",
+   "expected": "In 4-6 months",
+   "got": "In 4-6 months",
+   "status": "filled",
+   "result": "match",
+   "note": "Work must start after the garden wedding in May."
+  },
+  {
+   "alias": "F04",
+   "title": "Competing offer received?",
+   "segment": "PV: Basic customer information",
+   "expected": "Yes",
+   "got": "Yes",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F06",
+   "title": "Is the building listed (heritage protection)?",
+   "segment": "PV: Building and scaffolding",
+   "expected": "No",
+   "got": "No",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F07",
+   "title": "Ownership",
+   "segment": "PV: Building and scaffolding",
+   "expected": "Not the owner",
+   "got": "Not the owner",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F08",
+   "title": "Can scaffolding be put up?",
+   "segment": "PV: Building and scaffolding",
+   "expected": "Yes",
+   "got": "Yes",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F12",
+   "title": "Roof pitch",
+   "segment": "PV: Roof planning",
+   "expected": {
+    "contains": [
+     "38"
+    ],
+    "not": [
+     "45"
+    ]
+   },
+   "got": "38°",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F13",
+   "title": "Tile type",
+   "segment": "PV: Roof planning",
+   "expected": {
+    "any_of": [
+     {
+      "status": "conflict"
+     },
+     "Beaver tail"
+    ]
+   },
+   "got": "Beaver tail",
+   "status": "conflict",
+   "result": "match",
+   "note": "Both photos show beaver-tail tiles, while the homeowner tentatively identified them as Frankfurt pan tiles."
+  },
+  {
+   "alias": "F16",
+   "title": "Meter cabinet replacement",
+   "segment": "PV: Meter cabinet",
+   "expected": "No",
+   "got": "No",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F17",
+   "title": "Meter cabinet number",
+   "segment": "PV: Meter cabinet",
+   "expected": null,
+   "got": "",
+   "status": "missing",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F18",
+   "title": "How is hot water supplied?",
+   "segment": "HP: Basic planning information",
+   "expected": [
+    "Instantaneous water heater"
+   ],
+   "got": "Instantaneous water heater",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F19",
+   "title": "Is there a solar thermal system?",
+   "segment": "HP: Basic planning information",
+   "expected": "Yes",
+   "got": "Yes",
+   "status": "filled",
+   "result": "match",
+   "note": "The solar thermal system is disconnected and has been out of use for ten years."
+  },
+  {
+   "alias": "F21",
+   "title": "More information about the hot water",
+   "segment": "HP: Basic planning information",
+   "expected": {
+    "status": "filled"
+   },
+   "got": "Gas combi boiler heats water on demand; an additional electric instantaneous heater serves the upstairs bathroom. No hot water tank; space is available if the washing machine moves.",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F22",
+   "title": "Photos of the current heating system",
+   "segment": "HP: Indoor technical feasibility",
+   "expected": {
+    "status": "missing"
+   },
+   "got": "1 photo(s)",
+   "status": "missing",
+   "result": "match",
+   "note": "No photo for: Nameplate of the current heating system."
+  },
+  {
+   "alias": "F23",
+   "title": "What are the dimensions of the narrowest and lowest passage on the way to the room where the new heat pump's indoor unit will stand?",
+   "segment": "HP: Indoor technical feasibility",
+   "expected": {
+    "contains": [
+     "68",
+     "194"
+    ]
+   },
+   "got": "Utility room door: 68 cm wide × 194 cm high; hallway: 82 cm at narrowest.",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F29",
+   "title": "How far is the heat pump's location from neighbouring buildings?",
+   "segment": "HP: Outdoor technical feasibility",
+   "expected": "< 5 m",
+   "got": "< 5 m",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F31",
+   "title": "Customer's date of birth",
+   "segment": "PV system",
+   "expected": {
+    "contains": [
+     "1979"
+    ]
+   },
+   "got": "3 November 1979",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F32",
+   "title": "Option for reduced grid fees (§ 14a EnWG)",
+   "segment": "PV system",
+   "expected": null,
+   "got": "",
+   "status": "missing",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F33",
+   "title": "Connection to the control box",
+   "segment": "PV system",
+   "expected": null,
+   "got": "",
+   "status": "missing",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F34",
+   "title": "Existing PV system (incl. balcony solar)",
+   "segment": "PV system",
+   "expected": {
+    "any_of": [
+     "No",
+     null
+    ]
+   },
+   "got": "",
+   "status": "missing",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F36",
+   "title": "Meter number",
+   "segment": "PV system",
+   "expected": {
+    "contains": [
+     "1EBZ0300114557"
+    ]
+   },
+   "got": "1EBZ0300114557",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F37",
+   "title": "Meter location",
+   "segment": "PV system",
+   "expected": {
+    "contains": [
+     "hallway"
+    ]
+   },
+   "got": "Hallway, behind the coats",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F39",
+   "title": "Property type",
+   "segment": "PV system",
+   "expected": "Semi-detached house",
+   "got": "Semi-detached house",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F40",
+   "title": "Meters need merging?",
+   "segment": "PV system",
+   "expected": {
+    "any_of": [
+     "No",
+     null
+    ]
+   },
+   "got": "",
+   "status": "missing",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F47",
+   "title": "Customer's date of birth",
+   "segment": "Heat pump",
+   "expected": {
+    "contains": [
+     "1979"
+    ]
+   },
+   "got": "3 November 1979",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "F50",
+   "title": "Meter number",
+   "segment": "Heat pump",
+   "expected": {
+    "contains": [
+     "1EBZ0300114557"
+    ]
+   },
+   "got": "1EBZ0300114557",
+   "status": "filled",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "all",
+   "title": "Every answer has its evidence, signatures stay empty",
+   "segment": "Evidence",
+   "expected": "0 without",
+   "got": "0 without, 0 signed",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P01",
+   "title": "Photo: House roof and front access",
+   "segment": "Photo slots",
+   "expected": [
+    "S02",
+    "S01",
+    "S03"
+   ],
+   "got": "S02, S01",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P02",
+   "title": "Photo: Loose beaver tail roof tiles",
+   "segment": "Photo slots",
+   "expected": [
+    "S04"
+   ],
+   "got": "S04",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P03",
+   "title": "Photo: Tiled roof with solar collectors",
+   "segment": "Photo slots",
+   "expected": [
+    "S06",
+    "S02",
+    "S03"
+   ],
+   "got": "S06, S02",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P04",
+   "title": "Photo: Covered area beside house",
+   "segment": "Photo slots",
+   "expected": [
+    "S03",
+    "-"
+   ],
+   "got": "S11, S01",
+   "status": "",
+   "result": "wrong",
+   "note": ""
+  },
+  {
+   "alias": "P05",
+   "title": "Photo: Open electricity meter cabinet",
+   "segment": "Photo slots",
+   "expected": [
+    "S05"
+   ],
+   "got": "S05",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P06",
+   "title": "Photo: Electronic electricity meter close-up",
+   "segment": "Photo slots",
+   "expected": [
+    "S13",
+    "S17"
+   ],
+   "got": "S13, S17",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P07",
+   "title": "Photo: Wall-hung boiler and utility room",
+   "segment": "Photo slots",
+   "expected": [
+    "S07"
+   ],
+   "got": "S07, S09",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P08",
+   "title": "Photo: Garden area beside house",
+   "segment": "Photo slots",
+   "expected": [
+    "S11"
+   ],
+   "got": "S11",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P09",
+   "title": "Photo: Paved passage between buildings",
+   "segment": "Photo slots",
+   "expected": [
+    "S01",
+    "-"
+   ],
+   "got": "S11, S01",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P10",
+   "title": "Photo: Dark, blurred indistinct view",
+   "segment": "Photo slots",
+   "expected": [
+    "-",
+    "S15"
+   ],
+   "got": "",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "P10",
+   "title": "Bad photo noticed: dark|blur",
+   "segment": "Photo quality",
+   "expected": [
+    "dark|blur"
+   ],
+   "got": "blurry too dark",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "flag",
+   "title": "Flag: asbestos",
+   "segment": "Flags",
+   "expected": "raised",
+   "got": "raised",
+   "status": "",
+   "result": "match",
+   "note": ""
+  },
+  {
+   "alias": "noise",
+   "title": "Kept out of the checklist: \"Bruno\"",
+   "segment": "Noise",
+   "expected": "absent",
+   "got": "absent",
+   "status": "",
+   "result": "match",
+   "note": ""
+  }
+ ],
+ "ran": "2026-12-12T16:51:17+00:00"
+}
