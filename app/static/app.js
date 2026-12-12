@@ -21,10 +21,16 @@ const STEPS = [["photos", "Reading the photos"], ["speakers", "Working out who i
 const SIM = {photos: [0, 5.2], speakers: [0, .9], read: [.9, 4.4], sort: [5.2, 5.7], verify: [5.7, 7.9], cross: [7.9, 8.9], flags: [8.9, 10.2]}, END = 10.2;
 
 let R = {scene: "home", q: {}}, V = null, LIST = [], EVAL = null, LAB = null, poll = 0, stale = false, uploading = 0, replay = null, flashId = null, fresh = false, lastKey = "";
+let filling = null, fillingAt = 0, fillingTimer = 0, glossary = {};
 const skipped = new Set();
 const wide = () => matchMedia("(min-width:861px)").matches;
 const pad = n => String(n).padStart(2, "0");
 const short = name => name.replace(/^[A-Z]{2,3}: /, "");
+const plain = text => String(text || "").replace(/\b[A-Z]+\b/g, word => glossary[word] || word);
+const segment = (name, blockShown = false) => {
+  const match = String(name || "").match(/^([A-Z]{2,3}):\s*(.*)$/);
+  return match && glossary[match[1]] ? (blockShown ? plain(match[2]) : `${plain(match[1])} · ${plain(match[2])}`) : plain(name);
+};
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many || one + "s"}`;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const clock = t => `${Math.floor(t / 60)}:${pad(Math.floor(t % 60))}`;
@@ -60,11 +66,12 @@ function parse() {
   return {scene: p[0] === "proof" ? "proof" : "home", q};
 }
 function go(hash, replace) { if (replace || location.hash === hash) { history.replaceState(null, "", hash); route(); } else location.hash = hash; }
+function clearFilling() { filling = null; fillingAt = 0; clearTimeout(fillingTimer); }
 async function route() {
   const prev = R; R = parse(); replay = null;
   document.body.classList.toggle("nomotion", R.q.still !== undefined);
   if (R.q.all !== undefined) onlyLeft = false;  // ?all: the whole photo list, for a link or a screenshot
-  if (R.vid !== prev.vid) { V = null; skipped.clear(); clearTimeout(poll); document.body.classList.remove("running"); }
+  if (R.vid !== prev.vid) { clearFilling(); V = null; skipped.clear(); clearTimeout(poll); document.body.classList.remove("running"); }
   try {
     if (R.scene === "home") {  // no page in between: straight into the visit you were on, else the latest filled one
       LIST = await api("/api/visits");
@@ -81,12 +88,16 @@ async function route() {
 async function load(force) {
   clearTimeout(poll);
   if (!R.vid) return;
+  const vid = R.vid;
   try {
-    const got = await api(`/api/visits/${R.vid}?since=${force || !V ? -1 : V.version}`);
+    const got = await api(`/api/visits/${vid}?since=${force || !V ? -1 : V.version}`);
+    if (R.vid !== vid) return;
+    const current = got.unchanged ? V : got, expired = filling === vid && Date.now() - fillingAt >= 30000;
+    if (filling === vid && (expired || ["running", "done", "error"].includes(current?.stage))) clearFilling();
     if (!got.unchanged) { const was = V && V.stage; V = got; fresh = fresh || (was === "running" && V.stage === "done"); changed(); }
-    else if (stale && !typing()) render();
-  } catch (e) { if (/no such visit/i.test(e.message)) return go("#/"); }
-  poll = setTimeout(load, V && (V.stage === "running" || V.stage === "checking") ? 500 : 2500);
+    else if ((stale || expired) && !typing()) render();
+  } catch (e) { if (R.vid !== vid) return; if (/no such visit/i.test(e.message)) return go("#/"); }
+  poll = setTimeout(load, filling === vid || V && (V.stage === "running" || V.stage === "checking") ? 500 : 2500);
 }
 function changed() {
   document.body.classList.toggle("running", V.stage === "running" || V.stage === "checking");
@@ -100,7 +111,7 @@ function scene() {
   if (!V) return "loading";
   let s = R.scene === "auto" ? (V.stage === "running" ? "fill" : filled() ? "review" : "capture") : R.scene;
   if ((s === "review" || s === "handover") && !filled()) s = V.stage === "running" ? "fill" : "capture";
-  if (s === "fill" && !filled() && V.stage !== "running" && V.stage !== "error") s = "capture";
+  if (s === "fill" && !filled() && V.stage !== "running" && V.stage !== "error" && filling !== V.id) s = "capture";
   return SCENES[s] ? s : "capture";
 }
 
@@ -159,7 +170,7 @@ const SCENES = {loading: () => ""}, AFTER = {};
 
 /* ---------- home ---------- */
 SCENES.home = () => `<section class="scene home0"><div>
-    <p class="eyebrow">(no visits yet)</p>
+    <p class="eyebrow">No visits yet</p>
     <h1>Start your first visit.</h1>
     <div class="cta-row"><button class="btn volt big" data-act="new">Start a visit ${I.arrow}</button><button class="link" data-act="new-with">Use a different checklist</button></div>
   </div></section>`;
@@ -226,10 +237,10 @@ SCENES.capture = () => {
   const rows = [...new Set(showing.map(x => x.f.group))].map(g => {
     const mine = list.filter(y => y.f.group === g), req = mine.filter(y => y.s.required), busy = mine.some(y => ["need", "retake", "check"].includes(y.state));
     const open = groupOpen[V.id + g] ?? busy;  // sections with something to do start open, finished ones folded
-    return `<details class="plg ${busy ? "" : "fine"}" ${open ? "open" : ""}><summary data-g="${g}"><span class="chev"></span><span class="gn">${esc(short(mine[0].f.segment))}</span>
+    return `<details class="plg ${busy ? "" : "fine"}" ${open ? "open" : ""}><summary data-g="${g}"><span class="chev"></span><span class="gn">${esc(segment(mine[0].f.segment))}</span>
       <span class="mono">${req.length ? `${req.filter(y => y.ids.length).length}/${req.length}` : "optional"}</span></summary>${showing.filter(y => y.f.group === g).map(line).join("")}</details>`;
   }).join("") || `<p class="hintline">This checklist asks for no photos.</p>`;
-  const tray = (title, ids, extra) => ids.length || extra ? `<div class="tray"><p class="plh"><span>${title}</span><span class="mono">${ids.length + (extra || 0)}</span></p>
+  const tray = (title, ids, extra, showCount = true) => ids.length || extra ? `<div class="tray"><p class="plh"><span>${title}</span>${showCount ? `<span class="mono">${ids.length + (extra || 0)}</span>` : ""}</p>
       <div class="pgrid">${ids.map(id => `<button class="pt ${V.photos[id].analysis ? "" : "up"}" data-photo="${id}"><img loading="lazy" src="${purl(id)}" alt=""></button>`).join("")}${Array.from({length: extra || 0}, () => `<div class="pt up"></div>`).join("")}</div></div>` : "";
   const talkHtml = talk.map(s => {
     const last = s.segments[s.segments.length - 1], who = new Set(s.segments.map(x => x.speaker)).size;
@@ -241,26 +252,30 @@ SCENES.capture = () => {
     : `<button class="btn volt big" data-act="fill" ${n || V.sources.length ? "" : "disabled"}>${filled() ? "Update the checklist" : "Fill the checklist"} ${I.arrow}</button>`;
   const left = must.length - have;
   return `<section class="scene capture">
-    <div class="head"><p class="eyebrow">(01) capture · ${esc(V.checklist_name || "checklist")}</p>
+    <div class="head"><p class="eyebrow">${esc(plain(V.checklist_name || "checklist"))}</p>
       <h2 class="title" contenteditable="plaintext-only" spellcheck="false" data-name>${esc(V.name)}</h2>
       ${V.error && V.stage !== "running" ? `<p class="lede warn">${esc(V.error)}</p>` : ""}
-      <p class="lede">${must.length ? (left ? `${plural(left, "photo")} still to take. Tick them off as you walk through the house.` : "Every photo the checklist needs is here.") : "Add what you saw and heard."}</p>
-      <div class="act">${cta}<span class="mono">${must.length ? `${have} of ${must.length} needed photos · ` : ""}${plural(talk.length, "conversation")} · ${plural(notes.length + mails.length, "note")}</span></div></div>
+      ${!must.length || !left ? `<p class="lede">${must.length ? "Every photo the checklist needs is here." : "Add what you saw and heard."}</p>` : ""}
+      <div class="act">${cta}</div>
+      <nav class="capture-jumps" aria-label="Capture sections">
+        <button data-act="jump" data-to="photos">Photos${must.length && !left ? " ✓" : ""}</button>
+        <button data-act="jump" data-to="talk">Conversation${talk.length ? " ✓" : ""}</button>
+        <button data-act="jump" data-to="notes">Notes${notes.length + mails.length ? " ✓" : ""}</button>
+      </nav></div>
     <div class="lanes">
-      <article class="lane photos" data-drop>
-        <div class="lane-h"><h3>Photos to take</h3>${todo.length ? `<span class="seg"><button class="${onlyLeft ? "on" : ""}" data-act="left" data-v="1">To take ${todo.length}</button><button class="${onlyLeft ? "" : "on"}" data-act="left" data-v="">All ${list.length}</button></span>` : ""}
-          <span class="mono">${must.length ? `${have}/${must.length}` : pad(n)}</span></div>
+      <article class="lane photos" id="lane-photos" data-drop>
+        <div class="lane-h"><h3>Photos</h3>${todo.length ? `<span class="seg"><button class="${onlyLeft ? "on" : ""}" data-act="left" data-v="1">To take ${todo.length}</button><button class="${onlyLeft ? "" : "on"}" data-act="left" data-v="">All ${list.length}</button></span>` : ""}</div>
         ${must.length ? `<div class="bar"><i style="width:${100 * have / must.length}%"></i></div>` : ""}
-        <div class="addrow"><button class="btn ink" data-act="photos">${I.cam} Add photos</button><span>Any order. The copilot sorts them into the list.</span></div>
-        ${tray(V.stage === "checking" || uploading ? "Being read" : "Waiting to be read", reading, uploading)}${tray("Not placed. Tap one to say where it belongs.", loose)}
+        <div class="addrow"><button class="btn ink" data-act="photos">${I.cam} Add photos</button><span>Any order. They are sorted for you.</span></div>
+        ${tray(V.stage === "checking" || uploading ? "Being read" : "Waiting to be read", reading, uploading)}${tray("Not sorted yet · tap one to place it", loose, 0, false)}
         <div class="pl">${rows}</div>
       </article>
       <div class="side2">
-        <article class="lane talk" data-drop>
-          <div class="lane-h"><h3>Conversation</h3><span class="mono">${talk.length ? "added" : "optional"}</span></div>
+        <article class="lane talk" id="lane-talk" data-drop>
+          <div class="lane-h"><h3>Conversation</h3>${talk.length ? "" : '<span class="mono">optional</span>'}</div>
           ${talkHtml ? talkHtml + `<button class="link addmore" data-act="talk">Add another conversation</button>` : `<button class="add wide" data-act="talk"><span>${I.doc}Add the meeting transcript<br>(.json from Reonic)</span></button>`}
         </article>
-        <article class="lane">
+        <article class="lane" id="lane-notes">
           <div class="lane-h"><h3>Notes and messages</h3><span class="mono">${notes.length + mails.length ? pad(notes.length + mails.length) : "optional"}</span></div>
           ${notes.map(s => `<div class="nt"><p>${esc(s.segments.map(x => x.text).join(" "))}</p>${rm(s.id, "this note")}</div>`).join("")}
           ${mails.map(s => `<div class="nt mail"><p><span class="mono">from the homeowner</span>${esc(s.segments.map(x => x.text).join(" ").slice(0, 220))}${s.segments.map(x => x.text).join(" ").length > 220 ? "…" : ""}</p>${rm(s.id, "this message")}</div>`).join("")}
@@ -281,7 +296,7 @@ AFTER.capture = () => {  // a slot that just got its first photo lights up
 SCENES.fill = () => {
   const n = V.photo_order.length, cols = n <= 4 ? 2 : n <= 9 ? 3 : n <= 12 ? 4 : n <= 20 ? 5 : 6;
   return `<section class="scene fill">
-    <div class="left"><p class="eyebrow">(02) fill</p><h2 id="fh"></h2>
+    <div class="left"><h2 id="fh"></h2>
       <div id="ferr" class="ferr" hidden></div>
       <ol class="stl">${STEPS.map(([k, l]) => `<li class="st" data-k="${k}"><i></i><span>${l}</span><span class="d"></span></li>`).join("")}</ol>
       <div class="result">
@@ -292,7 +307,7 @@ SCENES.fill = () => {
       <span class="cap"><b></b><span></span></span></button>`).join("")}</div><div class="heard" id="fheard"></div></div>
   </section>`;
 };
-AFTER.fill = () => { if (R.q.replay !== undefined) startReplay(R.q.replay); else if (V.stage !== "running") fresh = true; paintFill(); };
+AFTER.fill = () => { if (R.q.replay !== undefined) startReplay(R.q.replay); else if (V.stage !== "running" && filling !== V.id) fresh = true; paintFill(); };
 function startReplay(at) {
   replay = {t0: performance.now(), t: at ? +at : 0, fixed: !!at};
   const root = $(".fill"); if (root) { delete root.dataset.done; root.querySelectorAll(".ph").forEach(e => e.classList.remove("read", "scan")); }
@@ -312,13 +327,13 @@ function fillModel() {
     for (const [k] of STEPS) st[k] = {status: t < SIM[k][0] ? "pending" : t < SIM[k][1] ? "running" : "done"};
     rank.forEach((i, pos) => { const at = .9 + (pos + 1) / n * 4.2; if (t >= at) read.add(order[i]); else if (t >= at - 1.1) scan.add(order[i]); });
     sorted = t >= SIM.sort[1]; done = t >= END;
-  } else if (V.stage === "running") {
-    for (const p of V.progress) st[p.key] = {status: p.status};
+  } else if (V.stage === "running" || filling === V.id) {
+    for (const p of V.stage === "running" ? (V.progress || []) : []) st[p.key] = {status: p.status};
     const reading = (st.photos || {}).status === "running";
     for (const id of order) if (V.photos[id].analysis) read.add(id); else if (reading) scan.add(id);
     sorted = (st.sort || {}).status === "done";
   } else { done = filled(); sorted = true; for (const id of order) if (V.photos[id].analysis) read.add(id); }
-  const facts = Object.fromEntries((((replay || done) && V.story ? V.story.steps : V.progress) || []).map(p => [p.key, p]));
+  const facts = Object.fromEntries((filling === V.id && V.stage !== "running" ? [] : ((replay || done) && V.story ? V.story.steps : V.progress) || []).map(p => [p.key, p]));
   for (const [k] of STEPS) {
     const s = st[k] || (st[k] = {status: done ? "done" : "pending"}), f = facts[k];
     if (!replay && f && f.status === "error") s.status = "error";
@@ -359,10 +374,10 @@ function paintFill() {
   root.classList.toggle("done", m.done);
   if (m.done && !root.dataset.done) {
     root.dataset.done = "1";
-    const c = V.counts || {}, q = needs().length, vals = {filled: c.filled || 0, you: stillOpen().length, open: V.fields.filter(f => f.fillable && !hid(f) && item(f).status === "missing" && !f.required).length};
+    const c = V.counts || {}, vals = {filled: c.filled || 0, you: stillOpen().length, open: V.fields.filter(f => f.fillable && !hid(f) && item(f).status === "missing" && !f.required).length};
     root.querySelectorAll("[data-n]").forEach(b => count(b, vals[b.dataset.n], fresh));
     fresh = false;
-    $("#fcta").innerHTML = `<a class="btn volt big" href="#/v/${V.id}/review">${q ? `Decide ${plural(q, "thing")}` : "Walk through the checklist"} ${I.arrow}</a>
+    $("#fcta").innerHTML = `<a class="btn volt big" href="#/v/${V.id}/review">Start deciding ${I.arrow}</a>
       <button class="link" data-act="replay">Replay</button>`;
   }
   $("#ferr").hidden = !(V.stage === "error" && !replay);
@@ -378,14 +393,14 @@ function count(el, to, animate) {
 /* ---------- 03 review ---------- */
 SCENES.review = () => {
   const secs = sections(), queue = needs();
-  let rail = `<p class="eyebrow">(needs you)</p><a class="rl needs ${queue.length ? "" : "clear"} ${R.a === "needs" ? "on" : ""}" href="#/v/${V.id}/review/needs/0">
+  let rail = `<p class="eyebrow">Needs you</p><a class="rl needs ${queue.length ? "" : "clear"} ${R.a === "needs" ? "on" : ""}" href="#/v/${V.id}/review/needs/0">
     <b>${queue.length ? pad(queue.length) : "✓"}</b><span>${queue.length ? (queue.length === 1 ? "decision" : "decisions") + " to make" : "Nothing to decide"}</span></a>`, block = null;
   const si = clamp(+R.b || 0, 0, secs.length - 1);
   secs.forEach((s, i) => {
     const b = s.block;
-    if (b !== block) { block = b; rail += `<p class="eyebrow">(${esc(s.block)})</p>`; }
+    if (b !== block) { block = b; rail += `<p class="eyebrow">${esc(plain(s.block))}</p>`; }
     const done = s.fields.filter(f => item(f).status === "filled").length, worst = Math.min(9, ...s.fields.map(attention).filter(a => a >= 0));
-    rail += `<a class="rl ${R.a === "s" && i === si ? "on" : ""}" href="#/v/${V.id}/review/s/${i}"><b>${pad(i + 1)}</b><span>${esc(short(s.name))}</span>
+    rail += `<a class="rl ${R.a === "s" && i === si ? "on" : ""}" href="#/v/${V.id}/review/s/${i}"><b>${pad(i + 1)}</b><span>${esc(segment(s.name, wide()))}</span>
       <span class="c">${worst < 2 ? `<i class="dot ${worst ? "a" : ""}"></i>` : ""}${done}/${s.fields.length}</span></a>`;
   });
   rail = `<nav class="rail" data-keep="rail">${rail}</nav>`;
@@ -396,9 +411,9 @@ SCENES.review = () => {
   const sigs = sec.all.filter(f => f.type === "Signature").length;
   const rows = sec.all.map(f => f.type === "Title" ? (short(sec.name).toLowerCase() === f.title.toLowerCase() ? "" : `<p class="grp">${esc(f.title)}</p>`) : f.fillable ? row(f, sel, si) : "").join("");
   const prev = si > 0 ? `<a class="btn ghost" href="#/v/${V.id}/review/s/${si - 1}">${I.back} Previous</a>` : queue.length ? `<a class="btn ghost" href="#/v/${V.id}/review/needs/0">${I.back} Decisions</a>` : "<span></span>";
-  const next = si < secs.length - 1 ? `<a class="btn volt" href="#/v/${V.id}/review/s/${si + 1}"><span>Next<span class="lg">: ${esc(short(secs[si + 1].name))}</span></span> ${I.arrow}</a>` : `<a class="btn volt" href="#/v/${V.id}/handover">Hand over ${I.arrow}</a>`;
+  const next = si < secs.length - 1 ? `<a class="btn volt" href="#/v/${V.id}/review/s/${si + 1}"><span>Next<span class="lg">: ${esc(segment(secs[si + 1].name))}</span></span> ${I.arrow}</a>` : `<a class="btn volt" href="#/v/${V.id}/handover">Hand over ${I.arrow}</a>`;
   return `<section class="scene review">${rail}
-    <div class="mid" data-keep="mid"><p class="eyebrow">(03) review · section ${si + 1} of ${secs.length} · ${esc(sec.block)}</p><h2>${esc(sec.name)}</h2>
+    <div class="mid" data-keep="mid"><p class="eyebrow">Section ${si + 1} of ${secs.length} · ${esc(plain(sec.block))}</p><h2>${esc(segment(sec.name, true))}</h2>
       <p class="sub">${done} of ${sec.fields.length} answered${att ? ` · ${att} need you` : ""}</p>${rows}
       ${sigs ? `<p class="sig">${I.pen}${plural(sigs, "signature")} left empty. A person signs.</p>` : ""}<div class="pager">${prev}${next}</div></div>
     <aside class="panel ${R.c ? "open" : ""}" data-keep="panel" data-f="${sel ? sel.id : ""}">${sel ? detail(sel) : ""}</aside></section>`;
@@ -415,9 +430,9 @@ AFTER.review = same => {
 function row(f, sel, si) {
   const it = item(f), ids = f.type === "Image" ? Object.values(it.value || {}).flat() : [];
   const an = it.na ? "Not applicable" : f.type === "Image" ? (ids.length ? `<span class="minis">${ids.slice(0, 5).map(id => `<img loading="lazy" src="${purl(id)}" alt="">`).join("")}${ids.length > 5 ? `<span class="more">+${ids.length - 5}</span>` : ""}</span>` : "") : esc(it.display);
-  const hint = it.source === "human" ? "you" : it.status === "conflict" ? plural((it.alternatives || []).length, "answer") : it.status === "needs_human" ? "check" : it.status === "missing" && an ? "a photo is missing" : "";
+  const hint = it.source === "human" ? "You" : it.status === "conflict" ? plural((it.alternatives || []).length, "answer") : it.status === "needs_human" ? "Check" : it.status === "missing" && an ? "A photo is missing" : "";
   return `<a class="row ${sel && sel.id === f.id ? "on" : ""}" id="r-${f.id}" href="#/v/${V.id}/review/s/${si}/${f.id}"><i class="m ${it.status} ${f.required ? "req" : ""}"></i><span class="qn">${esc(f.title)}</span>
-    <span class="an ${an ? "" : f.required ? "req" : "no"}">${an || (f.required ? (f.type === "Image" ? "No photo yet" : "Missing") : "Not mentioned")}${hint ? `<small>(${hint})</small>` : ""}</span></a>`;
+    <span class="an ${an ? "" : f.required ? "req" : "no"}">${an || (f.required ? (f.type === "Image" ? "No photo yet" : "Missing") : "Not mentioned")}${hint ? `<small>${hint}</small>` : ""}</span></a>`;
 }
 function tagOf(it, f) {
   return f && f.type === "Image" && it.status === "filled" && it.source !== "human" ? `<span class="tag">placed by the copilot</span>` : it.source === "human" ? `<span class="tag you">set by you</span>` : it.status === "filled" ? `<span class="tag">filled by the copilot · ${Math.round((it.confidence || 0) * 100)}% sure</span>`
@@ -427,7 +442,7 @@ function detail(f) {
   const it = item(f), long = (it.display || "").length > 40;
   const ans = f.type === "Image" ? "" : `<p class="ans ${long ? "long" : ""} ${it.display ? "" : "no"}">${esc(it.display) || (f.required ? "No answer yet" : "Not mentioned")}</p>`;
   const why = it.note || (it.status === "missing" ? (f.type === "Image" ? "No photo of this was taken." : "Nobody said this during the visit, and no photo shows it.") : "");
-  return `<button class="close" data-act="close-panel" aria-label="Close">×</button><p class="eyebrow">(${esc(f.segment)})</p><h3>${esc(f.title)}</h3>
+  return `<button class="close" data-act="close-panel" aria-label="Close">×</button><p class="eyebrow">${esc(segment(f.segment))}</p><h3>${esc(f.title)}</h3>
     ${ans}${tagOf(it, f)}${why ? `<p class="why">${esc(why)}</p>` : ""}${evidence(it, f)}${editor(f, it)}`;
 }
 function shot(e) {
@@ -457,7 +472,7 @@ function evidence(it, f) {
   }
   for (const sid of new Set(said.map(e => e.source))) h += excerpt(sid, said.filter(e => e.source === sid));
   if (over && over.length) h += `<div class="shots2">${over.slice(0, 4).map(shot).join("")}</div>`;
-  return h ? `<p class="sec">(where it comes from)</p>${h}` : "";
+  return h ? `<p class="sec">Where it comes from</p>${h}` : "";
 }
 function controls(f, it) {
   if (f.type === "Radio" || f.type === "Checkbox") {
@@ -474,7 +489,7 @@ function controls(f, it) {
 function editor(f, it) {
   const more = it.source === "human" ? `<button class="link" data-act="reset" data-f="${f.id}">Give it back to the copilot</button>`
     : it.status !== "filled" ? `<button class="link" data-act="na" data-f="${f.id}">Not applicable</button>` : "";
-  return `<p class="sec">(${f.type === "Image" ? "photos" : "change it"})</p>${controls(f, it)}${more ? `<div class="erow">${more}</div>` : ""}`;
+  return `<p class="sec">${f.type === "Image" ? "Photos" : "Change it"}</p>${controls(f, it)}${more ? `<div class="erow">${more}</div>` : ""}`;
 }
 const backing = a => { const said = String(a.from).split(", ").filter(x => !x.startsWith("photo ")), n = (a.photos || []).length;
   return "says " + [n ? plural(n, "photo") : "", ...said].filter(Boolean).join(" and "); };
@@ -486,16 +501,16 @@ function queueView(queue, secs) {
   const lead = kind === 0 ? "The sources disagree. Which one is right?" : kind === 1 ? "The copilot found an answer but is not sure of it." : f.type === "Image" ? (it.note || "No photo of this was taken.") : "Nobody said this during the visit.";
   let left;
   if (kind === 0) left = `<div class="alts">${(it.alternatives || []).map((a, j) => `<button class="alt" data-act="alt" data-f="${f.id}" data-i="${j}"><b>${esc(a.display)}</b><span class="use">use this →</span><span>${esc(backing(a))}</span><span class="tp">${(a.photos || []).slice(0, 4).map(id => `<img src="${purl(id)}" alt="">`).join("")}</span></button>`).join("")}</div>
-      <p class="why">${esc(it.note)}</p><p class="sec">(or choose yourself)</p>${controls(f, it)}`;
+      <p class="why">${esc(it.note)}</p><p class="sec">Or choose yourself</p>${controls(f, it)}`;
   else if (kind === 1) left = `<p class="ans ${(it.display || "").length > 40 ? "long" : ""}">${esc(it.display)}</p><p class="why">${esc(it.note)}</p>
-      <div class="erow"><button class="btn volt" data-act="confirm" data-f="${f.id}">Yes, that is right</button></div><p class="sec">(or change it)</p>${controls(f, it)}`;
+      <div class="erow"><button class="btn volt" data-act="confirm" data-f="${f.id}">Yes, that is right</button></div><p class="sec">Or change it</p>${controls(f, it)}`;
   else left = `${it.note && f.type !== "Image" ? `<p class="why" style="margin:0 0 16px">${esc(it.note)}</p>` : ""}${controls(f, it)}<div class="erow"><button class="link" data-act="na" data-f="${f.id}">Not applicable</button></div>`;
   const at = whereIs(f.id);
   return `<div class="mid" data-keep="mid" data-f="${f.id}">
-    <div class="qhead"><p class="eyebrow">(03) review · decision ${i + 1} of ${queue.length}</p><span class="tag ${it.status}">${STATUS[it.status].toLowerCase()}</span>
+    <div class="qhead"><p class="eyebrow">Decision ${i + 1} of ${queue.length}</p><span class="tag ${it.status}">${STATUS[it.status].toLowerCase()}</span>
       ${queue.length <= 16 ? `<span class="dots">${queue.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</span>` : ""}</div>
-    <h2>${esc(f.title)}</h2><p class="sub">${lead} <a class="link" href="${at}">${esc(f.segment)}</a></p>
-    <div class="qgrid ${f.type === "Image" ? "one" : ""}"><div>${left}</div>${f.type === "Image" ? "" : `<div>${evidence(it, f) || `<p class="sec">(where it comes from)</p><p class="why" style="margin:0">Nothing in the photos or the conversation.</p>`}</div>`}</div>
+    <h2>${esc(f.title)}</h2><p class="sub">${lead} <a class="link" href="${at}">${esc(segment(f.segment))}</a></p>
+    <div class="qgrid ${f.type === "Image" ? "one" : ""}"><div>${left}</div>${f.type === "Image" ? "" : `<div>${evidence(it, f) || `<p class="sec">Where it comes from</p><p class="why" style="margin:0">Nothing in the photos or the conversation.</p>`}</div>`}</div>
     <div class="pager">${i || trail.some(x => x.v === V.id) ? `<button class="btn ghost" data-act="back" data-i="${i}">${I.back} Back</button>` : "<span></span>"}
       <span class="mono">tap the orb, say the answer, check it, send</span>
       <button class="btn ink" data-act="skip" data-f="${f.id}"><span>Skip<span class="lg">${i < queue.length - 1 ? " for now" : " and finish"}</span></span> ${I.arrow}</button></div></div>`;
@@ -507,9 +522,9 @@ SCENES.handover = () => {
   const flags = (V.flags || []).map((x, i) => ({...x, i})).filter(x => x.kind !== "conflict"), highs = flags.filter(x => x.level === "high").length;
   const pct = n => `${(100 * (n || 0) / (total || 1)).toFixed(1)}%`;
   return `<section class="scene hand">
-    <div class="head"><p class="eyebrow">(04) hand over · ${esc(V.name)}</p>
+    <div class="head"><p class="eyebrow">${esc(V.name)}</p>
       <h2>${highs ? `${plural(highs, "risk")} the planner <em>must know</em>${flags.length > highs ? `, ${flags.length - highs} to check` : ""}.` : op.length ? `Almost there. ${plural(op.length, "question")} still open.` : `Ready for <em>the planner.</em>`}</h2></div>
-    <div><p class="eyebrow">(flags)</p><div style="margin-top:10px">${flags.map((x, n) => `<button class="fl ${x.level}" data-act="flag" data-i="${x.i}"><b>${pad(n + 1)}</b><p>${esc(x.text)}${(x.quotes || []).slice(0, 1).map(q => `<small>“${esc(q.quote)}” · ${esc(ROLE[q.role] || "said on site")}</small>`).join("")}</p><span class="lv">${x.level}</span></button>`).join("")
+    <div><div style="margin-top:10px">${flags.map((x, n) => `<button class="fl ${x.level}" data-act="flag" data-i="${x.i}"><b>${pad(n + 1)}</b><p>${esc(x.text)}${(x.quotes || []).slice(0, 1).map(q => `<small>“${esc(q.quote)}” · ${esc(ROLE[q.role] || "said on site")}</small>`).join("")}</p><span class="lv">${x.level}</span></button>`).join("")
       || `<p class="why">Nothing to flag from this visit.</p>`}</div></div>
     <div class="side">
       <div><p class="big">${c.filled || 0}<small> of ${total} answered</small></p>
@@ -542,15 +557,15 @@ SCENES.proof = () => {
   [sy, rx].filter(Boolean).forEach(set => (set.misses || []).forEach(m => { const w = weak[m.title] = weak[m.title] || {n: 0, missed: 0, invented: 0, wrong: 0}; w.n++; w[m.outcome] = (w[m.outcome] || 0) + 1; }));
   const top = Object.entries(weak).sort((a, b) => b[1].n - a[1].n).slice(0, 4), runs = (sy ? sy.n : 0) + (rx ? rx.n : 0);
   const kind = w => [w.missed && `${w.missed} left open`, w.invented && `${w.invented} invented`, w.wrong && `${w.wrong} wrong`].filter(Boolean).join(" · ");
-  const fails = top.length ? `<div class="pfail"><p class="eyebrow">(where it still fails)</p>
+  const fails = top.length ? `<div class="pfail"><p class="eyebrow">Where it still fails</p>
       ${top.map(([t, w]) => `<div class="pf"><b>${w.n}×</b><span>${esc(t)}<small>${kind(w)}</small></span></div>`).join("")}
       <p class="mono" style="margin-top:8px">misses across all ${runs} test visits, most frequent first</p></div>` : "";
   const vis = sy && sy.visits ? sy.visits.slice().sort((a, b) => a.visit.localeCompare(b.visit)) : [];
   const avg = vis.length ? vis.reduce((t, v) => t + v.accuracy, 0) / vis.length : null;
-  const chart = vis.length ? `<aside class="pchart"><p class="eyebrow">(accuracy per test visit · scale 80–100%)</p>
+  const chart = vis.length ? `<aside class="pchart"><p class="eyebrow">Accuracy per test visit · scale 80–100%</p>
       <div class="pbars" style="--n:${vis.length}">${vis.map(v => `<div class="pb ${v.held_out ? "held" : ""}" title="${esc(v.visit)}: ${pct(v.accuracy)} right${v.held_out ? ", never tuned on" : ""}"><i style="height:${Math.max(3, Math.min(100, Math.round((v.accuracy - 0.8) / 0.2 * 100)))}%"></i><span>${[1, 5, 10, 15, 20].includes(Number(v.visit.slice(-2))) ? esc(v.visit.slice(-2)) : ""}</span></div>`).join("")}</div>
       <p class="mono pkey"><b class="k held"></b>never tuned on · <b class="k"></b>tuned on · average ${pct(avg)}</p></aside>` : "";
-  return `<section class="scene proof"><div class="pmain"><div class="head"><p class="eyebrow">(how we know it works)</p>
+  return `<section class="scene proof"><div class="pmain"><div class="head"><p class="eyebrow">How we know it works</p>
       <h2>${sy ? `${caught(sy.by_trap)[0]} of ${caught(sy.by_trap)[1]} planted traps caught <em>on ${sy.n} test visits.</em>` : ev.length ? `${ok} of ${all.length} expected results on <em>our own test visits.</em>` : `No test visits have been run yet.`}</h2>
       <p class="lede">There is no real data to test on, so we built complete visits where we decided the right answers first, traps included. Each row is one answer we expected. Misses are shown, not hidden.</p></div>
     ${fails}${labHtml}
@@ -569,13 +584,13 @@ SCENES.proof = () => {
 /* ---------- photo, message, export ---------- */
 function showPhoto(pid) {
   const p = V.photos[pid], a = p.analysis || {};
-  const slots = V.fields.flatMap(f => (f.slots || []).map(s => ({id: s.id, name: `${f.segment} · ${s.title}`})));
+  const slots = V.fields.flatMap(f => (f.slots || []).map(s => ({id: s.id, name: `${segment(f.segment)} · ${s.title}`})));
   const now = slots.filter(s => V.fields.some(f => ((item(f).value || {})[s.id] || []).includes(pid))).map(s => s.id);
-  const li = (title, xs) => xs && xs.length ? `<p class="sec">(${title})</p><ul>${xs.map(x => `<li>${esc(typeof x === "string" ? x : `${x.text}${x.what ? ` · ${x.what}` : ""}`)}</li>`).join("")}</ul>` : "";
+  const li = (title, xs) => xs && xs.length ? `<p class="sec">${title}</p><ul>${xs.map(x => `<li>${esc(typeof x === "string" ? x : `${x.text}${x.what ? ` · ${x.what}` : ""}`)}</li>`).join("")}</ul>` : "";
   $("#lightboxBody").innerHTML = `<div class="lb"><img src="${purl(pid, "keep")}" alt=""><div class="lbside">
-    <p class="eyebrow">(${esc(p.alias)})</p><h3>${esc(a.subject || "Not read yet")}</h3><p>${esc(a.shows || "")}</p>
-    ${li("what it shows", a.observations)}${li("readable", a.readable)}${li("not visible", a.hidden)}${li("photo quality", a.issues)}
-    <p class="sec">(where it belongs)</p><select id="move"><option value="auto">Let the copilot decide</option><option value="none" ${a.subject && !now.length ? "selected" : ""}>Nowhere</option>
+    <p class="eyebrow">${esc(p.alias)}</p><h3>${esc(a.subject || "Not read yet")}</h3><p>${esc(a.shows || "")}</p>
+    ${li("What it shows", a.observations)}${li("Readable", a.readable)}${li("Not visible", a.hidden)}${li("Photo quality", a.issues)}
+    <p class="sec">Where it belongs</p><select id="move"><option value="auto">Let the copilot decide</option><option value="none" ${a.subject && !now.length ? "selected" : ""}>Nowhere</option>
       ${slots.map(s => `<option value="${s.id}" ${now[0] === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select>
     <div class="dlg-row"><button class="btn ghost danger" data-act="rm-photo" data-id="${pid}">Delete photo</button><span class="grow"></span><button class="btn ghost" data-act="close-photo">Close</button><button class="btn volt" data-act="move" data-id="${pid}">Save</button></div></div></div>`;
   $("#lightbox").showModal();
@@ -599,9 +614,10 @@ function askLog() {
   const a = V.followups || [], last = a[a.length - 1];
   $("#msgLog").textContent = last ? `asked ${ago(last.at)} · ${last.channel === "copied" ? "copied" : last.channel === "email" ? "by email" : "shared"}${a.length > 1 ? ` · ${a.length} times` : ""}` : "";
 }
-function openTyped(mode) {
+function openTyped(mode, secureHint = false) {
   const t = $("#typed"); t.dataset.mode = mode; $("#typedText").value = "";
-  $("#typedLabel").textContent = mode === "mail" ? "(paste an email or message from the homeowner)" : mode === "note" ? "(type a note)" : "(type a correction or a note)";
+  $("#typedLabel").textContent = mode === "mail" ? "Paste an email or message from the homeowner" : mode === "note" ? "Type a note" : "Type a correction or a note";
+  $("#typedMic").hidden = !secureHint;
   $("#typedText").rows = mode === "mail" ? 9 : 4; t.showModal();
 }
 function exportJson() {  // the server writes it: options and photos by name, evidence per answer, flags
@@ -670,12 +686,20 @@ document.addEventListener("click", async e => {
   switch (d.act) {
     case "new": $("#pick").close(); $("#visits").close(); return newVisit(null, d.ck);
     case "new-with": { $("#visits").close(); const list = await api("/api/checklists");
-      $("#pickList").innerHTML = list.map(c => `<button class="ck" data-act="new" data-ck="${c.id}"><b>${esc(c.name)}</b>
-        <span>${plural(c.questions, "question")} · ${plural(c.photo_slots, "photo")}${c.name === c.blocks.join(" + ") ? "" : " · " + esc(c.blocks.join(", "))}</span></button>`).join("");
+      $("#pickList").innerHTML = list.map(c => `<button class="ck" data-act="new" data-ck="${c.id}"><b>${esc(plain(c.name))}</b>
+        <span>${plural(c.questions, "question")} · ${plural(c.photo_slots, "photo")}${c.name === c.blocks.join(" + ") ? "" : " · " + esc(plain(c.blocks.join(", ")))}</span></button>`).join("");
       return $("#pick").showModal(); }
     case "upload-checklist": $("#pick").close(); return $("#pickChecklist").click();
     case "close-pick": return $("#pick").close();
     case "mail": return openTyped("mail");
+    case "jump": {
+      const lane = $(`#lane-${d.to}`), page = $(".capture");
+      if (!lane || !page) return;
+      const target = scrollY + lane.getBoundingClientRect().top - $("#top").offsetHeight - 12;
+      const room = document.documentElement.scrollHeight - innerHeight;
+      if (target > room) page.style.paddingBottom = `${parseFloat(getComputedStyle(page).paddingBottom) + target - room}px`;
+      return lane.scrollIntoView({behavior: "smooth", block: "start"});
+    }
     case "left": onlyLeft = !!d.v; return render();
     case "hint": hintFor = hintFor === d.s ? null : d.s; return render();
     case "del": e.preventDefault(); if (confirm("Delete this visit and its photos?")) { await api(`/api/visits/${d.id}`, {method: "DELETE"});
@@ -685,7 +709,13 @@ document.addEventListener("click", async e => {
       return pick.click(); }
     case "talk": return $("#pickTalk").click();
     case "type": return openTyped(scene() === "capture" ? "note" : "say");
-    case "fill": await api(`/api/visits/${V.id}/run`, {method: "POST"}); fresh = false; await load(true); return go(`#/v/${V.id}/fill`);
+    case "fill": {
+      const id = V.id; await api(`/api/visits/${id}/run`, {method: "POST"});
+      if (R.vid !== id) return;
+      filling = id; fillingAt = Date.now(); clearTimeout(fillingTimer);
+      fillingTimer = setTimeout(() => { if (filling === id) { clearFilling(); if (R.vid === id) { if (typing()) stale = true; else render(); } } }, 30000);
+      fresh = false; await load(true); if (R.vid === id) return go(`#/v/${id}/fill`);
+    }
     case "replay": return startReplay("");
     case "set": if (f.type === "Radio") return setItem(f.id, it.value === d.v && it.source === "human" ? {value: null} : {value: d.v});
       { const cur = new Set(it.value || []); cur.has(d.v) ? cur.delete(d.v) : cur.add(d.v); return setItem(f.id, {value: cur.size ? [...cur] : null}); }
@@ -789,6 +819,10 @@ for (const ev of ["dragover", "dragleave", "drop"]) document.addEventListener(ev
 let rec = null, chunks = [], meter = 0, starting = false, endWhenReady = false, downAt = 0, limit = 0;
 async function startRec() {
   if (rec || starting || !V) return;
+  if (!navigator.mediaDevices?.getUserMedia) {
+    say("The microphone needs the secure address", "Open the https address of this app, or type your note.", true);
+    return openTyped(scene() === "capture" ? "note" : "say", true);
+  }
   const orb = $("#orb"); starting = true; endWhenReady = false; $("#heard").hidden = true;
   try {
     const stream = await navigator.mediaDevices.getUserMedia({audio: true});
@@ -805,7 +839,7 @@ async function startRec() {
       orb.classList.add("think"); say("Writing down what you said");
       try { const r = await api(`/api/visits/${V.id}/transcribe`, {method: "POST", headers: {"Content-Type": blob.type || "audio/webm"}, body: blob});
         if (r.text) askHeard(r.text, to); else say("I did not catch that", "Tap the orb, say it, and tap again."); }
-      catch (x) { say("I could not use that recording", x.message, true); }
+      catch (x) { say("I could not use that recording", "Try again, or type your note.", true); }
       orb.classList.remove("think");
     };
     rec.start(); orb.classList.add("rec"); level(); starting = false;
@@ -813,7 +847,7 @@ async function startRec() {
     say(f ? `Listening for: ${f.title}` : "Listening", "Tap the orb again when you are done");
     limit = setTimeout(stopRec, 60000);
     if (endWhenReady) stopRec();
-  } catch (x) { starting = false; say("The microphone is not available", x.message, true); }
+  } catch (x) { starting = false; say("The microphone is not available", "Check microphone permissions, or type your note.", true); }
 }
 let heardTo = "";
 function askHeard(text, to) {  // nothing is written until the user has read it and pressed Send
@@ -846,4 +880,8 @@ window.addEventListener("error", e => { let b = $(".fatal"); if (!b) { b = docum
 window.addEventListener("unhandledrejection", e => say("Something went wrong", String(e.reason && e.reason.message || e.reason), true));
 window.addEventListener("hashchange", route);
 window.addEventListener("resize", () => { clearTimeout(window.rz); window.rz = setTimeout(() => { if (!typing()) render(); }, 200); });
+fetch("/static/glossary.json").then(r => r.ok ? r.json() : {}).then(words => {
+  glossary = words && typeof words === "object" ? words : {};
+  if (V) { if (typing()) stale = true; else render(); }
+}).catch(() => {});
 route();

@@ -219,7 +219,7 @@ a { color: inherit; }
   .handoff dl div { padding: 6px 0; }
   .btn { font-size: 15px; padding: 11px 18px; }
   .nav nav a:not(.nav-cta) { display: none; }
-  .nav-cta { padding: 7px 12px; font-size: 14px; }
+  .nav-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 7px 12px; font-size: 14px; }
   .sheet { left: 4vw; right: 4vw; width: auto; top: calc(var(--i) * 150vh + 100vh - 24px); transform: translateY(-100%); padding: 18px 18px 16px; }
   .sheet h2 { font-size: 22px; }
   .sheet p { font-size: 15px; }
