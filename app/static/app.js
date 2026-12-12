@@ -334,7 +334,7 @@ SCENES.capture = () => {
     : `<button class="btn volt big" data-act="fill" ${n || V.sources.length ? "" : "disabled"}>${filled() ? "Update the checklist" : "Fill the checklist"} ${I.arrow}</button>`;
   const left = must.length - have;
   return `<section class="scene capture">
-    <div class="head"><p class="eyebrow">${esc(plain(V.checklist_name || "checklist"))}</p>
+    <div class="head">
       <h2 class="title" contenteditable="plaintext-only" spellcheck="false" data-name>${esc(V.name)}</h2>
       ${V.error && V.stage !== "running" ? `<p class="lede warn">${esc(problemInfo(V.error).title)}.</p>` : ""}
       ${!must.length || !left ? `<p class="lede">${must.length ? "Every photo the checklist needs is here." : "Add what you saw and heard."}</p>` : ""}
@@ -449,10 +449,8 @@ function paintFill() {
   });
   if (root.dataset.head !== m.head) { root.dataset.head = m.head; const h = $("#fh"); h.innerHTML = m.head; h.style.animation = "none"; void h.offsetWidth; h.style.animation = "enter .45s var(--ease) both"; }
   const talk = V.sources.find(s => s.kind === "transcript"), notes = V.sources.length - (talk ? 1 : 0);
-  const voices = talk && talk.roles ? Object.values(talk.roles).map(r => ROLE[r.role] || "Other").join(", ") : "";
   $("#fheard").className = "heard" + (m.known ? " known" : "");
-  $("#fheard").innerHTML = [talk ? `<span><b>Conversation</b> · ${talk.segments.length} lines</span>` : "", voices ? `<span class="who"><b>Voices</b> · ${esc(voices)}</span>` : "",
-    notes ? `<span><b>Notes</b> · ${notes}</span>` : "", !V.photo_order.length ? `<span>No photos in this visit.</span>` : ""].join("");
+  $("#fheard").innerHTML = [!V.photo_order.length ? `<span>No photos in this visit.</span>` : ""].join("");
   root.classList.toggle("done", m.done);
   if (m.done && !root.dataset.done) {
     root.dataset.done = "1";
