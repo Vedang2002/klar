@@ -30,6 +30,7 @@ const kindWord = (k) => KIND_WORD[k] || String(k).replace(/_/g, ' ');
 // ---------- Renderer, scene, camera ----------
 const canvas = document.getElementById('gl');
 const world = document.querySelector('.world');
+const stage = document.querySelector('.stage');
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
 catch (e) { document.body.classList.add('no-gl'); throw new Error('No WebGL here; the sheets still read without the drawing.'); }
@@ -596,6 +597,8 @@ let tracking = 0;
 const followPoint = new THREE.Vector3();
 
 // ---------- Sizing ----------
+let phonePeakFov = 50;
+const phoneFov = s => lerp(50, phonePeakFov, smooth(band(s, 2.2, 2.5)) * (1 - smooth(band(s, 3.2, 3.5))));
 function resize() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
   wide = w > 900;
@@ -603,7 +606,8 @@ function resize() {
   renderer.setPixelRatio(Math.min(devicePixelRatio, wide ? 1.6 : 1.35));
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
-  camera.fov = wide ? 40 : 50;
+  if (!wide) phonePeakFov = clamp(THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(32 / 2)) / camera.aspect)), 50, 68);
+  camera.fov = wide ? 40 : phoneFov(sNow);
   if (wide) camera.setViewOffset(w, h, -w * 0.17, 0, w, h); else { camera.userData.yo = null; camera.clearViewOffset(); }
   camera.updateProjectionMatrix();
   labels.setSize(w, h);
@@ -623,9 +627,10 @@ const N = KEYS.length - 1;
 let sTarget = 0, sNow = 0, worldTop = 0, worldH = 1;
 const bar = document.getElementById('bar');
 const measure = () => { worldTop = world.offsetTop; worldH = world.offsetHeight; readScroll(); };
-const readScroll = () => { sTarget = clamp((scrollY - worldTop) / (worldH - innerHeight)) * N; };
+const readScroll = () => { sTarget = clamp((scrollY - worldTop) / (worldH - stage.clientHeight)) * N; };
 addEventListener('scroll', readScroll, { passive: true });
 addEventListener('resize', measure);
+if (window.ResizeObserver) new ResizeObserver(() => { resize(); measure(); }).observe(stage);
 
 // ---------- One frame ----------
 let t0 = performance.now();
@@ -638,6 +643,10 @@ function update(time, dt) {
   const T = reduce ? 7 : (time - t0) / 1000;
   sNow = reduce ? sTarget : sNow + (sTarget - sNow) * (1 - Math.exp(-dt * 5.5));
   const s = sNow;
+  if (!wide) {
+    const fov = phoneFov(s);
+    if (fov !== camera.fov) { camera.fov = fov; camera.updateProjectionMatrix(); }
+  }
   tracking = reduce ? 0 : smooth(band(s, 2.45, 2.65)) * (1 - smooth(band(s, 3.02, 3.14)));
   const next = tracking > .25 ? -1 : s >= 4.5 && s < 4.62 ? 4 : s >= 3.5 && s < alertAt ? 3 : Math.round(s);
   const alert = smooth(band(s, alertAt, 3.68)) * (1 - smooth(band(s, 3.78, 3.86)));
@@ -905,7 +914,7 @@ if (reduce) { update(performance.now(), 0); render(); }
 // Test hook: jump to a point in the story and draw it at once.
 window.__world = {
   go(s, extraSeconds = 0) {
-    scrollTo({ top: worldTop + (s / N) * (worldH - innerHeight), behavior: 'instant' });
+    scrollTo({ top: worldTop + (s / N) * (worldH - stage.clientHeight), behavior: 'instant' });
     readScroll(); sNow = sTarget;
     clockOffset = 5000 + extraSeconds * 1000;
     update(performance.now() + clockOffset, 0); render();
