@@ -31,6 +31,7 @@ const segment = (name, blockShown = false) => {
   const match = String(name || "").match(/^([A-Z]{2,3}):\s*(.*)$/);
   return match && glossary[match[1]] ? (blockShown ? plain(match[2]) : `${plain(match[1])} · ${plain(match[2])}`) : plain(name);
 };
+const sentence = text => { const s = plain(text).toLocaleLowerCase(); return s.charAt(0).toLocaleUpperCase() + s.slice(1); };
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many || one + "s"}`;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const clock = t => `${Math.floor(t / 60)}:${pad(Math.floor(t % 60))}`;
@@ -143,8 +144,9 @@ function steps() {
   if (!R.vid || !V) { el.innerHTML = ""; return; }
   const ok = filled(), sc = scene(), n = ok ? needs().length : 0;
   const defs = [["capture", "Capture", true], ["fill", "Fill", ok || V.stage === "running"], ["review", "Review", ok], ["handover", "Hand over", ok]];
-  el.innerHTML = defs.map(([k, l, can], i) => `${i ? '<i class="sep"></i>' : ""}<a class="step ${sc === k ? "on" : can ? "can" : ""}" ${can ? `href="#/v/${V.id}/${k}"` : ""}>
-    <b>${pad(i + 1)}</b><span>${l}</span>${k === "review" && n && sc !== k ? `<i class="n">${n}</i>` : ""}</a>`).join("");
+  const current = defs.findIndex(([k]) => k === sc);
+  el.innerHTML = defs.map(([k, l, can], i) => `${i ? '<i class="sep"></i>' : ""}<a class="step ${sc === k ? "on" : can ? "can" : ""} ${i < current ? "done" : ""}" ${can ? `href="#/v/${V.id}/${k}"` : 'aria-disabled="true"'}${sc === k ? ' aria-current="step"' : ""}>
+    <b>${pad(i + 1)}</b><i class="step-tick" aria-hidden="true">✓</i><span>${l}</span>${k === "review" && n && sc !== k ? `<i class="n">${n}</i>` : ""}</a>`).join("");
 }
 function render() {
   stale = false;
@@ -153,7 +155,7 @@ function render() {
   if (sc === "review" && R.a !== "needs" && R.a !== "s") { R.a = needs().length ? "needs" : "s"; R.b = "0"; history.replaceState(null, "", `#/v/${V.id}/review/${R.a}/0`); }
   const key = [sc, R.vid, R.a, R.b].join("/"), same = key === lastKey, sameScene = lastKey.split("/")[0] === sc;
   app.querySelectorAll("[data-keep]").forEach(e => keep[e.dataset.keep] = e.scrollTop);
-  document.body.dataset.scene = sc; lastKey = key;
+  document.body.dataset.scene = sc; document.body.classList.toggle("has-visit", !!R.vid && !!V); lastKey = key;
   steps();
   $(".toplink.tl-proof").classList.toggle("on", sc === "proof");
   $("#vswName").textContent = R.vid && V ? V.name : "Your visits";
@@ -279,7 +281,7 @@ SCENES.capture = () => {
           <div class="lane-h"><h3>Notes and messages</h3><span class="mono">${notes.length + mails.length ? pad(notes.length + mails.length) : "optional"}</span></div>
           ${notes.map(s => `<div class="nt"><p>${esc(s.segments.map(x => x.text).join(" "))}</p>${rm(s.id, "this note")}</div>`).join("")}
           ${mails.map(s => `<div class="nt mail"><p><span class="mono">from the homeowner</span>${esc(s.segments.map(x => x.text).join(" ").slice(0, 220))}${s.segments.map(x => x.text).join(" ").length > 220 ? "…" : ""}</p>${rm(s.id, "this message")}</div>`).join("")}
-          <p class="hintline">Tap the orb and say what you noticed. <button class="link" data-act="type">Or type it.</button> <button class="link" data-act="mail">Paste a message from the homeowner.</button></p>
+          <p class="hintline">Tap the microphone and say what you noticed. <button class="link" data-act="type">Or type it.</button> <button class="link" data-act="mail">Paste a message from the homeowner.</button></p>
         </article>
       </div>
     </div>
@@ -344,7 +346,7 @@ function fillModel() {
     }
   }
   const on = k => st[k].status === "running", secs = V.story ? Math.round(V.story.seconds) : null;
-  const head = V.stage === "error" && !replay ? `That did not finish. <em>Try again.</em>`
+  const head = V.stage === "error" && !replay ? `The checklist could not be completed. <em>Try again.</em>`
     : done ? (secs ? `The checklist filled itself in <em>${secs} seconds.</em>` : `The checklist is <em>filled.</em>`)
     : on("photos") && (on("read") || on("speakers")) ? `Reading <em>${plural(n, "photo")}</em> and the conversation`
     : on("photos") ? `Reading <em>${plural(n, "photo")}</em>` : on("read") || on("speakers") ? `Reading <em>the conversation</em>`
@@ -394,28 +396,32 @@ function count(el, to, animate) {
 SCENES.review = () => {
   const secs = sections(), queue = needs();
   let rail = `<p class="eyebrow">Needs you</p><a class="rl needs ${queue.length ? "" : "clear"} ${R.a === "needs" ? "on" : ""}" href="#/v/${V.id}/review/needs/0">
-    <b>${queue.length ? pad(queue.length) : "✓"}</b><span>${queue.length ? (queue.length === 1 ? "decision" : "decisions") + " to make" : "Nothing to decide"}</span></a>`, block = null;
+    <b>${wide() ? (queue.length ? pad(queue.length) : "✓") : queue.length}</b><span>${wide() ? (queue.length ? (queue.length === 1 ? "decision" : "decisions") + " to make" : "Nothing to decide") : "Decisions to make"}</span></a>`, block = null;
   const si = clamp(+R.b || 0, 0, secs.length - 1);
   secs.forEach((s, i) => {
     const b = s.block;
     if (b !== block) { block = b; rail += `<p class="eyebrow">${esc(plain(s.block))}</p>`; }
     const done = s.fields.filter(f => item(f).status === "filled").length, worst = Math.min(9, ...s.fields.map(attention).filter(a => a >= 0));
-    rail += `<a class="rl ${R.a === "s" && i === si ? "on" : ""}" href="#/v/${V.id}/review/s/${i}"><b>${pad(i + 1)}</b><span>${esc(segment(s.name, wide()))}</span>
-      <span class="c">${worst < 2 ? `<i class="dot ${worst ? "a" : ""}"></i>` : ""}${done}/${s.fields.length}</span></a>`;
+    rail += `<a class="rl ${R.a === "s" && i === si ? "on" : ""}" href="#/v/${V.id}/review/s/${i}"><b>${pad(i + 1)}</b><span>${esc(segment(s.name, true))}</span>
+      <span class="c">${worst < (wide() ? 2 : 9) ? `<i class="dot ${worst === 1 ? "a" : ""}"></i>` : ""}${done}/${s.fields.length}</span></a>`;
   });
   rail = `<nav class="rail" data-keep="rail">${rail}</nav>`;
-  if (R.a === "needs") return `<section class="scene review q">${rail}${queueView(queue, secs)}</section>`;
+  const pos = R.a === "needs" ? (queue.length ? clamp(+R.b || 0, 0, queue.length - 1) + 1 : 0) : si + 1;
+  const switchName = R.a === "needs" ? "Decisions to make" : segment(secs[si]?.name || "", true);
+  const nav = wide() ? rail : `<div class="review-switch"><button class="section-switch" data-act="sections-open" aria-haspopup="dialog"><span>${esc(switchName)}</span><span class="section-position">${pos} / ${R.a === "needs" ? queue.length : secs.length}<i class="chev"></i></span></button></div>
+    <dialog id="sections" aria-labelledby="sections-title"><div class="dlg"><div class="dlg-head"><h3 id="sections-title">Sections</h3><button class="x" data-act="sections-close" aria-label="Close sections">×</button></div>${rail}</div></dialog>`;
+  if (R.a === "needs") return `<section class="scene review q">${nav}${queueView(queue, secs)}</section>`;
   const sec = secs[si], done = sec.fields.filter(f => item(f).status === "filled").length, att = sec.fields.filter(f => attention(f) >= 0).length;
   let sel = sec.fields.find(f => f.id === R.c);
   if (!sel && wide()) sel = sec.fields.find(f => attention(f) >= 0) || sec.fields[0];
   const sigs = sec.all.filter(f => f.type === "Signature").length;
-  const rows = sec.all.map(f => f.type === "Title" ? (short(sec.name).toLowerCase() === f.title.toLowerCase() ? "" : `<p class="grp">${esc(f.title)}</p>`) : f.fillable ? row(f, sel, si) : "").join("");
+  const rows = sec.all.map(f => f.type === "Title" ? (short(sec.name).toLowerCase() === f.title.toLowerCase() ? "" : `<p class="grp">${esc(sentence(f.title))}</p>`) : f.fillable ? row(f, sel, si) : "").join("");
   const prev = si > 0 ? `<a class="btn ghost" href="#/v/${V.id}/review/s/${si - 1}">${I.back} Previous</a>` : queue.length ? `<a class="btn ghost" href="#/v/${V.id}/review/needs/0">${I.back} Decisions</a>` : "<span></span>";
   const next = si < secs.length - 1 ? `<a class="btn volt" href="#/v/${V.id}/review/s/${si + 1}"><span>Next<span class="lg">: ${esc(segment(secs[si + 1].name))}</span></span> ${I.arrow}</a>` : `<a class="btn volt" href="#/v/${V.id}/handover">Hand over ${I.arrow}</a>`;
-  return `<section class="scene review">${rail}
+  return `<section class="scene review">${nav}
     <div class="mid" data-keep="mid"><p class="eyebrow">Section ${si + 1} of ${secs.length} · ${esc(plain(sec.block))}</p><h2>${esc(segment(sec.name, true))}</h2>
-      <p class="sub">${done} of ${sec.fields.length} answered${att ? ` · ${att} need you` : ""}</p>${rows}
-      ${sigs ? `<p class="sig">${I.pen}${plural(sigs, "signature")} left empty. A person signs.</p>` : ""}<div class="pager">${prev}${next}</div></div>
+      <p class="sub"><span class="desktop-sub">${done} of ${sec.fields.length} answered${att ? ` · ${att} need you` : ""}</span><span class="phone-sub">${esc(plain(sec.block))} · ${done} of ${sec.fields.length} answered</span></p>${rows}
+      ${sigs ? `<p class="sig">${I.pen}${plural(sigs, "signature field")} · signed in person</p>` : ""}<div class="pager">${prev}${next}</div></div>
     <aside class="panel ${R.c ? "open" : ""}" data-keep="panel" data-f="${sel ? sel.id : ""}">${sel ? detail(sel) : ""}</aside></section>`;
 };
 let lastShown = "";
@@ -425,23 +431,22 @@ AFTER.review = same => {
   if (panel && shown !== lastShown) panel.classList.add("fresh");
   lastShown = shown;
   if (flashId) { const el = document.getElementById("r-" + flashId); flashId = null; if (el) { el.classList.add("flash"); el.scrollIntoView({block: "nearest"}); } }
-  const on = $(".rail .on"); if (on && !wide()) on.scrollIntoView({inline: "center", block: "nearest"});
 };
 function row(f, sel, si) {
   const it = item(f), ids = f.type === "Image" ? Object.values(it.value || {}).flat() : [];
   const an = it.na ? "Not applicable" : f.type === "Image" ? (ids.length ? `<span class="minis">${ids.slice(0, 5).map(id => `<img loading="lazy" src="${purl(id)}" alt="">`).join("")}${ids.length > 5 ? `<span class="more">+${ids.length - 5}</span>` : ""}</span>` : "") : esc(it.display);
   const hint = it.source === "human" ? "You" : it.status === "conflict" ? plural((it.alternatives || []).length, "answer") : it.status === "needs_human" ? "Check" : it.status === "missing" && an ? "A photo is missing" : "";
-  return `<a class="row ${sel && sel.id === f.id ? "on" : ""}" id="r-${f.id}" href="#/v/${V.id}/review/s/${si}/${f.id}"><i class="m ${it.status} ${f.required ? "req" : ""}"></i><span class="qn">${esc(f.title)}</span>
+  return `<a class="row ${sel && sel.id === f.id ? "on" : ""}" id="r-${f.id}" href="#/v/${V.id}/review/s/${si}/${f.id}"><i class="m ${it.status} ${f.required ? "req" : ""} ${attention(f) >= 0 ? "attention" : ""}"></i><span class="qn">${esc(f.title)}</span>
     <span class="an ${an ? "" : f.required ? "req" : "no"}">${an || (f.required ? (f.type === "Image" ? "No photo yet" : "Missing") : "Not mentioned")}${hint ? `<small>${hint}</small>` : ""}</span></a>`;
 }
 function tagOf(it, f) {
-  return f && f.type === "Image" && it.status === "filled" && it.source !== "human" ? `<span class="tag">placed by the copilot</span>` : it.source === "human" ? `<span class="tag you">set by you</span>` : it.status === "filled" ? `<span class="tag">filled by the copilot · ${Math.round((it.confidence || 0) * 100)}% sure</span>`
+  return f && f.type === "Image" && it.status === "filled" && it.source !== "human" ? `<span class="tag">placed by the copilot</span>` : it.source === "human" ? `<span class="tag you">set by you</span>` : it.status === "filled" ? `<span class="tag">Filled automatically · ${Math.round((it.confidence || 0) * 100)}% confidence</span>`
     : `<span class="tag ${it.status}">${STATUS[it.status].toLowerCase()}</span>`;
 }
 function detail(f) {
   const it = item(f), long = (it.display || "").length > 40;
   const ans = f.type === "Image" ? "" : `<p class="ans ${long ? "long" : ""} ${it.display ? "" : "no"}">${esc(it.display) || (f.required ? "No answer yet" : "Not mentioned")}</p>`;
-  const why = it.note || (it.status === "missing" ? (f.type === "Image" ? "No photo of this was taken." : "Nobody said this during the visit, and no photo shows it.") : "");
+  const why = it.note || (it.status === "missing" ? (f.type === "Image" ? "No photo of this was taken." : "Not covered in the conversation or the photos.") : "");
   return `<button class="close" data-act="close-panel" aria-label="Close">×</button><p class="eyebrow">${esc(segment(f.segment))}</p><h3>${esc(f.title)}</h3>
     ${ans}${tagOf(it, f)}${why ? `<p class="why">${esc(why)}</p>` : ""}${evidence(it, f)}${editor(f, it)}`;
 }
@@ -479,7 +484,7 @@ function controls(f, it) {
     const on = f.type === "Radio" ? [it.value] : (it.value || []);
     return `<div class="opts">${f.options.map(o => `<button class="opt ${on.includes(o.id) ? "on" : ""}" data-act="set" data-f="${f.id}" data-v="${o.id}">${esc(o.text)}</button>`).join("")}</div>`;
   }
-  if (f.type === "Freetext") return `<textarea rows="3" data-text="${f.id}" placeholder="Type the answer, or tap the orb and say it">${esc(it.value || "")}</textarea>
+  if (f.type === "Freetext") return `<textarea rows="3" data-text="${f.id}" placeholder="Type the answer, or tap the microphone and say it">${esc(it.value || "")}</textarea>
     <div class="erow"><button class="btn ink sm" data-act="save" data-f="${f.id}">Save</button></div>`;
   return f.slots.map(s => { const ids = (it.value || {})[s.id] || [];
     return `<div class="slot"><p class="sn">${esc(s.title)}${s.required ? " <i>*</i>" : ""}</p><div class="thumbs">${ids.map(id => { const a = V.photos[id].analysis || {};
@@ -495,24 +500,24 @@ const backing = a => { const said = String(a.from).split(", ").filter(x => !x.st
   return "says " + [n ? plural(n, "photo") : "", ...said].filter(Boolean).join(" and "); };
 function queueView(queue, secs) {
   if (!queue.length) return `<div class="mid"><div class="clear"><span class="orb deco"><span class="core"></span></span><h2>Nothing left to decide.</h2>
-    <p class="lede">${skipped.size ? `You skipped ${plural(skipped.size, "question")}. They stay open in the hand-over.` : "Every answer has its proof. Walk through the checklist, or hand it over."}</p>
+    <p class="lede">${skipped.size ? `You skipped ${plural(skipped.size, "question")}. They stay open in the hand-over.` : "All answers are documented. Review the checklist or hand it over."}</p>
     <div class="cta-row"><a class="btn ghost" href="#/v/${V.id}/review/s/0">Walk through the checklist</a><a class="btn volt" href="#/v/${V.id}/handover">Hand over ${I.arrow}</a></div></div></div>`;
   const i = clamp(+R.b || 0, 0, queue.length - 1), f = queue[i], it = item(f), kind = attention(f);
-  const lead = kind === 0 ? "The sources disagree. Which one is right?" : kind === 1 ? "The copilot found an answer but is not sure of it." : f.type === "Image" ? (it.note || "No photo of this was taken.") : "Nobody said this during the visit.";
+  const lead = kind === 0 ? "The sources disagree. Choose the correct answer." : kind === 1 ? "Suggested answer. Please confirm." : f.type === "Image" ? (it.note || "No photo of this was taken.") : "Not covered during the visit.";
   let left;
   if (kind === 0) left = `<div class="alts">${(it.alternatives || []).map((a, j) => `<button class="alt" data-act="alt" data-f="${f.id}" data-i="${j}"><b>${esc(a.display)}</b><span class="use">use this →</span><span>${esc(backing(a))}</span><span class="tp">${(a.photos || []).slice(0, 4).map(id => `<img src="${purl(id)}" alt="">`).join("")}</span></button>`).join("")}</div>
       <p class="why">${esc(it.note)}</p><p class="sec">Or choose yourself</p>${controls(f, it)}`;
   else if (kind === 1) left = `<p class="ans ${(it.display || "").length > 40 ? "long" : ""}">${esc(it.display)}</p><p class="why">${esc(it.note)}</p>
-      <div class="erow"><button class="btn volt" data-act="confirm" data-f="${f.id}">Yes, that is right</button></div><p class="sec">Or change it</p>${controls(f, it)}`;
+      <div class="erow"><button class="btn volt" data-act="confirm" data-f="${f.id}">Confirm</button></div><p class="sec">Or change it</p>${controls(f, it)}`;
   else left = `${it.note && f.type !== "Image" ? `<p class="why" style="margin:0 0 16px">${esc(it.note)}</p>` : ""}${controls(f, it)}<div class="erow"><button class="link" data-act="na" data-f="${f.id}">Not applicable</button></div>`;
   const at = whereIs(f.id);
   return `<div class="mid" data-keep="mid" data-f="${f.id}">
     <div class="qhead"><p class="eyebrow">Decision ${i + 1} of ${queue.length}</p><span class="tag ${it.status}">${STATUS[it.status].toLowerCase()}</span>
       ${queue.length <= 16 ? `<span class="dots">${queue.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</span>` : ""}</div>
     <h2>${esc(f.title)}</h2><p class="sub">${lead} <a class="link" href="${at}">${esc(segment(f.segment))}</a></p>
-    <div class="qgrid ${f.type === "Image" ? "one" : ""}"><div>${left}</div>${f.type === "Image" ? "" : `<div>${evidence(it, f) || `<p class="sec">Where it comes from</p><p class="why" style="margin:0">Nothing in the photos or the conversation.</p>`}</div>`}</div>
+    <div class="qgrid ${f.type === "Image" ? "one" : ""}"><div>${left}</div>${f.type === "Image" ? "" : `<div>${evidence(it, f) || `<p class="sec">Where it comes from</p><p class="why" style="margin:0">No evidence found.</p>`}</div>`}</div>
     <div class="pager">${i || trail.some(x => x.v === V.id) ? `<button class="btn ghost" data-act="back" data-i="${i}">${I.back} Back</button>` : "<span></span>"}
-      <span class="mono">tap the orb, say the answer, check it, send</span>
+      <span class="mono">tap the microphone, say the answer, check it, send</span>
       <button class="btn ink" data-act="skip" data-f="${f.id}"><span>Skip<span class="lg">${i < queue.length - 1 ? " for now" : " and finish"}</span></span> ${I.arrow}</button></div></div>`;
 }
 
@@ -529,10 +534,10 @@ SCENES.handover = () => {
     <div class="side">
       <div><p class="big">${c.filled || 0}<small> of ${total} answered</small></p>
         <div class="bar"><i style="width:${pct(c.filled)}"></i><i class="c" style="width:${pct(c.conflict)}"></i><i class="a" style="width:${pct(c.needs_human)}"></i></div></div>
-      ${op.length ? `<a class="btn ghost" href="#/v/${V.id}/review/needs/0">${plural(op.length, "thing")} still to decide ${I.arrow}</a>` : ""}
-      <div class="acts"><button class="btn volt" data-act="ask">${op.length ? "Email the homeowner for what is missing" : "Email the homeowner"} ${I.mail}</button>
+      ${op.length ? `<a class="btn ghost" href="#/v/${V.id}/review/needs/0">${plural(op.length, "open decision")} ${I.arrow}</a>` : ""}
+      <div class="acts"><button class="btn volt" data-act="ask">${op.length ? "Ask the homeowner by email" : "Email the homeowner"} ${I.mail}</button>
         <button class="btn ghost" data-act="export">Download the filled checklist ${I.down}</button>
-        <button class="btn ghost" data-act="trace">How this was worked out ${I.list}</button></div>
+        <button class="btn ghost" data-act="trace">Processing log ${I.list}</button></div>
       <div class="trace" id="trace"></div>
     </div></section>`;
 };
@@ -675,6 +680,7 @@ async function newVisit(checklist, named) {
 }
 
 document.addEventListener("click", async e => {
+  if (e.target.closest("#sections .rl")) $("#sections").close();
   const fold = e.target.closest("summary[data-g]");
   if (fold) { e.preventDefault(); groupOpen[V.id + fold.dataset.g] = !fold.parentElement.open; return render(); }
   const row = e.target.closest("a.row");
@@ -692,6 +698,8 @@ document.addEventListener("click", async e => {
     case "upload-checklist": $("#pick").close(); return $("#pickChecklist").click();
     case "close-pick": return $("#pick").close();
     case "mail": return openTyped("mail");
+    case "sections-open": return $("#sections").showModal();
+    case "sections-close": return $("#sections").close();
     case "jump": {
       const lane = $(`#lane-${d.to}`), page = $(".capture");
       if (!lane || !page) return;
@@ -835,16 +843,16 @@ async function startRec() {
     rec.onstop = async () => {
       stream.getTracks().forEach(t => t.stop()); ctx.close(); cancelAnimationFrame(meter); clearTimeout(limit);
       const blob = new Blob(chunks, {type: rec.mimeType}); rec = null; orb.classList.remove("rec"); orb.style.setProperty("--lvl", 0);
-      if (blob.size < 1500) return say("I did not catch that", "Tap the orb, say it, and tap again.");
+      if (blob.size < 1500) return say("I did not catch that", "Tap the microphone, speak, then tap again.");
       orb.classList.add("think"); say("Writing down what you said");
       try { const r = await api(`/api/visits/${V.id}/transcribe`, {method: "POST", headers: {"Content-Type": blob.type || "audio/webm"}, body: blob});
-        if (r.text) askHeard(r.text, to); else say("I did not catch that", "Tap the orb, say it, and tap again."); }
+        if (r.text) askHeard(r.text, to); else say("I did not catch that", "Tap the microphone, speak, then tap again."); }
       catch (x) { say("I could not use that recording", "Try again, or type your note.", true); }
       orb.classList.remove("think");
     };
     rec.start(); orb.classList.add("rec"); level(); starting = false;
     const f = to.startsWith("?field=") && V.fields.find(x => x.id === to.slice(7));
-    say(f ? `Listening for: ${f.title}` : "Listening", "Tap the orb again when you are done");
+    say(f ? `Listening for: ${f.title}` : "Listening", "Tap the microphone again when you are done");
     limit = setTimeout(stopRec, 60000);
     if (endWhenReady) stopRec();
   } catch (x) { starting = false; say("The microphone is not available", "Check microphone permissions, or type your note.", true); }
@@ -853,7 +861,7 @@ let heardTo = "";
 function askHeard(text, to) {  // nothing is written until the user has read it and pressed Send
   const f = to.startsWith("?field=") && V.fields.find(x => x.id === to.slice(7));
   heardTo = to; $("#heardText").value = text; $("#caption").hidden = true;
-  $("#heardFor").textContent = to === "?mode=note" ? "I heard this. Correct it if needed, then send it as a note." : f ? `I heard this. Correct it if needed, then send. You are at: ${f.title}` : "I heard this. Correct it if needed, then send.";
+  $("#heardFor").textContent = to === "?mode=note" ? "Check the text, then save it as a note." : f ? `Check the text, then send. You are at: ${f.title}` : "Check the text, then send.";
   $("#heard").hidden = false;
 }
 $("#heard").addEventListener("submit", async e => {
