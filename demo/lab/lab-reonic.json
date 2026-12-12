@@ -1,0 +1,104 @@
+{
+ "models": {
+  "MODEL_VISION": "gpt-6.1-terra",
+  "MODEL_READ": "gpt-6.1-terra",
+  "MODEL_AUDIT": "gpt-6.1-terra",
+  "MODEL_JUDGE": "gpt-6.1-terra",
+  "MODEL_FAST": "gpt-6-luna"
+ },
+ "visits": [
+  {
+   "visit": "transcript-1",
+   "kind": "reonic",
+   "held_out": false,
+   "accuracy": 0.949,
+   "invented": 0,
+   "counts": {
+    "correct": 37,
+    "missed": 2
+   },
+   "seconds": 18.6,
+   "traps": [],
+   "misses": [
+    {
+     "item_id": "c492d8da-7a50-4054-b0ee-6a3420847abf",
+     "title": "More information about the building",
+     "outcome": "missed"
+    },
+    {
+     "item_id": "1de0a7b5-efbc-484b-8b99-b7894753754a",
+     "title": "Is there a solar thermal system?",
+     "outcome": "missed"
+    }
+   ]
+  },
+  {
+   "visit": "transcript-2",
+   "kind": "reonic",
+   "held_out": false,
+   "accuracy": 1.0,
+   "invented": 0,
+   "counts": {
+    "correct": 39
+   },
+   "seconds": 22.0,
+   "traps": [],
+   "misses": []
+  },
+  {
+   "visit": "transcript-3",
+   "kind": "reonic",
+   "held_out": false,
+   "accuracy": 0.872,
+   "invented": 2,
+   "counts": {
+    "correct": 34,
+    "missed": 3,
+    "invented": 2
+   },
+   "seconds": 17.9,
+   "traps": [],
+   "misses": [
+    {
+     "item_id": "b9ff8b42-c19f-4c29-977e-0a5eaaf41984",
+     "title": "Competing offer received?",
+     "outcome": "missed"
+    },
+    {
+     "item_id": "3a610b58-00e9-4a9f-8250-dfde30075803",
+     "title": "Other customer wishes",
+     "outcome": "missed"
+    },
+    {
+     "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+     "title": "Option for reduced grid fees (§ 14a EnWG)",
+     "outcome": "invented"
+    },
+    {
+     "item_id": "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4",
+     "title": "Connection to the control box",
+     "outcome": "invented"
+    },
+    {
+     "item_id": "bbb6898c-dffd-44d9-8e06-a42e5643d9de",
+     "title": "Meters need merging?",
+     "outcome": "missed"
+    }
+   ]
+  }
+ ],
+ "errors": [],
+ "accuracy": 0.94,
+ "invented": 2,
+ "held_out": {
+  "n": 0,
+  "accuracy": null,
+  "invented": 0
+ },
+ "by_trap": {},
+ "by_trap_strict": {},
+ "trap_names": {},
+ "seconds_avg": 19.5,
+ "at": "2026-12-12 02:39",
+ "usd_avg": 0.04
+}

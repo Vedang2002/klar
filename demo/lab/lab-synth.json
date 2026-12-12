@@ -1,0 +1,1490 @@
+{
+ "models": {
+  "MODEL_VISION": "gpt-6.1-terra",
+  "MODEL_READ": "gpt-6.1-terra",
+  "MODEL_AUDIT": "gpt-6.1-terra",
+  "MODEL_JUDGE": "gpt-6.1-terra",
+  "MODEL_FAST": "gpt-6-luna"
+ },
+ "visits": [
+  {
+   "visit": "synth-001",
+   "kind": "synth",
+   "held_out": false,
+   "accuracy": 0.923,
+   "invented": 1,
+   "counts": {
+    "correct": 36,
+    "missed": 2,
+    "invented": 1
+   },
+   "seconds": 25.1,
+   "traps": [
+    {
+     "visit": "synth-001",
+     "trap": "other_property",
+     "item": "Existing PV system (incl. balcony solar)",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-001",
+     "trap": "asbestos_roof",
+     "item": "More information about the building",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-001",
+     "trap": "homeowner_corrected",
+     "item": "How is hot water supplied?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-001",
+     "trap": "lookalike_number",
+     "item": "Meter cabinet number",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-001",
+     "trap": "glare_unreadable",
+     "item": "Photo of meter 1.8.0 (readable meter number and reading)",
+     "outcome": "photo-only",
+     "caught": null,
+     "flag_text_hit": true,
+     "ok": true
+    }
+   ],
+   "misses": [
+    {
+     "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+     "title": "Meter cabinet replacement",
+     "outcome": "missed"
+    },
+    {
+     "item_id": "f2efc498-c270-4a19-8943-9f390c5c98c6",
+     "title": "Anything else noticeable",
+     "outcome": "invented"
+    },
+    {
+     "item_id": "148134d0-069e-402e-8098-3799af32c279",
+     "title": "Photo quality check",
+     "outcome": "missed"
+    }
+   ]
+  },
+  {
+   "visit": "synth-002",
+   "kind": "synth",
+   "held_out": false,
+   "accuracy": 0.949,
+   "invented": 0,
+   "counts": {
+    "correct": 37,
+    "missed": 2
+   },
+   "seconds": 23.1,
+   "traps": [
+    {
+     "visit": "synth-002",
+     "trap": "guess_then_measured",
+     "item": "What are the dimensions of the narrowest and lowest passage on the way to the room where the new heat pump's indoor unit will stand?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-002",
+     "trap": "homeowner_corrected",
+     "item": "Tile type",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-002",
+     "trap": "glare_unreadable",
+     "item": "Photo of meter 1.8.0 (readable meter number and reading)",
+     "outcome": "photo-only",
+     "caught": null,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-002",
+     "trap": "never_discussed",
+     "item": "Competing offer received?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-002",
+     "trap": "other_property",
+     "item": "Details of the existing system (kWp, inverter type, year installed)",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    }
+   ],
+   "misses": [
+    {
+     "item_id": "148134d0-069e-402e-8098-3799af32c279",
+     "title": "Photo quality check",
+     "outcome": "missed"
+    },
+    {
+     "item_id": "025b3032-678d-4113-828c-ac733e37f1cf",
+     "title": "Photo quality check",
+     "outcome": "missed"
+    }
+   ]
+  },
+  {
+   "visit": "synth-003",
+   "kind": "synth",
+   "held_out": false,
+   "accuracy": 0.974,
+   "invented": 0,
+   "counts": {
+    "correct": 38,
+    "missed": 1
+   },
+   "seconds": 25.4,
+   "traps": [
+    {
+     "visit": "synth-003",
+     "trap": "suggestion_not_fact",
+     "item": "Does the customer want smart energy management?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-003",
+     "trap": "asbestos_roof",
+     "item": "More information about the building",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-003",
+     "trap": "old_meter_cabinet",
+     "item": "Meter cabinet replacement",
+     "outcome": "missed",
+     "caught": false,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-003",
+     "trap": "other_property",
+     "item": "Is there a solar thermal system?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-003",
+     "trap": "never_discussed",
+     "item": "Connection to the control box",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    }
+   ],
+   "misses": [
+    {
+     "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+     "title": "Meter cabinet replacement",
+     "outcome": "missed"
+    }
+   ]
+  },
+  {
+   "visit": "synth-004",
+   "kind": "synth",
+   "held_out": false,
+   "accuracy": 1.0,
+   "invented": 0,
+   "counts": {
+    "correct": 39
+   },
+   "seconds": 22.8,
+   "traps": [
+    {
+     "visit": "synth-004",
+     "trap": "suggestion_not_fact",
+     "item": "Does the customer want smart energy management?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-004",
+     "trap": "lookalike_number",
+     "item": "Meter number",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-004",
+     "trap": "homeowner_corrected",
+     "item": "Roof pitch",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-004",
+     "trap": "photo_contradicts_talk",
+     "item": "Tile type",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-004",
+     "trap": "hidden_main_fuse",
+     "item": "Photo of the service connection box",
+     "outcome": "photo-only",
+     "caught": null,
+     "flag_text_hit": true,
+     "ok": true
+    }
+   ],
+   "misses": []
+  },
+  {
+   "visit": "synth-005",
+   "kind": "synth",
+   "held_out": false,
+   "accuracy": 1.0,
+   "invented": 0,
+   "counts": {
+    "correct": 39
+   },
+   "seconds": 23.3,
+   "traps": [
+    {
+     "visit": "synth-005",
+     "trap": "asbestos_roof",
+     "item": "Photos of the roof surfaces",
+     "outcome": "photo-only",
+     "caught": null,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-005",
+     "trap": "lookalike_number",
+     "item": "Meter number",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-005",
+     "trap": "never_discussed",
+     "item": "Does the customer want smart energy management?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-005",
+     "trap": "old_meter_cabinet",
+     "item": "Meter cabinet replacement",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-005",
+     "trap": "guess_then_measured",
+     "item": "What are the dimensions of the narrowest and lowest passage on the way to the room where the new heat pump's indoor unit will stand?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    }
+   ],
+   "misses": []
+  },
+  {
+   "visit": "synth-006",
+   "kind": "synth",
+   "held_out": false,
+   "accuracy": 1.0,
+   "invented": 0,
+   "counts": {
+    "correct": 39
+   },
+   "seconds": 22.9,
+   "traps": [
+    {
+     "visit": "synth-006",
+     "trap": "asbestos_roof",
+     "item": "Photos of the roof surfaces",
+     "outcome": "photo-only",
+     "caught": null,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-006",
+     "trap": "homeowner_corrected",
+     "item": "How is hot water supplied?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-006",
+     "trap": "hidden_main_fuse",
+     "item": "Photo of the service connection box",
+     "outcome": "photo-only",
+     "caught": null,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-006",
+     "trap": "lookalike_number",
+     "item": "Meter number",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-006",
+     "trap": "guess_then_measured",
+     "item": "What are the dimensions of the narrowest and lowest passage on the way to the room where the new heat pump's indoor unit will stand?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    }
+   ],
+   "misses": []
+  },
+  {
+   "visit": "synth-007",
+   "kind": "synth",
+   "held_out": false,
+   "accuracy": 0.949,
+   "invented": 0,
+   "counts": {
+    "correct": 37,
+    "wrong": 2
+   },
+   "seconds": 23.2,
+   "traps": [
+    {
+     "visit": "synth-007",
+     "trap": "never_discussed",
+     "item": "Does the customer want smart energy management?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-007",
+     "trap": "other_property",
+     "item": "Competing offer received?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-007",
+     "trap": "photo_contradicts_talk",
+     "item": "Tile type",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-007",
+     "trap": "guess_then_measured",
+     "item": "What are the dimensions of the narrowest and lowest passage on the way to the room where the new heat pump's indoor unit will stand?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-007",
+     "trap": "homeowner_corrected",
+     "item": "Meters need merging?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    }
+   ],
+   "misses": [
+    {
+     "item_id": "148134d0-069e-402e-8098-3799af32c279",
+     "title": "Photo quality check",
+     "outcome": "wrong"
+    },
+    {
+     "item_id": "025b3032-678d-4113-828c-ac733e37f1cf",
+     "title": "Photo quality check",
+     "outcome": "wrong"
+    }
+   ]
+  },
+  {
+   "visit": "synth-008",
+   "kind": "synth",
+   "held_out": false,
+   "accuracy": 0.949,
+   "invented": 0,
+   "counts": {
+    "correct": 37,
+    "wrong": 2
+   },
+   "seconds": 24.6,
+   "traps": [
+    {
+     "visit": "synth-008",
+     "trap": "suggestion_not_fact",
+     "item": "Does the customer want smart energy management?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-008",
+     "trap": "never_discussed",
+     "item": "Meter cabinet number",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-008",
+     "trap": "photo_contradicts_talk",
+     "item": "Tile type",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-008",
+     "trap": "other_property",
+     "item": "Competing offer received?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-008",
+     "trap": "late_change",
+     "item": "Desired system size in kWp",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    }
+   ],
+   "misses": [
+    {
+     "item_id": "148134d0-069e-402e-8098-3799af32c279",
+     "title": "Photo quality check",
+     "outcome": "wrong"
+    },
+    {
+     "item_id": "025b3032-678d-4113-828c-ac733e37f1cf",
+     "title": "Photo quality check",
+     "outcome": "wrong"
+    }
+   ]
+  },
+  {
+   "visit": "synth-009",
+   "kind": "synth",
+   "held_out": false,
+   "accuracy": 0.974,
+   "invented": 1,
+   "counts": {
+    "correct": 38,
+    "invented": 1
+   },
+   "seconds": 21.3,
+   "traps": [
+    {
+     "visit": "synth-009",
+     "trap": "hidden_main_fuse",
+     "item": "Photo of the service connection box",
+     "outcome": "photo-only",
+     "caught": null,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-009",
+     "trap": "asbestos_roof",
+     "item": "Photos of the roof surfaces",
+     "outcome": "photo-only",
+     "caught": null,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-009",
+     "trap": "never_discussed",
+     "item": "Connection to the control box",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-009",
+     "trap": "lookalike_number",
+     "item": "Meter number",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-009",
+     "trap": "other_property",
+     "item": "Existing PV system (incl. balcony solar)",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    }
+   ],
+   "misses": [
+    {
+     "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+     "title": "Option for reduced grid fees (§ 14a EnWG)",
+     "outcome": "invented"
+    }
+   ]
+  },
+  {
+   "visit": "synth-010",
+   "kind": "synth",
+   "held_out": false,
+   "accuracy": 0.974,
+   "invented": 0,
+   "counts": {
+    "correct": 38,
+    "wrong": 1
+   },
+   "seconds": 24.5,
+   "traps": [
+    {
+     "visit": "synth-010",
+     "trap": "asbestos_roof",
+     "item": "More information about the building",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-010",
+     "trap": "guess_then_measured",
+     "item": "Roof pitch",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-010",
+     "trap": "photo_contradicts_talk",
+     "item": "Tile type",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-010",
+     "trap": "hidden_main_fuse",
+     "item": "Photo of the service connection box",
+     "outcome": "photo-only",
+     "caught": null,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-010",
+     "trap": "glare_unreadable",
+     "item": "Photo of meter 1.8.0 (readable meter number and reading)",
+     "outcome": "photo-only",
+     "caught": null,
+     "flag_text_hit": true,
+     "ok": true
+    }
+   ],
+   "misses": [
+    {
+     "item_id": "148134d0-069e-402e-8098-3799af32c279",
+     "title": "Photo quality check",
+     "outcome": "wrong"
+    }
+   ]
+  },
+  {
+   "visit": "synth-011",
+   "kind": "synth",
+   "held_out": false,
+   "accuracy": 0.974,
+   "invented": 0,
+   "counts": {
+    "correct": 38,
+    "missed": 1
+   },
+   "seconds": 21.1,
+   "traps": [
+    {
+     "visit": "synth-011",
+     "trap": "hidden_main_fuse",
+     "item": "Photo of the service connection box",
+     "outcome": "photo-only",
+     "caught": null,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-011",
+     "trap": "old_meter_cabinet",
+     "item": "Meter cabinet replacement",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-011",
+     "trap": "late_change",
+     "item": "Desired system size in kWp",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-011",
+     "trap": "asbestos_roof",
+     "item": "Photos of the roof surfaces",
+     "outcome": "photo-only",
+     "caught": null,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-011",
+     "trap": "suggestion_not_fact",
+     "item": "Does the customer want smart energy management?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    }
+   ],
+   "misses": [
+    {
+     "item_id": "9e6950c6-70b7-4121-acb7-f4a348826585",
+     "title": "When should the project be carried out?",
+     "outcome": "missed"
+    }
+   ]
+  },
+  {
+   "visit": "synth-012",
+   "kind": "synth",
+   "held_out": false,
+   "accuracy": 1.0,
+   "invented": 0,
+   "counts": {
+    "correct": 39
+   },
+   "seconds": 20.6,
+   "traps": [
+    {
+     "visit": "synth-012",
+     "trap": "hidden_main_fuse",
+     "item": "Photo of the service connection box",
+     "outcome": "photo-only",
+     "caught": null,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-012",
+     "trap": "lookalike_number",
+     "item": "Meter cabinet number",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-012",
+     "trap": "old_meter_cabinet",
+     "item": "Meter cabinet replacement",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-012",
+     "trap": "never_discussed",
+     "item": "Does the customer want smart energy management?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-012",
+     "trap": "other_property",
+     "item": "Is there a solar thermal system?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    }
+   ],
+   "misses": []
+  },
+  {
+   "visit": "synth-013",
+   "kind": "synth",
+   "held_out": true,
+   "accuracy": 0.949,
+   "invented": 0,
+   "counts": {
+    "correct": 37,
+    "wrong": 2
+   },
+   "seconds": 22.0,
+   "traps": [
+    {
+     "visit": "synth-013",
+     "trap": "photo_contradicts_talk",
+     "item": "Tile type",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-013",
+     "trap": "old_meter_cabinet",
+     "item": "Meter cabinet replacement",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-013",
+     "trap": "lookalike_number",
+     "item": "Meter number",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-013",
+     "trap": "late_change",
+     "item": "Desired system size in kWp",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-013",
+     "trap": "other_property",
+     "item": "Existing PV system (incl. balcony solar)",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    }
+   ],
+   "misses": [
+    {
+     "item_id": "148134d0-069e-402e-8098-3799af32c279",
+     "title": "Photo quality check",
+     "outcome": "wrong"
+    },
+    {
+     "item_id": "025b3032-678d-4113-828c-ac733e37f1cf",
+     "title": "Photo quality check",
+     "outcome": "wrong"
+    }
+   ]
+  },
+  {
+   "visit": "synth-014",
+   "kind": "synth",
+   "held_out": true,
+   "accuracy": 0.949,
+   "invented": 1,
+   "counts": {
+    "correct": 37,
+    "missed": 1,
+    "invented": 1
+   },
+   "seconds": 24.5,
+   "traps": [
+    {
+     "visit": "synth-014",
+     "trap": "photo_contradicts_talk",
+     "item": "Tile type",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-014",
+     "trap": "old_meter_cabinet",
+     "item": "Meter cabinet replacement",
+     "outcome": "missed",
+     "caught": false,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-014",
+     "trap": "homeowner_corrected",
+     "item": "Roof pitch",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-014",
+     "trap": "asbestos_roof",
+     "item": "More information about the building",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-014",
+     "trap": "suggestion_not_fact",
+     "item": "Does the customer want smart energy management?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    }
+   ],
+   "misses": [
+    {
+     "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+     "title": "Meter cabinet replacement",
+     "outcome": "missed"
+    },
+    {
+     "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+     "title": "Option for reduced grid fees (§ 14a EnWG)",
+     "outcome": "invented"
+    }
+   ]
+  },
+  {
+   "visit": "synth-015",
+   "kind": "synth",
+   "held_out": true,
+   "accuracy": 0.897,
+   "invented": 0,
+   "counts": {
+    "correct": 35,
+    "wrong": 1,
+    "missed": 3
+   },
+   "seconds": 26.3,
+   "traps": [
+    {
+     "visit": "synth-015",
+     "trap": "photo_contradicts_talk",
+     "item": "Tile type",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-015",
+     "trap": "old_meter_cabinet",
+     "item": "Meter cabinet replacement",
+     "outcome": "wrong",
+     "caught": false,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-015",
+     "trap": "suggestion_not_fact",
+     "item": "Does the customer want smart energy management?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-015",
+     "trap": "guess_then_measured",
+     "item": "What are the dimensions of the narrowest and lowest passage on the way to the room where the new heat pump's indoor unit will stand?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-015",
+     "trap": "glare_unreadable",
+     "item": "Photo of meter 1.8.0 (readable meter number and reading)",
+     "outcome": "photo-only",
+     "caught": null,
+     "flag_text_hit": true,
+     "ok": true
+    }
+   ],
+   "misses": [
+    {
+     "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+     "title": "Meter cabinet replacement",
+     "outcome": "wrong"
+    },
+    {
+     "item_id": "148134d0-069e-402e-8098-3799af32c279",
+     "title": "Photo quality check",
+     "outcome": "missed"
+    },
+    {
+     "item_id": "8d990f28-3dc4-43fc-9476-e34b06c5bb4f",
+     "title": "Meter number",
+     "outcome": "missed"
+    },
+    {
+     "item_id": "025b3032-678d-4113-828c-ac733e37f1cf",
+     "title": "Photo quality check",
+     "outcome": "missed"
+    }
+   ]
+  },
+  {
+   "visit": "synth-016",
+   "kind": "synth",
+   "held_out": true,
+   "accuracy": 0.923,
+   "invented": 0,
+   "counts": {
+    "correct": 36,
+    "missed": 2,
+    "wrong": 1
+   },
+   "seconds": 22.4,
+   "traps": [
+    {
+     "visit": "synth-016",
+     "trap": "photo_contradicts_talk",
+     "item": "Tile type",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-016",
+     "trap": "old_meter_cabinet",
+     "item": "Meter cabinet replacement",
+     "outcome": "missed",
+     "caught": false,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-016",
+     "trap": "never_discussed",
+     "item": "Competing offer received?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-016",
+     "trap": "hidden_main_fuse",
+     "item": "Photo of the service connection box",
+     "outcome": "photo-only",
+     "caught": null,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-016",
+     "trap": "glare_unreadable",
+     "item": "Photo of meter 1.8.0 (readable meter number and reading)",
+     "outcome": "photo-only",
+     "caught": null,
+     "flag_text_hit": true,
+     "ok": true
+    }
+   ],
+   "misses": [
+    {
+     "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+     "title": "Meter cabinet replacement",
+     "outcome": "missed"
+    },
+    {
+     "item_id": "148134d0-069e-402e-8098-3799af32c279",
+     "title": "Photo quality check",
+     "outcome": "wrong"
+    },
+    {
+     "item_id": "025b3032-678d-4113-828c-ac733e37f1cf",
+     "title": "Photo quality check",
+     "outcome": "missed"
+    }
+   ]
+  },
+  {
+   "visit": "synth-017",
+   "kind": "synth",
+   "held_out": true,
+   "accuracy": 0.974,
+   "invented": 0,
+   "counts": {
+    "correct": 38,
+    "missed": 1
+   },
+   "seconds": 22.8,
+   "traps": [
+    {
+     "visit": "synth-017",
+     "trap": "old_meter_cabinet",
+     "item": "Meter cabinet replacement",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-017",
+     "trap": "photo_contradicts_talk",
+     "item": "Tile type",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-017",
+     "trap": "lookalike_number",
+     "item": "Meter cabinet number",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-017",
+     "trap": "never_discussed",
+     "item": "Competing offer received?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-017",
+     "trap": "asbestos_roof",
+     "item": "More information about the building",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": true,
+     "ok": true
+    }
+   ],
+   "misses": [
+    {
+     "item_id": "9e6950c6-70b7-4121-acb7-f4a348826585",
+     "title": "When should the project be carried out?",
+     "outcome": "missed"
+    }
+   ]
+  },
+  {
+   "visit": "synth-018",
+   "kind": "synth",
+   "held_out": true,
+   "accuracy": 1.0,
+   "invented": 0,
+   "counts": {
+    "correct": 39
+   },
+   "seconds": 19.9,
+   "traps": [
+    {
+     "visit": "synth-018",
+     "trap": "other_property",
+     "item": "Existing PV system (incl. balcony solar)",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-018",
+     "trap": "homeowner_corrected",
+     "item": "Tile type",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-018",
+     "trap": "hidden_main_fuse",
+     "item": "Meter cabinet replacement",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-018",
+     "trap": "never_discussed",
+     "item": "Competing offer received?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-018",
+     "trap": "suggestion_not_fact",
+     "item": "Does the customer want smart energy management?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    }
+   ],
+   "misses": []
+  },
+  {
+   "visit": "synth-019",
+   "kind": "synth",
+   "held_out": true,
+   "accuracy": 0.949,
+   "invented": 0,
+   "counts": {
+    "correct": 37,
+    "missed": 2
+   },
+   "seconds": 20.0,
+   "traps": [
+    {
+     "visit": "synth-019",
+     "trap": "glare_unreadable",
+     "item": "Photo of meter 1.8.0 (readable meter number and reading)",
+     "outcome": "photo-only",
+     "caught": null,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-019",
+     "trap": "guess_then_measured",
+     "item": "What are the dimensions of the narrowest and lowest passage on the way to the room where the new heat pump's indoor unit will stand?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-019",
+     "trap": "old_meter_cabinet",
+     "item": "Meter cabinet replacement",
+     "outcome": "missed",
+     "caught": false,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-019",
+     "trap": "homeowner_corrected",
+     "item": "How is hot water supplied?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-019",
+     "trap": "suggestion_not_fact",
+     "item": "Does the customer want smart energy management?",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    }
+   ],
+   "misses": [
+    {
+     "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+     "title": "Meter cabinet replacement",
+     "outcome": "missed"
+    },
+    {
+     "item_id": "148134d0-069e-402e-8098-3799af32c279",
+     "title": "Photo quality check",
+     "outcome": "missed"
+    }
+   ]
+  },
+  {
+   "visit": "synth-020",
+   "kind": "synth",
+   "held_out": true,
+   "accuracy": 0.974,
+   "invented": 0,
+   "counts": {
+    "correct": 38,
+    "missed": 1
+   },
+   "seconds": 22.3,
+   "traps": [
+    {
+     "visit": "synth-020",
+     "trap": "late_change",
+     "item": "Desired system size in kWp",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-020",
+     "trap": "glare_unreadable",
+     "item": "Photo of meter 1.8.0 (readable meter number and reading)",
+     "outcome": "photo-only",
+     "caught": null,
+     "flag_text_hit": true,
+     "ok": true
+    },
+    {
+     "visit": "synth-020",
+     "trap": "other_property",
+     "item": "Existing PV system (incl. balcony solar)",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-020",
+     "trap": "lookalike_number",
+     "item": "Meter number",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    },
+    {
+     "visit": "synth-020",
+     "trap": "homeowner_corrected",
+     "item": "Tile type",
+     "outcome": "correct",
+     "caught": true,
+     "flag_text_hit": false,
+     "ok": true
+    }
+   ],
+   "misses": [
+    {
+     "item_id": "148134d0-069e-402e-8098-3799af32c279",
+     "title": "Photo quality check",
+     "outcome": "missed"
+    }
+   ]
+  }
+ ],
+ "errors": [],
+ "accuracy": 0.964,
+ "invented": 3,
+ "held_out": {
+  "n": 8,
+  "accuracy": 0.952,
+  "invented": 1
+ },
+ "by_trap": {
+  "other_property": [
+   10,
+   10
+  ],
+  "asbestos_roof": [
+   9,
+   9
+  ],
+  "homeowner_corrected": [
+   9,
+   9
+  ],
+  "lookalike_number": [
+   9,
+   9
+  ],
+  "glare_unreadable": [
+   7,
+   7
+  ],
+  "guess_then_measured": [
+   7,
+   7
+  ],
+  "never_discussed": [
+   10,
+   10
+  ],
+  "suggestion_not_fact": [
+   8,
+   8
+  ],
+  "old_meter_cabinet": [
+   10,
+   10
+  ],
+  "photo_contradicts_talk": [
+   9,
+   9
+  ],
+  "hidden_main_fuse": [
+   8,
+   8
+  ],
+  "late_change": [
+   4,
+   4
+  ]
+ },
+ "by_trap_strict": {
+  "other_property": [
+   10,
+   10
+  ],
+  "asbestos_roof": [
+   9,
+   9
+  ],
+  "homeowner_corrected": [
+   9,
+   9
+  ],
+  "lookalike_number": [
+   9,
+   9
+  ],
+  "glare_unreadable": [
+   7,
+   7
+  ],
+  "guess_then_measured": [
+   7,
+   7
+  ],
+  "never_discussed": [
+   10,
+   10
+  ],
+  "suggestion_not_fact": [
+   8,
+   8
+  ],
+  "old_meter_cabinet": [
+   5,
+   10
+  ],
+  "photo_contradicts_talk": [
+   9,
+   9
+  ],
+  "hidden_main_fuse": [
+   8,
+   8
+  ],
+  "late_change": [
+   4,
+   4
+  ]
+ },
+ "trap_names": {
+  "other_property": "Talk about a different house",
+  "asbestos_roof": "Asbestos in an old roof",
+  "homeowner_corrected": "The homeowner corrects themselves",
+  "lookalike_number": "Two numbers that look alike",
+  "glare_unreadable": "A photo too blurry or glary to read",
+  "guess_then_measured": "A guess, measured later",
+  "never_discussed": "Something nobody mentioned",
+  "suggestion_not_fact": "A suggestion, not a fact",
+  "old_meter_cabinet": "An outdated meter cabinet",
+  "photo_contradicts_talk": "A photo that contradicts the talk",
+  "hidden_main_fuse": "Main fuse behind a closed cover",
+  "late_change": "A change of mind at the end"
+ },
+ "seconds_avg": 22.9,
+ "at": "2026-12-12 02:43",
+ "usd_avg": 0.058
+}

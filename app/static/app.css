@@ -539,3 +539,6 @@ body.nomotion *, body.nomotion *::before, body.nomotion *::after { animation:non
   .proof { grid-template-areas:"head table chart" "stats table fails" }
   .proof .pfail { margin-top:0 } .proof .pchart { align-self:start } .proof .pbars { height:260px }
 }
+.pmore { margin:6px 0 12px } .pmore > summary { cursor:pointer; font-size:14px; color:var(--fg2); list-style:none } .pmore > summary::before { content:"+ "; font-family:var(--mono) } .pmore[open] > summary::before { content:"– " }
+.tv-fold { grid-column:1 / -1; border-top:1.5px solid var(--fg) } .tv-fold > summary { display:flex; justify-content:space-between; gap:16px; padding:16px 0; cursor:pointer; list-style:none; font-size:16px }
+.tv-fold > summary::-webkit-details-marker, .pmore > summary::-webkit-details-marker { display:none } .tv-fold .tv { border-top:0; padding-top:0 }

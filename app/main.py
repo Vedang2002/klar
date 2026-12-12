@@ -172,8 +172,10 @@ def index():
 
 
 def _lab(name: str) -> dict | None:
-    p = config.DATA_DIR / "lab" / "results" / f"lab-{name}.json"
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+    for p in (config.DATA_DIR / "lab" / "results" / f"lab-{name}.json", config.ROOT / "demo" / "lab" / f"lab-{name}.json"):
+        if p.exists():
+            return json.loads(p.read_text(encoding="utf-8"))
+    return None
 
 
 @app.get("/api/lab/synth")
