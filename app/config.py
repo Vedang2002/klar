@@ -58,6 +58,10 @@ TTS_MODEL = os.getenv("TTS_MODEL") or "gpt-4o-mini-tts"
 TTS_VOICE = os.getenv("TTS_VOICE") or "alloy"
 # OpenAI reasoning effort: none | low | medium | high. "none" halves the time per visit with no loss on our test visits.
 REASONING_EFFORT = os.getenv("REASONING_EFFORT") or ("none" if PROVIDER == "openai" else "")
+# Reading a checklist is extraction, not writing: the same visit should give the same answers every run.
+# Sent only where the model takes it (OpenAI without reasoning, Anthropic). Blank = the model's default.
+TEMPERATURE = os.getenv("TEMPERATURE", "0").strip()
+SEED = int(os.getenv("SEED", "7") or 0) or None
 # Reasoning effort per kind of call (none | low | medium | high). Blank = REASONING_EFFORT, and blank there = model default.
 EFFORT = {k: os.getenv(f"EFFORT_{k.upper()}", REASONING_EFFORT) for k in ("vision", "read", "audit", "judge", "fast")}
 # USD per 1M tokens: input, cached input, output. From OpenAI's pricing page on 11 Dec 2026; used only to show what a visit costs.

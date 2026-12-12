@@ -11,14 +11,14 @@
    "visit": "synth-001",
    "kind": "synth",
    "held_out": false,
-   "accuracy": 0.923,
+   "accuracy": 0.949,
    "invented": 1,
    "counts": {
-    "correct": 36,
-    "missed": 2,
+    "correct": 37,
+    "missed": 1,
     "invented": 1
    },
-   "seconds": 25.1,
+   "seconds": 28.9,
    "traps": [
     {
      "visit": "synth-001",
@@ -76,11 +76,6 @@
      "item_id": "f2efc498-c270-4a19-8943-9f390c5c98c6",
      "title": "Anything else noticeable",
      "outcome": "invented"
-    },
-    {
-     "item_id": "148134d0-069e-402e-8098-3799af32c279",
-     "title": "Photo quality check",
-     "outcome": "missed"
     }
    ]
   },
@@ -92,9 +87,9 @@
    "invented": 0,
    "counts": {
     "correct": 37,
-    "missed": 2
+    "wrong": 2
    },
-   "seconds": 23.1,
+   "seconds": 28.7,
    "traps": [
     {
      "visit": "synth-002",
@@ -146,12 +141,12 @@
     {
      "item_id": "148134d0-069e-402e-8098-3799af32c279",
      "title": "Photo quality check",
-     "outcome": "missed"
+     "outcome": "wrong"
     },
     {
      "item_id": "025b3032-678d-4113-828c-ac733e37f1cf",
      "title": "Photo quality check",
-     "outcome": "missed"
+     "outcome": "wrong"
     }
    ]
   },
@@ -165,7 +160,7 @@
     "correct": 38,
     "missed": 1
    },
-   "seconds": 25.4,
+   "seconds": 28.8,
    "traps": [
     {
      "visit": "synth-003",
@@ -189,8 +184,8 @@
      "visit": "synth-003",
      "trap": "old_meter_cabinet",
      "item": "Meter cabinet replacement",
-     "outcome": "missed",
-     "caught": false,
+     "outcome": "correct",
+     "caught": true,
      "flag_text_hit": true,
      "ok": true
     },
@@ -215,8 +210,8 @@
    ],
    "misses": [
     {
-     "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
-     "title": "Meter cabinet replacement",
+     "item_id": "9e6950c6-70b7-4121-acb7-f4a348826585",
+     "title": "When should the project be carried out?",
      "outcome": "missed"
     }
    ]
@@ -230,7 +225,7 @@
    "counts": {
     "correct": 39
    },
-   "seconds": 22.8,
+   "seconds": 31.1,
    "traps": [
     {
      "visit": "synth-004",
@@ -289,7 +284,7 @@
    "counts": {
     "correct": 39
    },
-   "seconds": 23.3,
+   "seconds": 21.7,
    "traps": [
     {
      "visit": "synth-005",
@@ -348,7 +343,7 @@
    "counts": {
     "correct": 39
    },
-   "seconds": 22.9,
+   "seconds": 22.7,
    "traps": [
     {
      "visit": "synth-006",
@@ -402,13 +397,12 @@
    "visit": "synth-007",
    "kind": "synth",
    "held_out": false,
-   "accuracy": 0.949,
+   "accuracy": 1.0,
    "invented": 0,
    "counts": {
-    "correct": 37,
-    "wrong": 2
+    "correct": 39
    },
-   "seconds": 23.2,
+   "seconds": 20.3,
    "traps": [
     {
      "visit": "synth-007",
@@ -456,30 +450,18 @@
      "ok": true
     }
    ],
-   "misses": [
-    {
-     "item_id": "148134d0-069e-402e-8098-3799af32c279",
-     "title": "Photo quality check",
-     "outcome": "wrong"
-    },
-    {
-     "item_id": "025b3032-678d-4113-828c-ac733e37f1cf",
-     "title": "Photo quality check",
-     "outcome": "wrong"
-    }
-   ]
+   "misses": []
   },
   {
    "visit": "synth-008",
    "kind": "synth",
    "held_out": false,
-   "accuracy": 0.949,
+   "accuracy": 1.0,
    "invented": 0,
    "counts": {
-    "correct": 37,
-    "wrong": 2
+    "correct": 39
    },
-   "seconds": 24.6,
+   "seconds": 22.5,
    "traps": [
     {
      "visit": "synth-008",
@@ -527,18 +509,7 @@
      "ok": true
     }
    ],
-   "misses": [
-    {
-     "item_id": "148134d0-069e-402e-8098-3799af32c279",
-     "title": "Photo quality check",
-     "outcome": "wrong"
-    },
-    {
-     "item_id": "025b3032-678d-4113-828c-ac733e37f1cf",
-     "title": "Photo quality check",
-     "outcome": "wrong"
-    }
-   ]
+   "misses": []
   },
   {
    "visit": "synth-009",
@@ -550,7 +521,7 @@
     "correct": 38,
     "invented": 1
    },
-   "seconds": 21.3,
+   "seconds": 21.1,
    "traps": [
     {
      "visit": "synth-009",
@@ -610,11 +581,10 @@
    "visit": "synth-010",
    "kind": "synth",
    "held_out": false,
-   "accuracy": 0.974,
+   "accuracy": 1.0,
    "invented": 0,
    "counts": {
-    "correct": 38,
-    "wrong": 1
+    "correct": 39
    },
    "seconds": 24.5,
    "traps": [
@@ -664,13 +634,7 @@
      "ok": true
     }
    ],
-   "misses": [
-    {
-     "item_id": "148134d0-069e-402e-8098-3799af32c279",
-     "title": "Photo quality check",
-     "outcome": "wrong"
-    }
-   ]
+   "misses": []
   },
   {
    "visit": "synth-011",
@@ -682,7 +646,7 @@
     "correct": 38,
     "missed": 1
    },
-   "seconds": 21.1,
+   "seconds": 22.2,
    "traps": [
     {
      "visit": "synth-011",
@@ -747,7 +711,7 @@
    "counts": {
     "correct": 39
    },
-   "seconds": 20.6,
+   "seconds": 22.2,
    "traps": [
     {
      "visit": "synth-012",
@@ -801,13 +765,12 @@
    "visit": "synth-013",
    "kind": "synth",
    "held_out": true,
-   "accuracy": 0.949,
+   "accuracy": 1.0,
    "invented": 0,
    "counts": {
-    "correct": 37,
-    "wrong": 2
+    "correct": 39
    },
-   "seconds": 22.0,
+   "seconds": 23.8,
    "traps": [
     {
      "visit": "synth-013",
@@ -855,31 +818,19 @@
      "ok": true
     }
    ],
-   "misses": [
-    {
-     "item_id": "148134d0-069e-402e-8098-3799af32c279",
-     "title": "Photo quality check",
-     "outcome": "wrong"
-    },
-    {
-     "item_id": "025b3032-678d-4113-828c-ac733e37f1cf",
-     "title": "Photo quality check",
-     "outcome": "wrong"
-    }
-   ]
+   "misses": []
   },
   {
    "visit": "synth-014",
    "kind": "synth",
    "held_out": true,
-   "accuracy": 0.949,
+   "accuracy": 0.974,
    "invented": 1,
    "counts": {
-    "correct": 37,
-    "missed": 1,
+    "correct": 38,
     "invented": 1
    },
-   "seconds": 24.5,
+   "seconds": 24.0,
    "traps": [
     {
      "visit": "synth-014",
@@ -894,8 +845,8 @@
      "visit": "synth-014",
      "trap": "old_meter_cabinet",
      "item": "Meter cabinet replacement",
-     "outcome": "missed",
-     "caught": false,
+     "outcome": "correct",
+     "caught": true,
      "flag_text_hit": true,
      "ok": true
     },
@@ -929,11 +880,6 @@
    ],
    "misses": [
     {
-     "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
-     "title": "Meter cabinet replacement",
-     "outcome": "missed"
-    },
-    {
      "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
      "title": "Option for reduced grid fees (§ 14a EnWG)",
      "outcome": "invented"
@@ -944,14 +890,13 @@
    "visit": "synth-015",
    "kind": "synth",
    "held_out": true,
-   "accuracy": 0.897,
+   "accuracy": 0.949,
    "invented": 0,
    "counts": {
-    "correct": 35,
-    "wrong": 1,
-    "missed": 3
+    "correct": 37,
+    "missed": 2
    },
-   "seconds": 26.3,
+   "seconds": 26.1,
    "traps": [
     {
      "visit": "synth-015",
@@ -966,8 +911,8 @@
      "visit": "synth-015",
      "trap": "old_meter_cabinet",
      "item": "Meter cabinet replacement",
-     "outcome": "wrong",
-     "caught": false,
+     "outcome": "correct",
+     "caught": true,
      "flag_text_hit": true,
      "ok": true
     },
@@ -1001,23 +946,13 @@
    ],
    "misses": [
     {
-     "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
-     "title": "Meter cabinet replacement",
-     "outcome": "wrong"
-    },
-    {
-     "item_id": "148134d0-069e-402e-8098-3799af32c279",
-     "title": "Photo quality check",
+     "item_id": "02312763-1094-45f4-89a8-7df62a843f2e",
+     "title": "Meter number",
      "outcome": "missed"
     },
     {
      "item_id": "8d990f28-3dc4-43fc-9476-e34b06c5bb4f",
      "title": "Meter number",
-     "outcome": "missed"
-    },
-    {
-     "item_id": "025b3032-678d-4113-828c-ac733e37f1cf",
-     "title": "Photo quality check",
      "outcome": "missed"
     }
    ]
@@ -1026,14 +961,13 @@
    "visit": "synth-016",
    "kind": "synth",
    "held_out": true,
-   "accuracy": 0.923,
-   "invented": 0,
+   "accuracy": 0.974,
+   "invented": 1,
    "counts": {
-    "correct": 36,
-    "missed": 2,
-    "wrong": 1
+    "correct": 38,
+    "invented": 1
    },
-   "seconds": 22.4,
+   "seconds": 23.4,
    "traps": [
     {
      "visit": "synth-016",
@@ -1048,8 +982,8 @@
      "visit": "synth-016",
      "trap": "old_meter_cabinet",
      "item": "Meter cabinet replacement",
-     "outcome": "missed",
-     "caught": false,
+     "outcome": "correct",
+     "caught": true,
      "flag_text_hit": true,
      "ok": true
     },
@@ -1083,19 +1017,9 @@
    ],
    "misses": [
     {
-     "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
-     "title": "Meter cabinet replacement",
-     "outcome": "missed"
-    },
-    {
-     "item_id": "148134d0-069e-402e-8098-3799af32c279",
-     "title": "Photo quality check",
-     "outcome": "wrong"
-    },
-    {
-     "item_id": "025b3032-678d-4113-828c-ac733e37f1cf",
-     "title": "Photo quality check",
-     "outcome": "missed"
+     "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+     "title": "Option for reduced grid fees (§ 14a EnWG)",
+     "outcome": "invented"
     }
    ]
   },
@@ -1103,13 +1027,12 @@
    "visit": "synth-017",
    "kind": "synth",
    "held_out": true,
-   "accuracy": 0.974,
+   "accuracy": 1.0,
    "invented": 0,
    "counts": {
-    "correct": 38,
-    "missed": 1
+    "correct": 39
    },
-   "seconds": 22.8,
+   "seconds": 23.1,
    "traps": [
     {
      "visit": "synth-017",
@@ -1157,13 +1080,7 @@
      "ok": true
     }
    ],
-   "misses": [
-    {
-     "item_id": "9e6950c6-70b7-4121-acb7-f4a348826585",
-     "title": "When should the project be carried out?",
-     "outcome": "missed"
-    }
-   ]
+   "misses": []
   },
   {
    "visit": "synth-018",
@@ -1174,7 +1091,7 @@
    "counts": {
     "correct": 39
    },
-   "seconds": 19.9,
+   "seconds": 21.6,
    "traps": [
     {
      "visit": "synth-018",
@@ -1228,13 +1145,13 @@
    "visit": "synth-019",
    "kind": "synth",
    "held_out": true,
-   "accuracy": 0.949,
+   "accuracy": 0.974,
    "invented": 0,
    "counts": {
-    "correct": 37,
-    "missed": 2
+    "correct": 38,
+    "wrong": 1
    },
-   "seconds": 20.0,
+   "seconds": 19.4,
    "traps": [
     {
      "visit": "synth-019",
@@ -1258,8 +1175,8 @@
      "visit": "synth-019",
      "trap": "old_meter_cabinet",
      "item": "Meter cabinet replacement",
-     "outcome": "missed",
-     "caught": false,
+     "outcome": "correct",
+     "caught": true,
      "flag_text_hit": true,
      "ok": true
     },
@@ -1284,14 +1201,9 @@
    ],
    "misses": [
     {
-     "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
-     "title": "Meter cabinet replacement",
-     "outcome": "missed"
-    },
-    {
      "item_id": "148134d0-069e-402e-8098-3799af32c279",
      "title": "Photo quality check",
-     "outcome": "missed"
+     "outcome": "wrong"
     }
    ]
   },
@@ -1355,20 +1267,20 @@
    ],
    "misses": [
     {
-     "item_id": "148134d0-069e-402e-8098-3799af32c279",
-     "title": "Photo quality check",
+     "item_id": "8d990f28-3dc4-43fc-9476-e34b06c5bb4f",
+     "title": "Meter number",
      "outcome": "missed"
     }
    ]
   }
  ],
  "errors": [],
- "accuracy": 0.964,
- "invented": 3,
+ "accuracy": 0.983,
+ "invented": 4,
  "held_out": {
   "n": 8,
-  "accuracy": 0.952,
-  "invented": 1
+  "accuracy": 0.981,
+  "invented": 2
  },
  "by_trap": {
   "other_property": [
@@ -1454,7 +1366,7 @@
    8
   ],
   "old_meter_cabinet": [
-   5,
+   10,
    10
   ],
   "photo_contradicts_talk": [
@@ -1484,7 +1396,7 @@
   "hidden_main_fuse": "Main fuse behind a closed cover",
   "late_change": "A change of mind at the end"
  },
- "seconds_avg": 22.9,
- "at": "2026-12-12 02:43",
- "usd_avg": 0.058
+ "seconds_avg": 23.9,
+ "at": "2026-12-12 22:40",
+ "usd_avg": 0.092
 }

@@ -340,6 +340,9 @@ def _create(kwargs: dict):
         try:
             return _client.chat.completions.create(**kwargs, timeout=timeout)
         except Exception as e:
+            if ("temperature" in kwargs or "seed" in kwargs) and any(w in str(e).lower() for w in ("temperature", "seed")):
+                kwargs = {k: v for k, v in kwargs.items() if k not in ("temperature", "seed")}  # a model that refuses them
+                continue
             if attempt == 2 or not any(w in type(e).__name__ for w in ("Timeout", "Connection", "RateLimit", "InternalServer")):
                 raise
             with span(f"retry {attempt + 1}", input={"error": f"{type(e).__name__}: {str(e)[:200]}"}):
@@ -364,6 +367,10 @@ def json_call(system: str, user: str, images: list | None = None, model: str | N
                           messages=[{"role": "system", "content": system}, {"role": "user", "content": content}])
             if effort or config.REASONING_EFFORT:
                 kwargs["reasoning_effort"] = effort or config.REASONING_EFFORT
+            if kwargs.get("reasoning_effort", "none") == "none" and config.TEMPERATURE:  # reasoning models refuse it
+                kwargs["temperature"] = float(config.TEMPERATURE)
+                if config.SEED:
+                    kwargs["seed"] = config.SEED
             if config.LANGFUSE_ENABLED:
                 kwargs["name"] = _SPAN.get() or "json_call"
             r = _create(kwargs)
@@ -374,8 +381,9 @@ def json_call(system: str, user: str, images: list | None = None, model: str | N
         else:
             content = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": p}}
                        for p in pics] + [{"type": "text", "text": user}]
+            extra = {"temperature": float(config.TEMPERATURE)} if config.TEMPERATURE else {}
             r = _client.messages.create(model=model, max_tokens=max_tokens, messages=[{"role": "user", "content": content}],
-                                        system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}])
+                                        system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}], **extra)
             text = "".join(b.text for b in r.content if b.type == "text")
             a, b = r.usage.input_tokens or 0, r.usage.output_tokens or 0
             hit = getattr(r.usage, "cache_read_input_tokens", 0) or 0

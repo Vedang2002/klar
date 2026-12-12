@@ -209,7 +209,7 @@ assert it("F13")["display"] == "Frankfurt pan tile" and {e["type"] for e in it("
 assert it("F14")["status"] == "filled"                                                  # the new tile photo found its slot
 q = it("F46")                                                                            # the checklist's own photo quality check
 assert q["status"] == "needs_human" and q["display"] == "No distracting reflections, No fingers, shadows or other objects in the picture", q
-assert "P02 (too dark)" in q["note"] and "only one photo per subject" in q["note"] and q["evidence"][0]["photo"] == pids[1]
+assert "P02 (too dark)" in q["note"] and "only one photo of: " in q["note"] and q["evidence"][0]["photo"] == pids[1]
 assert it("F55")["status"] == "missing" and it("F18")["source"] == "human" and calls["quality"] == 1   # mapped once per checklist
 assert calls["photo"] - before["photo"] == 1 and calls["roles"] == before["roles"]      # only the new photo was read
 assert calls["conversation"] - before["conversation"] == 1                              # only the voice note was read, in one call

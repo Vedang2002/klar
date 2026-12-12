@@ -27,6 +27,10 @@ Rules:
 - A slot that asks for one specific detail (a nameplate, a meter number and reading, a close-up of one tile, a
   document) fits only if that detail is the main subject AND can be recognised or read. A wide shot of the
   boiler is not a nameplate photo; a cabinet shot is not a meter reading photo.
+- Exception: a close-up clearly TAKEN FOR such a slot (the meter, the nameplate or the label fills the frame) whose
+  detail cannot be read because of glare, reflection, blur or darkness still goes in that slot: propose it with
+  confidence 0.6 to 0.8, name the problem in "quality_issues", and set "usable" to false. The consultant must see
+  that this photo has to be taken again, not that it is missing.
 - A slot that asks for something open or closed fits only if it is in that state.
 - A consultant photographs what the checklist needs. If a photo plausibly documents a slot but you cannot be
   sure (an outdoor spot, a room, a wall), propose the slot with an honest confidence of 0.5 to 0.7.
@@ -44,6 +48,9 @@ Rules:
     not in the photo. Do not answer fields about the quality of the photos.
   - Choice fields: the option text copied exactly. Confidence below 0.6 if a planner should double-check.
   - Do not pick an option that only expresses doubt ("not sure", "unknown"): leave the field out instead.
+  - A field asking whether the meter cabinet must be replaced is a technical judgement: when a photo plainly shows
+    an old cabinet (wooden board, screw-in porcelain fuses, no free meter space), answer "Yes" with confidence 0.5
+    so a person confirms it. A modern cabinet on a photo is no reason to answer "No".
 - Look at sharpness before anything else. If edges are smeared in one direction (the camera moved) or nothing is
   in focus, say "blurry" and set "usable" to false, whatever the photo seems to show.
 - An accidental photo (the photographer's feet or legs, a floor, a ceiling, a pocket, a sweep taken while walking)

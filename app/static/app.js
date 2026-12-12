@@ -148,11 +148,7 @@ async function route() {
   if (R.q.all !== undefined) onlyLeft = false;  // ?all: the whole photo list, for a link or a screenshot
   if (R.vid !== prev.vid) { clearFilling(); V = null; seenVisitProblem = ""; loadFailed = false; openFlag = null; skipped.clear(); clearTimeout(poll); document.body.classList.remove("running"); }
   try {
-    if (R.scene === "home") {  // no page in between: straight into the visit you were on, else the latest filled one
-      LIST = await api("/api/visits");
-      const last = localStorage.getItem("svc.last"), to = LIST.find(v => v.id === last) || LIST.find(v => v.counts && v.counts.filled != null) || LIST[0];
-      if (to) return go(`#/v/${to.id}/capture`, true);  // opening the app starts at step 01, not wherever the last visit was
-    }
+    if (R.scene === "home") LIST = await api("/api/visits");  // opening the app: start a new visit, or pick one from the history
     if (R.vid) localStorage.setItem("svc.last", R.vid);
     if ($("#visits").open) $("#visits").close();
     if (R.scene === "proof") [EVAL, LAB] = await Promise.all([api("/api/eval"), api("/api/lab").catch(() => null)]);
@@ -252,18 +248,23 @@ const SCENES = {loading: () => ""}, AFTER = {};
 
 /* ---------- home ---------- */
 SCENES.home = () => `<section class="scene home0"><div>
-    <p class="eyebrow">No visits yet</p>
-    <h1>Start your first visit.</h1>
+    <p class="eyebrow">${LIST.length ? "New site visit" : "No visits yet"}</p>
+    <h1>${LIST.length ? "Start a new visit." : "Start your first visit."}</h1>
     <div class="cta-row"><button class="btn volt big" data-act="new">Start a visit ${I.arrow}</button><button class="link" data-act="new-with">Use a different checklist</button></div>
+    ${LIST.length ? `<details class="plg history" ${localStorage.getItem("svc.hist") === "1" ? "open" : ""}><summary><span class="chev"></span><span>Earlier visits</span><span class="mono">${LIST.length}</span></summary>${visitRows()}</details>` : ""}
   </div></section>`;
+document.addEventListener("toggle", e => { if (e.target.matches && e.target.matches("details.history")) localStorage.setItem("svc.hist", e.target.open ? "1" : ""); }, true);  // the history stays folded or open as you left it
 function visitRows() {  // filled visits first, empty ones at the end
   const rank = v => v.counts && v.counts.filled != null ? 0 : 1;
-  return [...LIST].sort((a, b) => rank(a) - rank(b)).map(v => {
+  const rows = [...LIST].sort((a, b) => rank(a) - rank(b)).map(v => {
     const c = v.counts || {}, att = v.to_decide || 0;
     const meta = v.stage === "running" ? "Filling now" : c.filled != null ? `${c.filled} answered · ${att ? `<i>${att} to decide</i>` : "<b>nothing left to decide</b>"}` : `${plural(v.photos, "photo")} · not filled yet`;
     return `<a class="vp ${v.id === R.vid ? "on" : ""}" href="#/v/${v.id}"><span class="nm">${esc(v.name)}</span>
       <span class="mt">${meta} · ${ago(v.updated)}</span><button class="del" data-act="del" data-id="${v.id}" aria-label="Delete this visit">×</button></a>`;
-  }).join("") || `<p class="none">No visits yet.</p>`;
+  });
+  if (!rows.length) return `<p class="none">No visits yet.</p>`;
+  if (rows.length <= 4) return rows.join("");  // a short list stays whole; a long one keeps the first three and folds the rest
+  return rows.slice(0, 3).join("") + `<details class="plg vmore"><summary><span class="chev"></span><span>More visits</span><span class="mono">${rows.length - 3}</span></summary>${rows.slice(3).join("")}</details>`;
 }
 async function openVisits() {
   try { LIST = await api("/api/visits"); } catch (e) { return fail(e, NO_CONNECTION, openVisits); }
@@ -304,6 +305,7 @@ async function removed(r, what) {
 let covered = null, lit = {}, onlyLeft = true;  // the photo list shows what is still to take, or everything
 let hintFor = null;  // the one row whose "how to take it" hint is open
 const groupOpen = {};  // sections of the photo list the user folded or unfolded
+const kept = new Set();  // sections shown with something to do: they stay listed and open after their last photo lands
 SCENES.capture = () => {
   const talk = V.sources.filter(s => s.kind === "transcript"), notes = V.sources.filter(s => s.kind === "voice_note"), mails = V.sources.filter(s => s.kind === "message");
   const n = V.photo_order.length, list = shots(), must = list.filter(x => x.s.required && x.state !== "na"), have = must.filter(x => x.ids.length).length;
@@ -316,11 +318,13 @@ SCENES.capture = () => {
       <button class="plt" data-act="hint" data-s="${x.s.id}"><b>${esc(x.s.title)}</b>${x.why ? `<small>${esc(x.why)}</small>` : hintFor === x.s.id && x.hint ? `<small>${esc(x.hint)}</small>` : ""}</button>
       ${x.ids.length ? `<span class="minis">${x.ids.slice(0, 3).map(mini).join("")}${x.ids.length > 3 ? `<span class="more">+${x.ids.length - 3}</span>` : ""}</span>` : x.state === "optional" ? `<span class="mono">optional</span>` : ""}
       <button class="cam" data-act="photos" data-slot="${x.s.id}" aria-label="Add a photo: ${esc(x.s.title)}">${I.cam}</button></div>`;
-  const rows = [...new Set(showing.map(x => x.f.group))].map(g => {
+  const groups = [...new Set(list.filter(x => showing.includes(x) || kept.has(V.id + x.f.group)).map(x => x.f.group))];
+  const rows = groups.map(g => {
     const mine = list.filter(y => y.f.group === g), req = mine.filter(y => y.s.required), busy = mine.some(y => ["need", "retake", "check"].includes(y.state));
-    const open = groupOpen[V.id + g] ?? busy;  // sections with something to do start open, finished ones folded
+    if (busy) kept.add(V.id + g);
+    const open = groupOpen[V.id + g] ?? (busy || kept.has(V.id + g));  // sections with something to do start open, finished ones folded
     return `<details class="plg ${busy ? "" : "fine"}" ${open ? "open" : ""}><summary data-g="${g}"><span class="chev"></span><span class="gn">${esc(segment(mine[0].f.segment))}</span>
-      <span class="mono">${req.length ? `${req.filter(y => y.ids.length).length}/${req.length}` : "optional"}</span></summary>${showing.filter(y => y.f.group === g).map(line).join("")}</details>`;
+      <span class="mono">${req.length ? `${req.filter(y => y.ids.length).length}/${req.length}` : "optional"}</span></summary>${mine.map(line).join("")}</details>`;
   }).join("") || `<p class="hintline">This checklist asks for no photos.</p>`;
   const tray = (title, ids, extra, showCount = true) => ids.length || extra ? `<div class="tray"><p class="plh"><span>${title}</span>${showCount ? `<span class="mono">${ids.length + (extra || 0)}</span>` : ""}</p>
       <div class="pgrid">${ids.map(id => `<button class="pt ${V.photos[id].analysis ? "" : "up"}" data-photo="${id}"><img loading="lazy" src="${purl(id)}" alt=""></button>`).join("")}${Array.from({length: extra || 0}, () => `<div class="pt up"></div>`).join("")}</div></div>` : "";
@@ -860,7 +864,7 @@ document.addEventListener("click", async e => {
     case "left": onlyLeft = !!d.v; return render();
     case "hint": hintFor = hintFor === d.s ? null : d.s; return render();
     case "del": e.preventDefault(); if (confirm("Delete this visit and its photos?")) { try { await api(`/api/visits/${d.id}`, {method: "DELETE"}); } catch (x) { return fail(x); }
-      if (d.id === R.vid) { localStorage.removeItem("svc.last"); go("#/"); } if ($("#visits").open) openVisits(); } return;
+      if (d.id === R.vid) { localStorage.removeItem("svc.last"); go("#/"); } else if (R.scene === "home") route(); if ($("#visits").open) openVisits(); } return;
     case "photos": { const pick = $("#pickPhotos"); pick.dataset.slot = d.slot || "";
       if (d.slot && scene() === "capture" && !wide()) pick.setAttribute("capture", "environment"); else pick.removeAttribute("capture");  // on the phone: straight to the camera
       return pick.click(); }

@@ -36,6 +36,11 @@ Rules:
 - Quotes must be copied word for word from the cited line. They are checked by code.
 - Tell apart what HAS happened from what is planned, wished or expected. "I'm getting more offers" means none
   has been received yet. Something a relative, neighbour or friend did or received is not the customer's.
+- The other side of that rule: when the conversation DISCUSSES a yes/no field's topic and makes clear that it does
+  not apply to this customer or house, answer "No" with the quote that shows it (basis "inferred" if it follows
+  rather than being said): it is only wished or planned, it belongs to a neighbour or another building, the idea
+  was turned down, the system on the roof is a different kind (solar thermal is not PV), or it is plainly denied
+  ("no, just the one"). Leave a yes/no field out only when its topic never came up.
 - Answer exactly what the field asks. A related fact is not an answer: a count of meter slots is not a cabinet
   number, a wish for something is not the existence of it. If the field's own question was not answered, leave
   the field out or return null with a note.

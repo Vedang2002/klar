@@ -524,10 +524,28 @@ def contradictions(vid: str, run_id: int) -> int:
         if it.get("source") != "human" and it.get("value") is not None and it.get("status") != "conflict" and ev and all(
                 e["type"] in SAID for e in ev):
             said[f["alias"]] = (f, it, ev)
-    if not pics or not said:
+    # the other direction: a photo answered the field, and someone said something about it that fits no option
+    # ("no tank, just a small heater under the sink"). Those words were never an answer, so nothing compared them.
+    heard = {}
+    for f in (f for g in cl.groups(comp) for f in g):
+        it = st["items"].get(f["id"]) or {}
+        if f["alias"] in said or it.get("source") == "human" or it.get("value") is None or it.get("status") == "conflict":
+            continue
+        if not any(e["type"] == "photo" for e in it.get("evidence", [])):
+            continue
+        words = [e for src in (st.get("candidates") or {}).get("text", {}).values() for c in [src.get(f["id"])]
+                 if c and c.get("value") is None and not c.get("audited")
+                 for e in c.get("evidence", []) if e.get("type") in SAID and e.get("quote")]
+        if words:
+            heard[f["alias"]] = (f, it, words)
+    if not pics or not (said or heard):
         return 0
     cases = "\n".join(f'{cl.describe(f)}\n    answer: {json.dumps(it["display"], ensure_ascii=False)}, based on: '
                       + " / ".join(json.dumps(e.get("quote", ""), ensure_ascii=False) for e in ev)[:400] for f, it, ev in said.values())
+    if heard:
+        cases += "\n\nAnswers a photo gave, and what someone SAID about the same thing (a contradiction counts the same way):\n" + "\n".join(
+            f'{cl.describe(f)}\n    answer from the photos: {json.dumps(it["display"], ensure_ascii=False)}; said: '
+            + " / ".join(json.dumps(e["quote"], ensure_ascii=False) for e in ws)[:400] for f, it, ws in heard.values())
     key, cached, meta = _key([cases, pics]), st.get("contra") or {}, {}
     if cached.get("key") == key:
         found = cached["found"]
@@ -545,6 +563,17 @@ def contradictions(vid: str, run_id: int) -> int:
     by_alias, hits = {p["alias"]: p["id"] for p in everyone}, {}
     for x in found:
         alias, pid = str(x.get("field", "")).strip().upper(), by_alias.get(str(x.get("photo", "")).strip().upper())
+        if alias in heard and pid and alias not in hits:  # the photo's answer stands as one side, the words as the other
+            f, it, ws = heard[alias]
+            shows, w = str(x.get("shows") or "something else").strip()[:160], ws[0]
+            who = SAID.get(w["type"], "someone").replace("a message from the homeowner", "the homeowner's message")
+            hits[alias] = {**it, "status": "conflict",
+                           "alternatives": [{"value": it["value"], "display": it["display"], "from": f'photo {str(x["photo"]).upper()}',
+                                             "confidence": it["confidence"], "photos": [pid]}],
+                           "note": f'In {who}: "{w["quote"][:200]}". Photo {str(x["photo"]).upper()} shows {shows}. '
+                                   "Decide which is right.",
+                           "evidence": it["evidence"] + ws}
+            continue
         if alias not in said or not pid or alias in hits:
             continue
         f, it, ev = said[alias]
@@ -557,11 +586,11 @@ def contradictions(vid: str, run_id: int) -> int:
                        "evidence": it["evidence"] + [{"type": "photo", "photo": pid, "note": shows}]}
     with visits.edit(vid) as s2:
         for alias, item in hits.items():
-            fid = said[alias][0]["id"]
+            fid = (said.get(alias) or heard[alias])[0]["id"]
             if (s2["items"].get(fid) or {}).get("source") != "human":
                 s2["items"][fid] = item
     store.log_step(run_id, "contradictions", "photos against what was said",
-                   {"checked": len(said), "found": [said[a][0]["title"] for a in hits], **meta})
+                   {"checked": len(said) + len(heard), "found": [(said.get(a) or heard[a])[0]["title"] for a in hits], **meta})
     return len(hits)
 
 
@@ -654,8 +683,11 @@ def photo_quality(vid: str, run_id: int | None) -> str:
         for o in f["options"]:
             req = needs.get(o["id"], "other")
             if req == "angles":
-                ok = any(len([i for i in pids if not st["photos"][i]["duplicate_of"]]) > 1 for pids in placed.values())
-                bad = [] if ok else ["only one photo per subject"]
+                # two photos of a subject do not prove two angles: code cannot see that, a person ticks it
+                one = [sid for sid, pids in placed.items() if len([i for i in pids if not st["photos"][i]["duplicate_of"]]) < 2]
+                title = {s["id"]: s["title"] for _, s in comp["slots"].values()}
+                bad = ["only one photo of: " + ", ".join(dict.fromkeys(title.get(s, s) for s in one))] if one else [
+                    "whether the photos show different angles is for you to judge"]
             elif req in QUALITY:
                 bad = [f'{p["alias"]} ({i})' for p in scope for i in (p["analysis"] or {}).get("issues", [])
                        if any(w in i.lower() for w in QUALITY[req])]

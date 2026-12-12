@@ -12,6 +12,13 @@ Reply with one JSON object:
   will be connected, whether to apply for something) are answered by what was decided or agreed in the
   conversation, by the customer or by the consultant: "Then module one", "no second meter", "it connects via
   EEBUS, no relay" are supported answers to those fields.
+- A "No" is supported when the cited lines discuss exactly this question and show it does not apply here: it is
+  only wished or planned, it is someone else's, it was turned down, it is a different kind of thing, or it is
+  plainly denied. A wish cited for a "No" to "does it exist / was it received" SUPPORTS the "No".
+- A choice field where what was said matches NONE of the options word for word, and picking one is your own
+  classification that an expert could dispute (an end-of-terrace house when the options are detached,
+  semi-detached and apartment; a "flat-ish" roof when the options are flat and pitched), is "weak", not
+  "supported": a person confirms it in one tap.
 - weak: plausible, but a careful planner would double-check: a rough guess, or an indirect inference.
 - corrected: the cited lines do answer the field's question, but not the way it was proposed: the wrong one of
   two numbers was picked (the distance to the fence instead of to the house), a detail is mixed up, the answer

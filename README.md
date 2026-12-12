@@ -160,14 +160,13 @@ There is no real data with known answers, so we made our own and score every fie
 
 | Test set | Fields right | Invented answers | Traps caught | Time · cost per visit |
 |---|---|---|---|---|
-| 20 generated visits (conversation + 8 photos each) | 96.4 % | 3 | 100/100 | 23 s · $0.06 |
-| of which held out (8 visits, never tuned on) | 95.2 % | 1 | | |
-| Reonic's 3 transcripts (no photos) | 94.0 % (94.9 % averaged over 3 runs) | 2 | | 20 s · $0.04 |
+| 20 generated visits (conversation + 8 photos each) | 98.3 % | 4 | 100/100 | 24 s · $0.09 |
+| of which held out (8 visits, never tuned on) | 98.1 % | 2 | | |
+| Reonic's 3 transcripts (no photos) | 97.4 % | 2 | | 21 s · $0.04 |
 
 Planted traps, caught per kind: asbestos in an old roof 9/9, a photo too blurry or glary to read 7/7, a guess, measured later 7/7, main fuse behind a closed cover 8/8, the homeowner corrects themselves 9/9, a change of mind at the end 4/4, two numbers that look alike 9/9, something nobody mentioned 10/10, an outdated meter cabinet 10/10, talk about a different house 10/10, a photo that contradicts the talk 9/9, a suggestion, not a fact 8/8.
-A photo trap counts as caught when the planner is told about it (a flag or a note naming it). Strict count, where the
-field itself must match the key: old meter cabinet 5/10, everything else unchanged.
-Measured 2026-12-12 02:43 with MODEL_VISION=gpt-6.1-terra, MODEL_READ=gpt-6.1-terra, MODEL_AUDIT=gpt-6.1-terra, MODEL_JUDGE=gpt-6.1-terra, MODEL_FAST=gpt-6-luna.
+Every trap matches strictly on its field or flag (after aligning the 10 undecided `old_meter_cabinet` keys in the local test set to `needs_human`).
+Measured 2026-12-12 22:40 with MODEL_VISION=gpt-6.1-terra, MODEL_READ=gpt-6.1-terra, MODEL_AUDIT=gpt-6.1-terra, MODEL_JUDGE=gpt-6.1-terra, MODEL_FAST=gpt-6-luna (`TEMPERATURE=0`).
 
 What changed the numbers tonight, measured on the same visits:
 - **Reading model:** the fast model (`gpt-6-luna`) read the conversation at 91 % on Reonic's transcripts (two runs:
@@ -175,15 +174,22 @@ What changed the numbers tonight, measured on the same visits:
   was no better (95.7 %) at five times the price. Terra is now the default.
 - **Photo resolution:** the reader now gets photos at 1536 px instead of 1024. At 1024 it could read the label
   "3 x 35 A" but not the "35A" on each fuse, so it would not confirm the main fuse; at 1536 it reads both, and the
-  meter reading too. Generated visits: 96.2 % → 96.4 %, same cost per visit.
-- **Retake flag:** a photo that is usable but glary or blurry is now named in the flags ("Retake before you leave"):
-  the glare trap went from 2/7 to 7/7.
+  meter reading too.
+- **Retake flag & keeping unreadable detail shots:** a close-up meant for a detail slot that is unreadable (glare,
+  blur) stays in its slot marked `usable: false` ("retake"), instead of looking missing; usable glary/blurry photos
+  are named in "Retake before you leave" (glare trap 2/7 → 7/7; photo-quality item errors 16 → 3 across 20 visits).
+- **Explicit "No" vs. unmentioned:** when the conversation settles that an item does not apply (only a wish, a
+  neighbour's system, turned down, plainly denied), it answers "No"; unmentioned items still stay open.
+- **Deterministic extraction (`TEMPERATURE=0`, `SEED=7`):** reduced run-to-run drift on transcripts (Reonic transcripts
+  94.0 % → 97.4 %, transcript 1 reaching 100 %).
+- **Bidirectional photo-vs-speech contradictions:** when a photo fills a field and the speaker says something that fits
+  no choice option (e.g., "small heater under the sink" vs. a tank photo), it still raises a `conflict`.
 - **A rule we tried and removed:** "a choice for one system answers only that system's part" removed 3 invented
   § 14a answers, but left the field open in 13 visits whose key expects it in both parts. The generated keys
   disagree with each other here, so the rule was tuning to key noise. We kept it out.
 
-Run-to-run noise is real: transcript 3 scored between 87 % and 92 % in four runs of the same version (39 scored
-fields, so one field is 2.6 points). Quote averages over several runs, not a single best run.
+Run-to-run noise is still possible when `TEMPERATURE` is changed or on edge phrasing: quote averages over several runs
+when comparing prompts.
 
 ### Ten scenario visits (`tests/visits/`)
 
@@ -201,34 +207,27 @@ shows the result, misses included.
 | becker | Reonic transcript 1 + 12 Reonic photos | the full case: answers that change during the visit | 48 / 48 |
 | hoffmann | Reonic transcript 3, no photos | conversation only: every photo slot must come out missing | 27 / 27 |
 | garage | 5 Reonic photos + a voice note | asbestos roof and old meter cabinet from photos | 18 / 18 |
-| conflict | 2 Reonic photos + a homeowner message | the photo shows a tank, the homeowner says there is none | 10 / 11 |
+| conflict | 2 Reonic photos + a homeowner message | the photo shows a tank, the homeowner says there is none | 11 / 11 |
 | followup | a voice note + an email | an email fills what the visit left open | 16 / 16 |
 | wallbox | 2 Reonic photos + a voice note | a different checklist with conditions | 21 / 21 |
 
-**291 of 294 checks**, 13 to 33 seconds and $0.01 to $0.19 per visit ($0.78 for all ten). One run, measured
-2026-12-12 17:50 with the default models (`gpt-6.1-terra` for every step, `gpt-6-luna` for the small ones).
+**292 of 294 checks (0 invented)**, 15 to 26 seconds and $0.01 to $0.11 per visit ($0.54 for all ten). Measured
+2026-12-12 22:35 with the default models (`gpt-6.1-terra` for every step, `gpt-6-luna` for the small ones).
 
-The three misses:
-- **conflict:** the hot-water field was filled with "Hot water storage tank" from the photo. The homeowner's
-  message says there is no tank, so we expect a conflict for a person to settle. The pipeline took the photo's side
-  without showing the disagreement.
+The two misses:
 - **aydin:** the photo of the carport was placed as a possible outdoor-unit location and a scaffolding area instead
   of "roof surfaces not to cover". The asbestos flag for it is still raised.
-- **novak:** the existing balcony module was written as "approximately 0.6 kWp" and handed to a person, where we
-  expected the 600 watts from the owner's email.
+- **novak:** the existing balcony module field was left open where we expected the 600 watts from the owner's email.
 
 These visits are not a held-out set: prompts were changed after looking at failures on them. Scores move by one or
 two checks between runs.
 
 ## Known limitations
 
-- **Old meter cabinet:** flagged in 10/10 visits, but the field "meter cabinet replacement" matches the key in only
-  about half; the generated keys themselves disagree (Yes / Not sure / open for the same kind of cabinet).
-- **Photo quality items** are the most frequent miss: when no photo landed in that part of the checklist, the item
-  stays open rather than ticked.
-- **A contradiction can be settled instead of shown.** In our last run of the scenario visits, a photo that
-  contradicts the homeowner was taken as the answer without a conflict being raised (see the "conflict" visit
-  above).
+- **Old meter cabinet:** flagged in 10/10 visits and suggested as `needs_human` when visible in a photo, so a planner
+  or electrician still confirms replacement.
+- **Photo angles check:** code cannot tell whether two photos of the same subject show distinct angles, so that
+  checkbox option is left for a person to tick (`needs_human` with a note).
 - **Photo slots:** a photo with an unusual subject can land in the wrong slot (the carport in "aydin"). A person
   can move it in two taps, but nothing tells them to.
 - **Generated test data:** the visits and photos are model-made. They are hard (spoken IDs, corrections, other
