@@ -9,6 +9,8 @@ shed roof) means a second visit or a surprise on installation day.
 
 Built for the Reonic track of the CSEE × OpenAI Hackathon, Munich, December 2026.
 
+# [**Pitch Deck**](https://preranaprakashnaik-alt.github.io/klar-pitch-deck/#slide-1)
+
 ## What it does
 
 - **Fills Reonic's checklist** (any checklist in Reonic's block format; nothing about one checklist is in the code)
@@ -270,4 +272,4 @@ lab/, scripts/lab_run.py   scorer and test runner      tests/visits/   scenario 
 docs/              brief, decisions, pitch; docs/KIT.md = the hackathon kit this started from
 ```
 
-`deck/` holds the pitch deck.
+**Pitch Deck:** [**https://preranaprakashnaik-alt.github.io/klar-pitch-deck/#slide-1**](https://preranaprakashnaik-alt.github.io/klar-pitch-deck/#slide-1) (also see `deck/`).
